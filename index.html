@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrioNudge — Stop managing your task list. Know what to do next.</title>
-<meta name="description" content="A focused, local-first Windows task manager built to reduce the friction of deciding what deserves your attention next.">
+<meta name="description" content="A focused, local-first Windows task manager and activity tracker built to reduce the friction of deciding what deserves your attention next.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C0B">
 
@@ -13,16 +13,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PrioNudge">
 <meta property="og:title" content="PrioNudge — Stop managing your task list. Know what to do next.">
-<meta property="og:description" content="A focused, local-first Windows task manager built to reduce the friction of deciding what deserves your attention next.">
+<meta property="og:description" content="A focused, local-first Windows task manager and activity tracker built to reduce the friction of deciding what deserves your attention next.">
 <meta property="og:url" content="https://prionudge.com/">
 <meta property="og:image" content="https://prionudge.com/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PrioNudge — the Today view, with the Now, Next, Inbox and Later sections.">
+<meta property="og:image:alt" content="PrioNudge desktop app — Today view with Now, Next, Later, capacity meter, and instant task inspector.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PrioNudge — Stop managing your task list. Know what to do next.">
-<meta name="twitter:description" content="A focused, local-first Windows task manager built to reduce the friction of deciding what deserves your attention next.">
+<meta name="twitter:description" content="A focused, local-first Windows task manager and activity tracker built to reduce the friction of deciding what deserves your attention next.">
 <meta name="twitter:image" content="https://prionudge.com/assets/img/og.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -38,10 +38,17 @@
   "name": "PrioNudge",
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "0.1.19",
+  "softwareVersion": "0.1.21",
   "description": "A focused, local-first Windows task manager and activity tracker built to reduce the friction of deciding what deserves your attention next.",
   "url": "https://prionudge.com/",
-  "downloadUrl": "https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64-setup.exe",
+  "downloadUrl": "https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe",
+  "offers": {
+    "@type": "Offer",
+    "price": "14.99",
+    "priceCurrency": "EUR",
+    "priceValidUntil": "2027-12-31",
+    "availability": "https://schema.org/InStock"
+  },
   "author": {
     "@type": "Person",
     "name": "Izzaldin Samir",
@@ -62,8 +69,11 @@
       <span class="nav__wordmark">PrioNudge</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#features">Workflow</a>
+      <a class="nav__link" href="#tech">Built for Windows</a>
+      <a class="nav__link" href="#pricing">Pricing</a>
       <a class="nav__link" href="https://github.com/IzzaldinSamir/prionudge-releases" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64-setup.exe" data-dl="exe">Download trial</a>
+      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">Download trial</a>
     </nav>
   </div>
 </header>
@@ -79,58 +89,60 @@
     </div>
 
     <div class="container hero__inner">
-      <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Windows desktop app</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Windows desktop app &middot; v0.1.21 available</p>
 
       <h1 class="hero__title" data-reveal>Stop managing your task list.<br><span class="grad">Know what to do next.</span></h1>
 
       <p class="hero__lead" data-reveal>
-        PrioNudge combines tasks, priorities, time estimates, context, and built-in activity tracking
-        to reduce the friction of deciding what deserves your attention next.
+        PrioNudge combines task priorities, realistic time estimates, and built-in activity tracking
+        to eliminate the friction of deciding what deserves your attention. Local-first, keyboard-driven, and built for Windows.
       </p>
 
       <div class="hero__actions" data-reveal>
-        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64-setup.exe" data-dl="exe">
+        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
           Download free trial
         </a>
         <a class="btn btn--ghost btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
-          Buy license &mdash; &euro;14.99
+          Buy Founder license &mdash; &euro;14.99
         </a>
       </div>
 
-      <div class="hero__pricing" data-reveal>
-        <span class="hero__pricing-offer">
-          <span class="hero__pricing-dot" aria-hidden="true"></span>
-          <span class="hero__pricing-label">Founder Early Access</span>
-          <span class="hero__pricing-price">&euro;14.99 <span>one-time</span></span>
+      <div class="hero__meta" data-reveal>
+        <span class="hero__meta-item hero__meta-item--highlight">
+          <span class="hero__meta-dot" aria-hidden="true"></span>
+          Founder Early Access <span class="hero__meta-price">&euro;14.99</span> one-time
         </span>
-        <span class="hero__pricing-note">Perpetual license &middot; Up to 3 devices &middot; 14-day free trial</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Perpetual license</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">14-day free trial</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Up to 3 devices</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Local SQLite</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">No account required</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <a class="hero__meta-link" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64_en-US.msi" data-dl="msi">MSI installer</a>
       </div>
-
-      <p class="hero__note" data-reveal>
-        <span class="ver"><span data-version>v0.1.19</span> <span class="hero__release-tag">&middot; Integrated activity tracker</span></span>
-        <span aria-hidden="true">&middot;</span> 14-day trial
-        <span aria-hidden="true">&middot;</span> Local-first
-        <span aria-hidden="true">&middot;</span> No account required
-        <span class="hero__msi"><span aria-hidden="true">&middot;</span> <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64_en-US.msi" data-dl="msi">MSI installer</a></span>
-      </p>
     </div>
 
     <div class="hero__stage" data-reveal>
-      <figure class="shot" aria-label="PrioNudge Today view">
+      <figure class="shot" aria-label="PrioNudge desktop app Today workspace">
         <span class="shot__glow" aria-hidden="true"></span>
         <span class="shot__rim" aria-hidden="true"></span>
         <div class="shot__frame">
           <img
             src="assets/img/hero-today.webp"
-            width="3200" height="2000"
-            alt="The PrioNudge desktop app Today workspace. The Now section features the active priority task with subtask checklist progress, with Next, Inbox, and Later sections organized below. The task inspector on the right displays subtasks and contextual energy, location, and device attributes."
+            width="2800" height="1750"
+            alt="PrioNudge desktop app v0.1.21 Today workspace. Now and Next sections display prioritized tasks with subtask progress tags. The inspector shows schedule, baseline estimate protection, and active optimization attributes."
             fetchpriority="high" decoding="async">
           <span class="shot__sheen" aria-hidden="true"></span>
           <span class="shot__cursor-glow" aria-hidden="true"></span>
         </div>
         <figcaption class="shot__caption">
-          Today workspace — Now, Next, Later, and Completed stay cleanly separated with custom Windows window controls, today capacity gauge, and instant task inspector.
+          Today workspace in PrioNudge v0.1.21 — Now, Next, and Later stay cleanly separated with live capacity gauge, project tags, and instant task inspector.
         </figcaption>
       </figure>
     </div>
@@ -143,8 +155,9 @@
     <div class="container">
       <div class="editorial">
         <div class="editorial__intro" data-reveal>
+          <p class="section__eyebrow">Design Philosophy</p>
           <h2 class="section__title" id="why-title">Most task lists ask you to be disciplined.<br><span class="dim">PrioNudge asks less of you.</span></h2>
-          <p class="section__lead">The work isn&rsquo;t organizing tasks. The work is doing them. PrioNudge is designed to keep the deciding small.</p>
+          <p class="section__lead">The work isn&rsquo;t organizing tasks. The work is doing them. PrioNudge is built to keep the deciding small so you can stay in flow.</p>
         </div>
 
         <div class="principles" data-reveal>
@@ -159,14 +172,14 @@
             <span class="principle__num" aria-hidden="true">02</span>
             <div class="principle__body">
               <h3>Work with time, not just checkboxes</h3>
-              <p>Estimates, focus sessions, and built-in activity tracking make your real workload visible — not just your task count.</p>
+              <p>Duration estimates, focus sessions, and built-in activity tracking make your real workload visible before burnout sets in.</p>
             </div>
           </article>
           <article class="principle">
             <span class="principle__num" aria-hidden="true">03</span>
             <div class="principle__body">
-              <h3>Stay out of the app</h3>
-              <p>Quick Capture, keyboard shortcuts and tray controls keep capturing and finishing work from interrupting the work itself.</p>
+              <h3>Stay out of the tool</h3>
+              <p>Quick Capture, global keyboard shortcuts, and system tray controls keep capturing and finishing work from interrupting the work itself.</p>
             </div>
           </article>
         </div>
@@ -177,7 +190,7 @@
   <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
 
   <!-- ======================= PRODUCT STORY ======================= -->
-  <section class="section section--features" aria-labelledby="features-title">
+  <section class="section section--features" id="features" aria-labelledby="features-title">
     <div class="container">
       <div class="section__head section__head--center" data-reveal>
         <p class="section__eyebrow">One app &middot; One workflow</p>
@@ -185,8 +198,8 @@
         <p class="section__lead">One connected workflow from deciding what deserves attention to seeing where your time actually went.</p>
       </div>
 
-      <!-- Workflow rail: Decide -> Capture -> Do -> Track -->
-      <nav class="workflow-rail" data-reveal aria-label="One connected workflow across four stages">
+      <!-- Workflow rail -->
+      <nav class="workflow-rail" data-reveal aria-label="One connected workflow across six stages">
         <a class="workflow-step" href="#optimize">
           <span class="workflow-step__num">01</span>
           <div class="workflow-step__body">
@@ -221,46 +234,66 @@
           <span class="workflow-step__num">04</span>
           <div class="workflow-step__body">
             <span class="workflow-step__name">Track</span>
-            <span class="workflow-step__meta">Planned vs. actual</span>
+            <span class="workflow-step__meta">Accuracy insights</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#projects">
+          <span class="workflow-step__num">05</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Projects</span>
+            <span class="workflow-step__meta">Rollup intelligence</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#recurring">
+          <span class="workflow-step__num">06</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Recur</span>
+            <span class="workflow-step__meta">Clean cycle</span>
           </div>
         </a>
       </nav>
 
-      <!-- Optimize -->
+      <!-- Stage 01: Optimize -->
       <article class="feature feature--optimize" id="optimize" data-reveal>
         <div class="feature__copy">
           <div class="feature__kicker">Stage 01 &middot; Dead-Time Optimizer</div>
-          <h3>Optimize a spare window into a plan.</h3>
-          <p>Tell PrioNudge how much time you have, where you are and how much energy you&rsquo;ve got. It ranks what fits and builds one plan you can start immediately.</p>
+          <h3>Optimize a spare window into an executable plan.</h3>
+          <p>Tell PrioNudge how much time you have, where you are, and how much energy you&rsquo;ve got. It ranks what fits and builds a single plan you can start immediately.</p>
           <ul class="feature__list">
-            <li>Matches tasks to available time, location and energy</li>
-            <li>Ranks a single next step instead of a long list</li>
-            <li>Turns &ldquo;I have twenty minutes&rdquo; into action</li>
+            <li>Matches tasks to available time, location (Home, Work, Outside) and energy</li>
+            <li>Ranks a single next step instead of leaving you staring at a long list</li>
+            <li>Directly turns &ldquo;I have twenty-five minutes&rdquo; into completed momentum</li>
           </ul>
         </div>
         <figure class="feature__media">
           <div class="feature__frame">
-            <img src="assets/img/detail-optimize.webp" width="2280" height="1568" loading="lazy" decoding="async"
-              alt="The Dead-Time Optimizer modal: selecting an available 25-minute window with high energy, computer device, and work location ranks the best matching task into an executable plan.">
+            <img src="assets/img/detail-optimize.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="The Dead-Time Optimizer modal: selecting an available 25-minute window with high energy, computer device, and work location ranks matching tasks into an executable plan.">
             <span class="feature__callout" aria-hidden="true">
               <span class="feature__callout-dot"></span>
               <span>Time + context = next step</span>
             </span>
           </div>
-          <figcaption class="feature__caption">Optimize matches your current time, energy, and device to build a single actionable plan.</figcaption>
+          <figcaption class="feature__caption">Optimize matches your available time, energy level, and device to build a single actionable plan.</figcaption>
         </figure>
       </article>
 
-      <!-- Quick Capture -->
+      <!-- Stage 02: Quick Capture -->
       <article class="feature feature--capture feature--reverse" id="capture" data-reveal>
         <div class="feature__copy">
           <div class="feature__kicker">Stage 02 &middot; Quick Capture</div>
           <h3>Type it once. PrioNudge parses the rest.</h3>
-          <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> from anywhere on Windows. Dates, priorities, recurrence and estimates are extracted so you can get back to work.</p>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> from anywhere on Windows. Natural dates, durations, priorities, recurrence, and target sections are extracted in milliseconds so you can get right back to work.</p>
           <ul class="feature__list">
-            <li>Global <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> capture from anywhere on Windows</li>
-            <li>Natural date, priority and duration parsing</li>
-            <li>Understands recurrence like &ldquo;every Monday&rdquo; or &ldquo;every month&rdquo;</li>
+            <li>Global <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> capture accessible across any Windows app</li>
+            <li>Natural date, priority, and duration parsing (e.g. &ldquo;Friday 30m !high !now&rdquo;)</li>
+            <li>Understands recurring cadences like &ldquo;every Monday&rdquo; or &ldquo;every month&rdquo;</li>
           </ul>
         </div>
         <figure class="feature__media">
@@ -276,21 +309,21 @@
         </figure>
       </article>
 
-      <!-- Focus -->
+      <!-- Stage 03: Focus -->
       <article class="feature feature--focus" id="focus" data-reveal>
         <div class="feature__copy">
           <div class="feature__kicker">Stage 03 &middot; Focus mode</div>
           <h3>One task. One timer. Zero distractions.</h3>
-          <p>Pick a duration, start the session and let everything else fade back. Focus mode keeps the current task in front of you until you&rsquo;re done.</p>
+          <p>Pick a duration preset, start the timer, and let everything else fade away. Focus mode keeps the active task in front of you with ambient soundscapes to mask environmental noise.</p>
           <ul class="feature__list">
-            <li>15, 25, 45 or 60 minute presets</li>
-            <li>Pause, resume and complete from the timer</li>
-            <li>Optional ambient soundscape to mask distractions</li>
+            <li>15, 25, 45, or 60 minute presets plus custom targets</li>
+            <li>Pause, resume, and complete tasks directly from the timer interface</li>
+            <li>Built-in ambient soundscapes (Gentle Rain, Ocean Waves, Pink and Brown Noise)</li>
           </ul>
         </div>
         <figure class="feature__media">
           <div class="feature__frame feature__frame--focus">
-            <img src="assets/img/detail-focus.webp" width="2280" height="1568" loading="lazy" decoding="async"
+            <img src="assets/img/detail-focus.webp" width="2800" height="1750" loading="lazy" decoding="async"
               alt="Focus mode: a focused single-task workspace with countdown timer, 15 to 60 minute presets, pause, complete, and ambient soundscape controls.">
             <span class="feature__focus-ring" aria-hidden="true"></span>
           </div>
@@ -298,40 +331,66 @@
         </figure>
       </article>
 
-      <!-- Activity Tracker -->
+      <!-- Stage 04: Activity Tracker & Estimation Accuracy Insights -->
       <article class="feature feature--tracker feature--reverse" id="tracker" data-reveal>
         <div class="feature__copy">
-          <div class="feature__kicker">Stage 04 &middot; Activity Tracker</div>
-          <h3>Tasks tell you what you planned.<br>Tracker shows what you spent time on.</h3>
-          <p>The final stage of the workflow closes the loop between planning and reality: task estimate &rarr; focus session &rarr; tracked actual time. Start one-click stopwatches for saved activities or record sessions as you work. Daily targets and a rolling 7-day overview keep your actual hours honest without turning into an administrative chore.</p>
+          <div class="feature__kicker">Stage 04 &middot; Activity Tracker &middot; v0.1.21</div>
+          <h3>Tasks tell you what you planned.<br>Tracker shows where your time actually went.</h3>
+          <p>Close the loop between planning and reality: task estimate &rarr; focus session &rarr; tracked actual time. Start one-click stopwatches for saved activities, record sessions as you work, and unlock <strong>Personal Estimation Accuracy Insights</strong>.</p>
           <ul class="feature__list">
-            <li>Saved reusable activities with daily target goals and target-met indicators</li>
-            <li>One-click timers, quick start popup (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>), and manual session editing</li>
-            <li>Chronological History log with elapsed durations and ad-hoc session labeling</li>
-            <li>Custom day rollover so late-night sessions count toward the previous day&rsquo;s goals</li>
+            <li><strong>Personal Estimation Accuracy Insights:</strong> Compares baseline estimates against real timer sessions to reveal whether you tend to underestimate, overestimate, or stay on target</li>
+            <li><strong>Baseline Estimate Protection:</strong> Locks your initial estimate when work begins, keeping historical accuracy insights trustworthy</li>
+            <li>Daily target goals with target-met indicators and rolling 7-day velocity sparklines</li>
+            <li>Configurable day rollover so late-night sessions count toward the previous day&rsquo;s goals</li>
           </ul>
         </div>
         <figure class="feature__media">
           <div class="feature__frame feature__frame--tracker">
-            <img src="assets/img/detail-tracker.webp" width="2280" height="1568" loading="lazy" decoding="async"
-              alt="The PrioNudge Activity Tracker showing the summary strip (Tracked today, Targets met, Target time left, Last 7 days chart), saved activities with target goals, and the chronological session history panel.">
+            <img src="assets/img/detail-tracker.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="The PrioNudge Activity Tracker in v0.1.21: Estimation Accuracy Insights bar, summary strip with 7-day activity velocity, saved activities with daily targets, and chronological history.">
             <span class="feature__callout" aria-hidden="true">
               <span class="feature__callout-dot"></span>
-              <span>Planned vs. actual time</span>
+              <span>Personal Estimation Insights &middot; v0.1.21</span>
             </span>
           </div>
-          <figcaption class="feature__caption">Activity Tracker connects daily targets, 7-day velocity, and live stopwatches directly to your planned tasks.</figcaption>
+          <figcaption class="feature__caption">Activity Tracker connects daily targets, 7-day velocity, and estimation accuracy directly to your planned tasks.</figcaption>
         </figure>
       </article>
 
-      <!-- Recurring Tasks -->
-      <article class="feature feature--recurring" id="recurring" data-reveal>
+      <!-- Stage 05: Project Intelligence & Workload Balance -->
+      <article class="feature feature--project" id="projects" data-reveal>
         <div class="feature__copy">
-          <div class="feature__kicker" id="recurring-title">Recurring tasks</div>
-          <h3>Set it once. It comes back when it should.</h3>
-          <p>Daily routines, weekdays, weekly work and monthly tasks can recreate themselves as each occurrence is completed, while completed occurrences remain part of history.</p>
+          <div class="feature__kicker">Stage 05 &middot; Project Intelligence &middot; v0.1.21</div>
+          <h3>Assign activities to projects.<br>See automatic rollups across tasks and time.</h3>
+          <p>Project Intelligence unifies your task backlog with your tracked time. Assign activities to projects to see aggregate hours, open commitments, and smart activity suggestions. When your schedule gets packed, <strong>Balance Today</strong> provides clear decision guidance to reshape your workload calmly.</p>
           <ul class="feature__list">
-            <li>Daily, weekdays, weekly and monthly cadence options</li>
+            <li><strong>Automatic Project Rollups:</strong> Tracked today, 7-day total, open tasks, and remaining time calculated automatically</li>
+            <li><strong>Smart Project Activity Suggestions:</strong> Prompts the most relevant activity when working on project-linked tasks</li>
+            <li><strong>Balance Today:</strong> Proposes today-only adjustments without disrupting your permanent target schedules</li>
+            <li><strong>Skip Today:</strong> Pause any activity target for the rest of the day without changing your permanent schedule</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame">
+            <img src="assets/img/detail-project.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="Project Intelligence view in PrioNudge v0.1.21: project summary header showing today tracked time, 7-day rollup, open task count, remaining duration, and linked activities.">
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Project Rollups &amp; Balance Today</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">Project Intelligence rolls up task backlogs and tracked hours into clear project totals.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 06: Recurring Tasks -->
+      <article class="feature feature--recurring feature--reverse" id="recurring" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker" id="recurring-title">Stage 06 &middot; Recurring tasks</div>
+          <h3>Set it once. It comes back when it should.</h3>
+          <p>Daily routines, weekdays, weekly work, and monthly tasks recreate themselves automatically as each occurrence is completed, while completed occurrences remain permanently preserved in your history.</p>
+          <ul class="feature__list">
+            <li>Daily, weekdays, weekly, and monthly cadence options</li>
             <li>Captures naturally with phrases like &ldquo;every Monday&rdquo; or &ldquo;every month&rdquo;</li>
             <li>Completing an occurrence creates the next one on schedule while keeping past records in history</li>
           </ul>
@@ -402,14 +461,14 @@
   <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
 
   <!-- ======================= WINDOWS DESKTOP / LOCAL-FIRST ======================= -->
-  <section class="section section--tech" aria-labelledby="tech-title">
+  <section class="section section--tech" id="tech" aria-labelledby="tech-title">
     <div class="container">
       <div class="section__head" data-reveal>
         <div>
-          <p class="section__eyebrow">Built for Windows</p>
+          <p class="section__eyebrow">Built for Windows &middot; Local-First Foundation</p>
           <h2 class="section__title" id="tech-title">A dedicated desktop app,<br><span class="dim">not another browser tab.</span></h2>
         </div>
-        <p class="section__lead">PrioNudge installs directly on Windows as a dedicated desktop app with custom window controls. Your productivity data stays on your device with local-first storage — no accounts required, and zero cloud task syncing.</p>
+        <p class="section__lead">PrioNudge installs directly on Windows as a dedicated desktop app with native window controls, tray prewarming, and local-first storage. Your productivity data stays on your PC &mdash; no accounts required, no telemetry, and zero cloud task syncing.</p>
       </div>
 
       <div class="bento" data-reveal>
@@ -417,8 +476,8 @@
           <span class="bento__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7c0-2.757-2.243-5-5-5zm0 2c1.654 0 3 1.346 3 3v3H9V7c0-1.654 1.346-3 3-3z"/></svg>
           </span>
-          <h3>Local-first storage</h3>
-          <p>Your tasks and tracker history stay on your device. Your productivity data remains local and is never synced to the cloud. The app may use the network for release/update checks and for licensing activation/validation when you choose to purchase a license.</p>
+          <h3>Local-first SQLite storage</h3>
+          <p>Your tasks, notes, and tracker sessions stay on your machine in an ACID SQLite database with WAL durability. Your productivity data is never synced to the cloud or analyzed. The app uses the network only for signature-verified update checks and license validation.</p>
         </article>
 
         <article class="bento__card">
@@ -426,31 +485,39 @@
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
           </span>
           <h3>Signature-verified updates</h3>
-          <p>New releases download and install safely only after the update payload passes cryptographic signature verification.</p>
+          <p>New releases download and install safely only after the update payload passes cryptographic signature verification (Tauri minisign).</p>
         </article>
 
         <article class="bento__card">
           <span class="bento__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
           </span>
-          <h3>Keyboard-first</h3>
-          <p><kbd>Ctrl</kbd>+<kbd>K</kbd> for commands, <kbd>Ctrl</kbd>+<kbd>N</kbd> or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> for capture, <kbd>J</kbd>/<kbd>K</kbd> to move, <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> to prioritize.</p>
+          <h3>Keyboard-first ergonomics</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>K</kbd> for command palette, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> for global capture, <kbd>J</kbd>/<kbd>K</kbd> navigation, and <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> to move between Now, Next, and Later.</p>
         </article>
 
-        <article class="bento__card bento__card--wide">
+        <article class="bento__card">
           <span class="bento__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 16h16v2H4zm0-6h10v2H4zm0-6h16v2H4z"/></svg>
           </span>
-          <h3>Windows desktop app</h3>
-          <p>Custom titlebar with native-feeling window controls, system tray integration, and global shortcuts built specifically for Windows.</p>
+          <h3>Windows native architecture</h3>
+          <p>Custom dark titlebar with native window controls, system tray integration with instant prewarmed tray mini-window, and global shortcuts built specifically for Windows 10 &amp; 11.</p>
         </article>
 
-        <article class="bento__card bento__card--wide">
+        <article class="bento__card">
           <span class="bento__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
           </span>
-          <h3>Native reminders</h3>
-          <p>Timed tasks can nudge you with Windows system notifications, even while PrioNudge is minimized or running in the tray.</p>
+          <h3>Native timed reminders</h3>
+          <p>Timed tasks deliver native Windows desktop notifications even when PrioNudge is minimized or running quietly in the tray.</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A8.001 8.001 0 0 1 4.07 11H5a1 1 0 0 1 0-2h-.93A8.001 8.001 0 0 1 11 4.07V5a1 1 0 0 1 2 0v-.93A8.001 8.001 0 0 1 19.93 11H19a1 1 0 0 1 0 2h.93A8.001 8.001 0 0 1 13 16.93zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
+          </span>
+          <h3>English &amp; Romanian UI</h3>
+          <p>Full bilingual support across the entire interface. Switch smoothly between English and Rom&acirc;n&abreve; in Preferences.</p>
         </article>
       </div>
     </div>
@@ -458,21 +525,22 @@
 
   <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
 
-  <!-- ======================= FOUNDER EARLY ACCESS ======================= -->
-  <section class="section section--early-access" aria-labelledby="early-access-title" id="early-access">
+  <!-- ======================= FOUNDER EARLY ACCESS & PRICING ======================= -->
+  <section class="section section--early-access" id="pricing" aria-labelledby="early-access-title">
     <div class="container">
       <div class="early-access" data-reveal>
         <div class="early-access__intro">
           <p class="section__eyebrow" id="early-access-title">Founder Early Access</p>
           <p class="early-access__price">&euro;14.99 <span>one-time</span></p>
-          <div style="margin-top: 18px;">
-            <a class="btn btn--primary btn--sm" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
+          <div style="margin-top: 20px;">
+            <a class="btn btn--primary btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
               Buy Founder license
             </a>
           </div>
+          <p class="early-access__subtext">Handled securely by Creem as Merchant of Record. Major cards, Apple Pay &amp; Google Pay.</p>
         </div>
         <div class="early-access__body">
-          <p>PrioNudge Founder Early Access is available now as a one-time purchase &mdash; a perpetual license for the purchased software version, up to three Windows device activations and no subscription.</p>
+          <p>PrioNudge Founder Early Access is available as a one-time purchase &mdash; a perpetual license for the purchased software version, up to three Windows device activations, and no subscription.</p>
           <p>Every download includes a full 14-day local trial with no account required so you can evaluate the complete app before or after purchasing.</p>
           <div class="early-access__pills" aria-label="Key license terms">
             <span class="early-access__pill">Perpetual license</span>
@@ -480,7 +548,68 @@
             <span class="early-access__pill">14-day trial included</span>
             <span class="early-access__pill">No subscription</span>
             <span class="early-access__pill">Windows 10 &amp; 11</span>
+            <span class="early-access__pill">Local-first privacy</span>
           </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq" data-reveal>
+        <div class="faq__head">
+          <p class="section__eyebrow">Frequently Asked Questions</p>
+          <h3 class="faq__title">Everything you need to know about PrioNudge.</h3>
+        </div>
+
+        <div class="faq__grid">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>How does the 14-day free trial work?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>Every download includes a full 14-day local trial with all features enabled (tasks, tracker, optimizer, soundscapes). The trial begins automatically when you first launch PrioNudge on your Windows PC. No account registration, email signup, or credit card is required.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>What does the perpetual license include?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>The Founder Early Access license is a one-time purchase of &euro;14.99 with no recurring fees. It provides a perpetual entitlement to use the purchased version of PrioNudge indefinitely on up to three of your personal Windows devices. It does not carry an unsupported promise of lifetime major future updates.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Does PrioNudge work completely offline?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>Yes. All tasks, priorities, notes, and activity tracking history are stored locally in an on-disk SQLite database on your device. PrioNudge never sends your productivity data to the cloud. The network is used only for license activation/validation and signature-verified update checks.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>How do device activations and transfers work?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>A single license key can be simultaneously active on up to three Windows machines. If you get a new computer or reinstall your operating system, you can deactivate a machine directly inside PrioNudge (Settings &rarr; License) to free up an activation seat.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>What are the system requirements?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>PrioNudge is built for 64-bit Windows 10 (version 1809 or later) and Windows 11. It installs as a lightweight, performant desktop executable with native system tray and keyboard integration.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -500,21 +629,20 @@
       </div>
       <h2 class="cta__title" id="cta-title" data-reveal>Spend less time deciding.<br><span class="grad">Start with PrioNudge.</span></h2>
       <div class="hero__actions hero__actions--center" data-reveal>
-        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64-setup.exe" data-dl="exe">
+        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
           Download free trial
         </a>
         <a class="btn btn--ghost btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
-          Buy license &mdash; &euro;14.99
+          Buy Founder license &mdash; &euro;14.99
         </a>
       </div>
       <p class="hero__note hero__note--center" data-reveal>
-        <span class="ver" data-version>v0.1.19</span>
+        <span class="ver" data-version>v0.1.21</span>
         <span aria-hidden="true">&middot;</span> Windows 10 &amp; 11
         <span aria-hidden="true">&middot;</span> 14-day free trial
         <span aria-hidden="true">&middot;</span> <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases/latest" target="_blank" rel="noopener">All releases</a>
       </p>
-      <!-- TODO: Add measured system requirements (RAM, CPU, disk) after running standardized performance benchmarks on Windows 10/11 hardware. Do not publish placeholder estimates. -->
     </div>
   </section>
 </main>
@@ -543,10 +671,10 @@
 
 <!-- Sticky mobile CTA -->
 <aside class="sticky-cta" id="sticky-cta" aria-label="Download PrioNudge" hidden>
-  <a class="sticky-cta__btn" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.19/PrioNudge_0.1.19_x64-setup.exe" data-dl="exe">
+  <a class="sticky-cta__btn" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
     <svg class="sticky-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
     <span>Download PrioNudge</span>
-    <span class="ver" data-version>v0.1.19</span>
+    <span class="ver" data-version>v0.1.21</span>
   </a>
 </aside>
 
