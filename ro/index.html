@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrioNudge — Nu-ți mai gestiona lista. Află direct ce ai de făcut.</title>
+<meta name="description" content="Aplicație desktop Windows local-first: combină prioritățile sarcinilor, estimările realiste de timp și monitorizarea integrată a activităților fără cloud sau telemetrie.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0C0B">
+
+<link rel="canonical" href="https://prionudge.com/ro/">
+<link rel="alternate" hreflang="en" href="https://prionudge.com/">
+<link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/">
+<link rel="alternate" hreflang="x-default" href="https://prionudge.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrioNudge">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="PrioNudge — Nu-ți mai gestiona lista. Află direct ce ai de făcut.">
+<meta property="og:description" content="Aplicație desktop Windows local-first: combină prioritățile sarcinilor, estimările realiste de timp și monitorizarea integrată a activităților fără cloud sau telemetrie.">
+<meta property="og:url" content="https://prionudge.com/ro/">
+<meta property="og:image" content="https://prionudge.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aplicația desktop PrioNudge — Spațiul de lucru Astăzi cu secțiunile Acum, Urmează, Mai târziu și indicator de capacitate.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PrioNudge — Nu-ți mai gestiona lista. Află direct ce ai de făcut.">
+<meta name="twitter:description" content="Aplicație desktop Windows local-first: combină prioritățile sarcinilor, estimările realiste de timp și monitorizarea integrată a activităților fără cloud sau telemetrie.">
+<meta name="twitter:image" content="https://prionudge.com/assets/img/og.jpg">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<noscript><style>[data-reveal]{opacity:1;transform:none}[data-reveal] [data-reveal]{opacity:1;transform:none}</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PrioNudge",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "0.1.21",
+  "description": "Aplicație desktop Windows local-first de gestionare a sarcinilor și monitorizare a activităților, creată pentru a elimina ezitarea în alegerea priorităților.",
+  "inLanguage": "ro",
+  "url": "https://prionudge.com/ro/",
+  "downloadUrl": "https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe",
+  "offers": {
+    "@type": "Offer",
+    "price": "14.99",
+    "priceCurrency": "EUR",
+    "priceValidUntil": "2027-12-31",
+    "availability": "https://schema.org/InStock"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Izzaldin Samir",
+    "url": "https://ezzulddin.com"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Sari la conținut</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="#top" aria-label="PrioNudge, înapoi la început">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><use href="#pn-mark"/></svg>
+      </span>
+      <span class="nav__wordmark">PrioNudge</span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a class="nav__link" href="#features">Flux de lucru</a>
+      <a class="nav__link" href="#tech">Creat pentru Windows</a>
+      <a class="nav__link" href="#pricing">Preț</a>
+      <a class="nav__link" href="https://github.com/IzzaldinSamir/prionudge-releases" target="_blank" rel="noopener">GitHub</a>
+      <div class="lang-switcher" role="navigation" aria-label="Language selection / Schimbă limba">
+        <a class="lang-switcher__btn" href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a class="lang-switcher__btn is-active" href="./" hreflang="ro" lang="ro" aria-current="page" aria-label="Română">RO</a>
+      </div>
+      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe"><span class="nav-dl-long">Descarcă proba</span><span class="nav-dl-short">Descarcă</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="top">
+    <div class="hero__ambiance" aria-hidden="true">
+      <div class="hero__aura"></div>
+      <div class="hero__grid"></div>
+      <div class="hero__vignette"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Aplicație desktop Windows &middot; v0.1.21 disponibilă</p>
+
+      <h1 class="hero__title" data-reveal>Nu-ți mai gestiona la nesfârșit lista.<br><span class="grad">Află direct ce ai de făcut.</span></h1>
+
+      <p class="hero__lead" data-reveal>
+        PrioNudge combină prioritățile sarcinilor, estimările realiste de timp și monitorizarea integrată a activităților
+        pentru a elimina ezitarea în alegerea priorităților. Local-first, ghidat de tastatură și optimizat pentru Windows.
+      </p>
+
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
+          Descarcă gratuit (14 zile)
+        </a>
+        <a class="btn btn--ghost btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
+          Cumpără licența Founder &mdash; 14,99 &euro;
+        </a>
+      </div>
+
+      <div class="hero__meta" data-reveal>
+        <span class="hero__meta-item hero__meta-item--highlight">
+          <span class="hero__meta-dot" aria-hidden="true"></span>
+          Acces timpuriu Founder <span class="hero__meta-price">14,99 &euro;</span> plată unică
+        </span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Licență perpetuă</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">14 zile perioadă de probă</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Până la 3 dispozitive</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">SQLite local</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <span class="hero__meta-item">Fără cont obligatoriu</span>
+        <span class="hero__meta-sep" aria-hidden="true">&middot;</span>
+        <a class="hero__meta-link" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64_en-US.msi" data-dl="msi">Instalator MSI</a>
+      </div>
+    </div>
+
+    <div class="hero__stage" data-reveal>
+      <figure class="shot" aria-label="Spațiul de lucru Astăzi din aplicația PrioNudge">
+        <span class="shot__glow" aria-hidden="true"></span>
+        <span class="shot__rim" aria-hidden="true"></span>
+        <div class="shot__frame">
+          <img
+            src="../assets/img/hero-today.webp"
+            width="2800" height="1750"
+            alt="Spațiul de lucru Astăzi din PrioNudge v0.1.21. Secțiunile Acum și Urmează afișează sarcini prioritizate cu etichete de progres. Inspectorul afișează programarea, protecția estimării inițiale și atributele de optimizare."
+            fetchpriority="high" decoding="async">
+          <span class="shot__sheen" aria-hidden="true"></span>
+          <span class="shot__cursor-glow" aria-hidden="true"></span>
+        </div>
+        <figcaption class="shot__caption">
+          Spațiul de lucru Astăzi în PrioNudge v0.1.21 — Acum, Urmează și Mai târziu rămân clar separate, cu indicator live de capacitate, etichete de proiect și inspector instant de sarcini.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
+
+  <!-- ======================= FILOSOFIE DE DESIGN ======================= -->
+  <section class="section section--why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="editorial">
+        <div class="editorial__intro" data-reveal>
+          <p class="section__eyebrow">Filosofie de design</p>
+          <h2 class="section__title" id="why-title">Majoritatea aplicațiilor îți cer disciplină strictă.<br><span class="dim">PrioNudge îți cere mai puțin.</span></h2>
+          <p class="section__lead">Munca reală nu constă în organizarea sarcinilor, ci în realizarea lor. PrioNudge reduce la minimum deciziile mărunte, pentru ca tu să rămâi concentrat.</p>
+        </div>
+
+        <div class="principles" data-reveal>
+          <article class="principle">
+            <span class="principle__num" aria-hidden="true">01</span>
+            <div class="principle__body">
+              <h3>Decide mai puțin</h3>
+              <p>Acum, Urmează, Inbox și Mai târziu sunt stări distincte, nu o listă interminabilă. Lucrurile nu devin toate urgente simultan, iar următorul pas este deja stabilit.</p>
+            </div>
+          </article>
+          <article class="principle">
+            <span class="principle__num" aria-hidden="true">02</span>
+            <div class="principle__body">
+              <h3>Lucrează cu timpul, nu doar cu bife</h3>
+              <p>Estimările de durată, sesiunile Focus și monitorizarea integrată fac volumul real de muncă vizibil înainte să apară epuizarea.</p>
+            </div>
+          </article>
+          <article class="principle">
+            <span class="principle__num" aria-hidden="true">03</span>
+            <div class="principle__body">
+              <h3>Rămâi în afara aplicației</h3>
+              <p>Adăugarea rapidă, comenzile rapide globale și panoul din bara de sistem îți permit să adaugi și să finalizezi sarcini fără să-ți întrerupi fluxul de lucru.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
+
+  <!-- ======================= FLUXUL DE PRODUS ======================= -->
+  <section class="section section--features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="section__eyebrow">O singură aplicație &middot; Un flux complet</p>
+        <h2 class="section__title" id="features-title">Funcțiile pe care le vei folosi cu adevărat.</h2>
+        <p class="section__lead">Un flux neîntrerupt: de la stabilirea priorităților până la imaginea clară a timpului petrecut efectiv.</p>
+      </div>
+
+      <!-- Workflow rail -->
+      <nav class="workflow-rail" data-reveal aria-label="Un flux complet conectat în șase etape">
+        <a class="workflow-step" href="#optimize">
+          <span class="workflow-step__num">01</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Decide</span>
+            <span class="workflow-step__meta">Triaj inteligent</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#capture">
+          <span class="workflow-step__num">02</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Adaugă</span>
+            <span class="workflow-step__meta">Adăugare rapidă</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#focus">
+          <span class="workflow-step__num">03</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Lucrează</span>
+            <span class="workflow-step__meta">Sesiune Focus</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#tracker">
+          <span class="workflow-step__num">04</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Monitorizează</span>
+            <span class="workflow-step__meta">Acuratețe estimări</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#projects">
+          <span class="workflow-step__num">05</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Proiecte</span>
+            <span class="workflow-step__meta">Privire de ansamblu</span>
+          </div>
+        </a>
+        <span class="workflow-rail__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <a class="workflow-step" href="#recurring">
+          <span class="workflow-step__num">06</span>
+          <div class="workflow-step__body">
+            <span class="workflow-step__name">Repetă</span>
+            <span class="workflow-step__meta">Ciclu automat</span>
+          </div>
+        </a>
+      </nav>
+
+      <!-- Stage 01: Optimize -->
+      <article class="feature feature--optimize" id="optimize" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker">Etapa 01 &middot; Optimizator pentru timpul liber</div>
+          <h3>Transformă o fereastră de timp liber într-un plan gata de execuție.</h3>
+          <p>Spune-i aplicației cât timp ai la dispoziție, unde te afli și ce nivel de energie ai. PrioNudge selectează sarcinile potrivite și generează un plan clar pe care îl poți începe imediat.</p>
+          <ul class="feature__list">
+            <li>Corelează sarcinile cu timpul disponibil, locația (Acasă, Birou, În deplasare) și energia ta</li>
+            <li>Evidențiază un singur pas următor, scutindu-te de privitul unei liste lungi și copleșitoare</li>
+            <li>Transformă direct &bdquo;am 25 de minute libere&rdquo; în progres concret și finalizat</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame">
+            <img src="../assets/img/detail-optimize.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="Fereastra Optimizatorului pentru timpul liber: selectarea unui interval disponibil de 25 de minute cu energie ridicată, dispozitiv computer și locație birou ordonează sarcinile într-un plan executabil.">
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Timp + context = pasul următor</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">Optimizatorul corelează timpul liber, nivelul de energie și dispozitivul pentru a construi un plan acționabil.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 02: Quick Capture -->
+      <article class="feature feature--capture feature--reverse" id="capture" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker">Etapa 02 &middot; Adăugare rapidă</div>
+          <h3>Tastează o singură dată. PrioNudge structurează restul.</h3>
+          <p>Apasă <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> de oriunde din Windows. Datele calendaristice, duratele, prioritățile, recurența și secțiunile destinație sunt extrase în milisecunde, permițându-ți să revii instant la lucru.</p>
+          <ul class="feature__list">
+            <li>Comandă rapidă globală <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> accesibilă din orice aplicație Windows</li>
+            <li>Procesare intuitivă pentru dată, prioritate și durată (ex.: &bdquo;Vineri 30m !high !now&rdquo;)</li>
+            <li>Recunoaște intervale recurente precum &bdquo;în fiecare luni&rdquo; sau &bdquo;lunar&rdquo;</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame">
+            <img src="../assets/img/detail-capture.webp" width="2280" height="1568" loading="lazy" decoding="async"
+              alt="Fereastra pop-up de adăugare rapidă procesând textul 'Review PR notes Friday 30m !high !now' în segmente structurate pentru titlu, dată, durată, prioritate și secțiune.">
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Comandă globală &middot; Procesare instantanee</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">Sistemul de analiză transformă un singur rând de text în metadate structurate, fără să te scoată din ritm.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 03: Focus -->
+      <article class="feature feature--focus" id="focus" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker">Etapa 03 &middot; Modul Focus</div>
+          <h3>O singură sarcină. Un cronometru. Zero distrageri.</h3>
+          <p>Alege un interval prestabilit, pornește cronometrul și lasă restul activităților să treacă în plan secund. Modul Focus ține sarcina activă în prim-plan, însoțită de peisaje sonore ambientale pentru atenuarea zgomotului din jur.</p>
+          <ul class="feature__list">
+            <li>Intervale prestabilite de 15, 25, 45 sau 60 de minute, plus durate personalizate</li>
+            <li>Întrerupe, reia și marchează sarcina ca finalizată direct din interfața cronometrului</li>
+            <li>Peisaje sonore ambientale integrate (Ploaie liniștită, Valurile oceanului, Zgomot roz și brun)</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame">
+            <img src="../assets/img/detail-focus.webp" width="1600" height="1000" loading="lazy" decoding="async"
+              alt="Modul Focus: un spațiu dedicat unei singure sarcini cu numărătoare inversă, intervale prestabilite de la 15 la 60 de minute, întrerupere, finalizare și controale de sunet ambiental.">
+          </div>
+          <figcaption class="feature__caption">Modul Focus păstrează sarcina curentă și cronometrul în prim-plan, în timp ce restul elementelor se estompează.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 04: Activity Tracker -->
+      <article class="feature feature--tracker feature--reverse" id="tracker" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker">Etapa 04 &middot; Tracker de activități &middot; v0.1.21</div>
+          <h3>Sarcinile îți arată ce ai plănuit.<br>Trackerul îți arată unde s-a dus timpul efectiv.</h3>
+          <p>Închide cercul dintre planificare și realitate: estimarea sarcinii &rarr; sesiunea de focus &rarr; timpul real înregistrat. Pornește cronometre cu un singur clic pentru activitățile salvate, înregistrează sesiunile pe măsură ce lucrezi și accesează <strong>Perspectivele privind acuratețea estimărilor</strong>.</p>
+          <ul class="feature__list">
+            <li><strong>Perspective privind acuratețea estimărilor:</strong> Compară estimările inițiale cu timpul real înregistrat de cronometru, dezvăluind dacă tinzi să subestimezi, să supraestimezi sau să fii precis</li>
+            <li><strong>Protecția estimării inițiale (Baseline Estimate Protection):</strong> Blochează estimarea inițială în momentul începerii lucrului, păstrând credibilitatea datelor istorice de acuratețe</li>
+            <li>Obiective zilnice cu indicatori de atingere și mini-grafice de viteză pe ultimele 7 zile</li>
+            <li>Comutare configurabilă a zilei (Day Rollover), astfel încât sesiunile nocturne să fie atribuite obiectivelor zilei precedente</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame feature__frame--tracker">
+            <img src="../assets/img/detail-tracker.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="Trackerul de activități din PrioNudge v0.1.21: bara de acuratețe a estimărilor, rezumatul ritmului pe 7 zile, activitățile salvate cu obiective zilnice și istoricul cronologic.">
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Acuratețea estimărilor &middot; v0.1.21</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">Trackerul conectează obiectivele zilnice, ritmul pe 7 zile și acuratețea estimărilor direct la sarcinile planificate.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 05: Project Intelligence -->
+      <article class="feature feature--project" id="projects" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker">Etapa 05 &middot; Inteligența proiectelor &middot; v0.1.21</div>
+          <h3>Asociază activitățile la proiecte.<br>Vezi totaluri automate pentru sarcini și timp.</h3>
+          <p>Inteligența proiectelor unește lista de sarcini cu timpul monitorizat. Asociază activități proiectelor pentru a vedea orele cumulate, angajamentele deschise și sugestii inteligente. Când programul devine prea încărcat, <strong>Echilibrează ziua (Balance Today)</strong> oferă recomandări clare pentru a-ți reorganiza volumul de muncă fără stres.</p>
+          <ul class="feature__list">
+            <li><strong>Totaluri automate pe proiect:</strong> Timp monitorizat astăzi, total pe 7 zile, sarcini deschise și timp rămas calculate instantaneu</li>
+            <li><strong>Sugestii inteligente de activități:</strong> Propune automat activitatea cea mai relevantă atunci când lucrezi la sarcini legate de un proiect</li>
+            <li><strong>Echilibrează ziua (Balance Today):</strong> Sugerează ajustări valabile doar pentru ziua curentă, fără a afecta programul permanent al obiectivelor</li>
+            <li><strong>Omite astăzi (Skip Today):</strong> Pune pe pauză obiectivul oricărei activități pentru restul zilei, fără a modifica setările generale</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame">
+            <img src="../assets/img/detail-project.webp" width="2800" height="1750" loading="lazy" decoding="async"
+              alt="Privirea de ansamblu asupra proiectelor în PrioNudge v0.1.21: antet de sumar arătând timpul monitorizat astăzi, totalul pe 7 zile, numărul de sarcini deschise, durata rămasă și activitățile asociate.">
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Totaluri proiecte &amp; Echilibrare zilnică</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">Inteligența proiectelor centralizează sarcinile restante și orele monitorizate în statistici clare pe proiect.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Stage 06: Recurring Tasks -->
+      <article class="feature feature--recurring feature--reverse" id="recurring" data-reveal>
+        <div class="feature__copy">
+          <div class="feature__kicker" id="recurring-title">Etapa 06 &middot; Sarcini recurente</div>
+          <h3>Setează o singură dată. Revine exact când trebuie.</h3>
+          <p>Rutinele zilnice, sarcinile din zilele lucrătoare, activitățile săptămânale și cele lunare se recreează automat la finalizarea fiecărei apariții, în timp ce istoricul aparițiilor trecute este păstrat intact.</p>
+          <ul class="feature__list">
+            <li>Opțiuni flexibile de recurență: zilnic, zile lucrătoare, săptămânal și lunar</li>
+            <li>Adăugare rapidă intuitivă prin formulări naturale precum &bdquo;în fiecare luni&rdquo; sau &bdquo;lunar&rdquo;</li>
+            <li>Finalizarea unei apariții generează automat următoarea sarcină conform programului, păstrând înregistrările anterioare în istoric</li>
+          </ul>
+        </div>
+        <figure class="feature__media">
+          <div class="feature__frame feature__frame--recurrence" aria-label="Previzualizarea programului de sarcini recurente">
+            <div class="recurrence-demo">
+              <div class="recurrence-demo__header">
+                <div class="recurrence-demo__title-group">
+                  <span class="recurrence-demo__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4V6H7a4 4 0 0 0-4 4v1H1v-1a6 6 0 0 1 6-6h10V1zm-10 22l-4-4 4-4v3h10a4 4 0 0 0 4-4v-1h2v1a6 6 0 0 1-6 6H7v3z"/></svg>
+                  </span>
+                  <span class="recurrence-demo__heading">Program de recurență</span>
+                </div>
+                <span class="recurrence-demo__status">Următoarea apariție la finalizare</span>
+              </div>
+
+              <div class="recurrence-demo__chips" role="group" aria-label="Intervale acceptate">
+                <span class="recurrence-chip">Zilnic</span>
+                <span class="recurrence-chip">Zile lucrătoare</span>
+                <span class="recurrence-chip recurrence-chip--active">
+                  <span class="recurrence-chip__dot" aria-hidden="true"></span>
+                  Săptămânal
+                </span>
+                <span class="recurrence-chip">Lunar</span>
+              </div>
+
+              <div class="recurrence-demo__flow">
+                <div class="recurrence-demo__item recurrence-demo__item--completed">
+                  <div class="recurrence-demo__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>
+                  </div>
+                  <div class="recurrence-demo__meta">
+                    <span class="recurrence-demo__name">Planificare sprint &amp; retrospecție backlog</span>
+                    <span class="recurrence-demo__date">Finalizat Luni, 21 sep &middot; Înregistrat în istoric</span>
+                  </div>
+                  <span class="recurrence-demo__badge">Istoric</span>
+                </div>
+
+                <div class="recurrence-demo__connector" aria-hidden="true">
+                  <span class="recurrence-demo__line"></span>
+                  <span class="recurrence-demo__renew-pill">Finalizat &rarr; Următoarea apariție a fost creată</span>
+                </div>
+
+                <div class="recurrence-demo__item recurrence-demo__item--active">
+                  <div class="recurrence-demo__circle" aria-hidden="true"></div>
+                  <div class="recurrence-demo__meta">
+                    <span class="recurrence-demo__name">Planificare sprint &amp; retrospecție backlog</span>
+                    <span class="recurrence-demo__date">Următoarea apariție &middot; În fiecare luni</span>
+                  </div>
+                  <span class="recurrence-demo__tag">Urmează</span>
+                </div>
+              </div>
+            </div>
+            <span class="feature__callout" aria-hidden="true">
+              <span class="feature__callout-dot"></span>
+              <span>Sarcină nouă &middot; Istoric intact</span>
+            </span>
+          </div>
+          <figcaption class="feature__caption">
+            Finalizarea unei apariții generează automat următoarea sarcină programată, fără pierderea istoricului.
+          </figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
+
+  <!-- ======================= WINDOWS DESKTOP / LOCAL-FIRST ======================= -->
+  <section class="section section--tech" id="tech" aria-labelledby="tech-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <div>
+          <p class="section__eyebrow">Creat pentru Windows &middot; Fundație local-first</p>
+          <h2 class="section__title" id="tech-title">O aplicație desktop dedicată,<br><span class="dim">nu încă o filă în browser.</span></h2>
+        </div>
+        <p class="section__lead">PrioNudge se instalează direct pe Windows ca o aplicație desktop de sine stătătoare, cu butoane native de fereastră, pornire rapidă din bara de sistem și stocare local-first. Datele tale de productivitate rămân pe PC-ul tău &mdash; fără conturi obligatorii, fără telemetrie și fără sincronizarea sarcinilor în cloud.</p>
+      </div>
+
+      <div class="bento" data-reveal>
+        <article class="bento__card bento__card--large">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7c0-2.757-2.243-5-5-5zm0 2c1.654 0 3 1.346 3 3v3H9V7c0-1.654 1.346-3 3-3z"/></svg>
+          </span>
+          <h3>Stocare local-first în SQLite</h3>
+          <p>Sarcinile, notițele și sesiunile de monitorizare rămân pe calculatorul tău într-o bază de date SQLite compatibilă ACID cu mod WAL. Datele tale nu sunt trimise în cloud și nu sunt analizate. Aplicația utilizează rețeaua exclusiv pentru validarea semnăturii la actualizări și verificarea licenței.</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+          </span>
+          <h3>Actualizări verificate prin semnătură</h3>
+          <p>Versiunile noi se descarcă și se instalează în siguranță numai după ce pachetul trece verificarea criptografică a semnăturii (Tauri minisign).</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+          </span>
+          <h3>Ergonomie centrată pe tastatură</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>K</kbd> pentru paleta de comenzi, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> pentru adăugare rapidă globală, navigare cu tastele <kbd>J</kbd>/<kbd>K</kbd> și tastele <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pentru mutare între Acum, Urmează și Mai târziu.</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 16h16v2H4zm0-6h10v2H4zm0-6h16v2H4z"/></svg>
+          </span>
+          <h3>Arhitectură nativă pentru Windows</h3>
+          <p>Bară de titlu întunecată personalizată cu controale native, integrare cu bara de sistem (System Tray) cu mini-fereastră preîncărcată instant și comenzi rapide globale optimizate pentru Windows 10 &amp; 11.</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+          </span>
+          <h3>Mementouri native cu oră fixă</h3>
+          <p>Sarcinile programate la o anumită oră trimit notificări native de Windows chiar și atunci când PrioNudge este minimizat sau rulează discret în fundal.</p>
+        </article>
+
+        <article class="bento__card">
+          <span class="bento__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A8.001 8.001 0 0 1 4.07 11H5a1 1 0 0 1 0-2h-.93A8.001 8.001 0 0 1 11 4.07V5a1 1 0 0 1 2 0v-.93A8.001 8.001 0 0 1 19.93 11H19a1 1 0 0 1 0 2h.93A8.001 8.001 0 0 1 13 16.93zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
+          </span>
+          <h3>Interfață bilingvă: română și engleză</h3>
+          <p>Suport complet bilingv în întreaga interfață. Poți comuta cu ușurință între Română și English din meniul Preferințe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
+
+  <!-- ======================= ACCES TIMPURIU FOUNDER & PREȚ ======================= -->
+  <section class="section section--early-access" id="pricing" aria-labelledby="early-access-title">
+    <div class="container">
+      <div class="early-access" data-reveal>
+        <div class="early-access__intro">
+          <p class="section__eyebrow" id="early-access-title">Acces timpuriu Founder</p>
+          <p class="early-access__price">14,99 &euro; <span>plată unică</span></p>
+          <div style="margin-top: 20px;">
+            <a class="btn btn--primary btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
+              Cumpără licența Founder
+            </a>
+          </div>
+          <p class="early-access__subtext">Procesat în siguranță prin Creem ca Merchant of Record. Carduri bancare, Apple Pay &amp; Google Pay.</p>
+        </div>
+        <div class="early-access__body">
+          <p>Accesul timpuriu Founder pentru PrioNudge este disponibil ca achiziție unică &mdash; o licență perpetuă pentru versiunea achiziționată de software, activare pe până la trei dispozitive Windows și fără abonament.</p>
+          <p>Fiecare descărcare include o perioadă completă de probă de 14 zile pe dispozitivul local, fără a necesita cont, astfel încât poți evalua întreaga aplicație înainte sau după cumpărare.</p>
+          <div class="early-access__pills" aria-label="Termeni principali ai licenței">
+            <span class="early-access__pill">Licență perpetuă</span>
+            <span class="early-access__pill">Până la 3 activări</span>
+            <span class="early-access__pill">14 zile de probă incluse</span>
+            <span class="early-access__pill">Fără abonament</span>
+            <span class="early-access__pill">Windows 10 &amp; 11</span>
+            <span class="early-access__pill">Confidențialitate local-first</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq" data-reveal>
+        <div class="faq__head">
+          <p class="section__eyebrow">Întrebări frecvente</p>
+          <h3 class="faq__title">Tot ce trebuie să știi despre PrioNudge.</h3>
+        </div>
+
+        <div class="faq__grid">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Cum funcționează perioada gratuită de probă de 14 zile?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>Fiecare descărcare include o perioadă completă de probă de 14 zile pe dispozitivul local, cu toate funcțiile active (sarcini, tracker, optimizator, peisaje sonore). Perioada de probă începe automat la prima deschidere a aplicației PrioNudge pe calculatorul tău cu Windows. Nu este necesară crearea unui cont, înregistrarea adresei de e-mail sau introducerea unui card bancar.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Ce include licența perpetuă?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>Licența de acces timpuriu Founder este o achiziție unică de 14,99 &euro;, fără taxe recurente. Aceasta îți conferă dreptul perpetuu de a utiliza versiunea achiziționată de PrioNudge pe o perioadă nedeterminată, pe maximum trei dispozitive Windows personale. Licența nu include o promisiune nefondată de actualizări majore gratuite pe viață.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Funcționează PrioNudge complet offline?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>Da. Toate sarcinile, prioritățile, notițele și istoricul de monitorizare sunt stocate local, într-o bază de date SQLite de pe dispozitivul tău. PrioNudge nu trimite niciodată datele tale de productivitate în cloud. Conexiunea la internet este folosită exclusiv pentru activarea/validarea licenței și verificarea actualizărilor semnate digital.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Cum funcționează activările pe dispozitive și transferul licenței?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>O singură cheie de licență poate fi activă simultan pe cel mult trei calculatoare cu Windows. Dacă îți schimbi calculatorul sau reinstalezi sistemul de operare, poți dezactiva un dispozitiv direct din aplicație (Preferințe &rarr; Licență) pentru a elibera un loc de activare.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Care sunt cerințele de sistem?</span>
+              <svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq__answer">
+              <p>PrioNudge este compatibil cu sistemele pe 64 de biți Windows 10 (versiunea 1809 sau mai nouă) și Windows 11. Se instalează ca un executabil desktop ușor și rapid, cu integrare nativă în bara de sistem și suport complet pentru comenzi rapide de la tastatură.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span class="section-divider__glow"></span></div>
+
+  <!-- ======================= FINAL CTA ======================= -->
+  <section class="section cta" id="cta-final" aria-labelledby="cta-title">
+    <div class="cta__ambiance" aria-hidden="true">
+      <div class="cta__aura"></div>
+      <div class="cta__vignette"></div>
+    </div>
+    <div class="container cta__inner">
+      <div class="cta__mark" aria-hidden="true" data-reveal>
+        <svg viewBox="0 0 512 512" focusable="false"><use href="#pn-mark"/></svg>
+      </div>
+      <h2 class="cta__title" id="cta-title" data-reveal>Petrece mai puțin timp decizând.<br><span class="grad">Începe cu PrioNudge.</span></h2>
+      <div class="hero__actions hero__actions--center" data-reveal>
+        <a class="btn btn--primary btn--lg" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
+          Descarcă gratuit (14 zile)
+        </a>
+        <a class="btn btn--ghost btn--lg" href="https://www.creem.io/payment/prod_1BqxU98ycaVoMaJATs4lzS" target="_blank" rel="noopener">
+          Cumpără licența Founder &mdash; 14,99 &euro;
+        </a>
+      </div>
+      <p class="hero__note hero__note--center" data-reveal>
+        <span class="ver" data-version>v0.1.21</span>
+        <span aria-hidden="true">&middot;</span> Windows 10 &amp; 11
+        <span aria-hidden="true">&middot;</span> 14 zile perioadă de probă
+        <span aria-hidden="true">&middot;</span> <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases/latest" target="_blank" rel="noopener">Toate versiunile</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="mark mark--sm" aria-hidden="true">
+        <svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><use href="#pn-mark"/></svg>
+      </span>
+      <div>
+        <span class="footer__name">PrioNudge</span>
+        <span class="footer__tagline">Productivitate local-first pentru Windows.</span>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Subsol">
+      <a href="mailto:support@prionudge.com">Asistență</a>
+      <a href="privacy.html">Confidențialitate</a>
+      <a href="terms.html">Termeni</a>
+      <a href="https://github.com/IzzaldinSamir/prionudge-releases" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener">Versiuni</a>
+      <div class="lang-switcher lang-switcher--footer" role="navigation" aria-label="Language / Limbă">
+        <a class="lang-switcher__btn" href="../" hreflang="en" lang="en">EN</a>
+        <a class="lang-switcher__btn is-active" href="./" hreflang="ro" lang="ro" aria-current="page">RO</a>
+      </div>
+    </nav>
+    <p class="footer__copy">&copy; 2026 <a href="https://ezzulddin.com/" class="footer__author-link" target="_blank" rel="noopener">Izzaldin Samir</a></p>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<aside class="sticky-cta" id="sticky-cta" aria-label="Descarcă PrioNudge" hidden>
+  <a class="sticky-cta__btn" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">
+    <svg class="sticky-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5 10.2 4.4v6.9H3zM11.4 4.2 21 3v8.3h-9.6zM3 12.7h7.2v6.9L3 18.5zM11.4 12.7H21V21l-9.6-1.4z"/></svg>
+    <span>Descarcă PrioNudge</span>
+    <span class="ver" data-version>v0.1.21</span>
+  </a>
+</aside>
+
+<!-- Shared brand mark and icons -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="pn-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#242621"/><stop offset="100%" stop-color="#141512"/>
+    </linearGradient>
+    <g id="pn-mark">
+      <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#pn-bg)" stroke="#4A4E46" stroke-width="14"/>
+      <rect x="110" y="284" width="230" height="84" rx="42" fill="#D97757"/>
+      <path d="M 180 144 L 348 144 L 416 186 L 348 228 L 180 228 A 42 42 0 0 1 180 144 Z" fill="#EA9A3E"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

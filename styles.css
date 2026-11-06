@@ -321,6 +321,7 @@ kbd {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 0;
 }
 .mark { display: block; width: 26px; height: 26px; flex: none; }
 .mark svg { width: 100%; height: 100%; }
@@ -344,6 +345,52 @@ kbd {
   transition: color 0.18s var(--ease);
 }
 .nav__link:hover { color: var(--text); }
+
+/* ---------- language switcher ---------- */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+}
+.lang-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+  line-height: 1;
+}
+.lang-switcher__btn:hover {
+  color: var(--text);
+}
+.lang-switcher__btn.is-active {
+  background: rgba(234, 154, 62, 0.16);
+  color: var(--amber);
+  border: 1px solid rgba(234, 154, 62, 0.32);
+  cursor: default;
+  pointer-events: none;
+}
+.lang-switcher__btn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+.lang-switcher--footer {
+  margin-left: 4px;
+}
 
 /* =========================================================
    HERO
@@ -1592,7 +1639,8 @@ kbd {
 }
 
 @media (max-width: 680px) {
-  .nav__inner { height: 62px; }
+  .nav__inner { height: 62px; gap: 10px; }
+  .nav__links { gap: 10px; }
   .nav__link { display: none; }
 
   .hero__actions { width: 100%; flex-direction: column; align-items: stretch; }
@@ -1669,6 +1717,23 @@ kbd {
   .cta__title { font-size: 1.65rem; }
   .recurrence-chip { padding: 5px 10px; font-size: 0.76rem; }
   .recurrence-demo__name { font-size: 0.82rem; }
+}
+
+@media (max-width: 380px) {
+  .nav__inner { gap: 6px; }
+  .nav__links { gap: 6px; }
+  .nav .btn--sm {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    min-height: 34px;
+  }
+  .lang-switcher {
+    padding: 2px;
+    font-size: 0.68rem;
+  }
+  .lang-switcher__btn {
+    padding: 2px 6px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -1849,4 +1914,10 @@ kbd {
     background: linear-gradient(180deg, rgba(234, 154, 62, 0.12) 0%, rgba(234, 154, 62, 0.04) 100%);
     border-color: rgba(234, 154, 62, 0.32);
   }
+}
+
+.nav-dl-short { display: none; }
+@media (max-width: 340px) {
+  .nav-dl-long { display: none; }
+  .nav-dl-short { display: inline; }
 }
