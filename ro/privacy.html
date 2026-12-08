@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politica de confidențialitate — PrioNudge</title>
-<meta name="description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără sincronizare în cloud, fără telemetrie și modul în care licențierea folosește rețeaua.">
+<meta name="description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără telemetrie, utilizarea rețelei pentru licențiere/actualizări și detalii despre Google Calendar Bridge opțional.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C0B">
 
@@ -18,13 +18,13 @@
 <meta property="og:locale" content="ro_RO">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Politica de confidențialitate — PrioNudge">
-<meta property="og:description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără sincronizare în cloud, fără telemetrie și modul în care licențierea folosește rețeaua.">
+<meta property="og:description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără telemetrie, utilizarea rețelei pentru licențiere/actualizări și detalii despre Google Calendar Bridge opțional.">
 <meta property="og:url" content="https://prionudge.com/ro/privacy.html">
 <meta property="og:image" content="https://prionudge.com/assets/img/og.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Politica de confidențialitate — PrioNudge">
-<meta name="twitter:description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără sincronizare în cloud, fără telemetrie și modul în care licențierea folosește rețeaua.">
+<meta name="twitter:description" content="Politica de confidențialitate PrioNudge: date locale pentru sarcini și tracker, fără telemetrie, utilizarea rețelei pentru licențiere/actualizări și detalii despre Google Calendar Bridge opțional.">
 <meta name="twitter:image" content="https://prionudge.com/assets/img/og.jpg">
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
         <a class="lang-switcher__btn" href="../privacy.html" hreflang="en" lang="en" aria-label="English">EN</a>
         <a class="lang-switcher__btn is-active" href="privacy.html" hreflang="ro" lang="ro" aria-current="page" aria-label="Română">RO</a>
       </div>
-      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">Descarcă</a>
+      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.22/PrioNudge_0.1.22_x64-setup.exe" data-dl="exe">Descarcă</a>
     </nav>
   </div>
 </header>
@@ -67,30 +67,47 @@
     </header>
 
     <div class="legal__body" data-reveal>
-      <p><strong>Data intrării în vigoare:</strong> octombrie 2026</p>
+      <p><strong>Data intrării în vigoare:</strong> decembrie 2026</p>
 
       <p>Această Politică de confidențialitate descrie modul în care PrioNudge tratează informațiile atunci când utilizezi aplicația desktop PrioNudge pentru Windows și vizitezi site-ul web PrioNudge la adresa <a href="https://prionudge.com/ro/">prionudge.com</a>.</p>
 
       <h2>Date de productivitate stocate local (Local-first)</h2>
-      <p>PrioNudge stochează sarcinile, prioritățile, istoricul de monitorizare a timpului, estimările de durată și toate datele conexe de productivitate exclusiv pe calculatorul tău cu Windows. Noi nu găzduim baza ta de date și nu oferim servicii de sincronizare a sarcinilor în cloud. Datele tale zilnice de lucru rămân în totalitate pe dispozitivul pe care au fost create.</p>
+      <p>PrioNudge stochează sarcinile, prioritățile, istoricul de monitorizare a timpului, estimările de durată și datele conexe de productivitate local, pe calculatorul tău cu Windows, într-o bază de date SQLite. Noi nu găzduim baza ta de date și nu operăm servere cloud PrioNudge pentru sincronizarea sarcinilor. Cu excepția cazului în care activezi explicit integrarea opțională Google Calendar Bridge descrisă mai jos, datele tale zilnice de lucru rămân pe dispozitivul pe care au fost create.</p>
 
       <h2>Fără telemetrie, fără analitice, fără cookie-uri</h2>
       <p>Aplicația desktop PrioNudge nu utilizează servicii de telemetrie sau analitice. Site-ul web PrioNudge nu utilizează cookie-uri de analiză, publicitate sau urmărire a comportamentului utilizatorilor.</p>
 
       <h2>Utilizarea rețelei</h2>
-      <p>Fiind o aplicație desktop, anumite funcții specifice utilizează în mod natural conexiunea la internet:</p>
+      <p>Fiind o aplicație desktop, anumite funcții specifice utilizează conexiunea la internet:</p>
       <ul>
-        <li><strong>Verificarea versiunilor și a actualizărilor.</strong> Aplicația poate verifica existența unor versiuni noi și validează integritatea pachetelor de actualizare.</li>
+        <li><strong>Verificarea versiunilor și a actualizărilor.</strong> Aplicația poate verifica existența unor versiuni noi și validează criptografic integritatea pachetelor de actualizare înainte de instalare.</li>
         <li><strong>Licențiere.</strong> Dacă activezi o licență comercială PrioNudge, aplicația comunică securizat cu serviciul de licențiere pentru a valida cheia de licență și dreptul de utilizare. Aceasta este o rută de rețea strict delimitată și deliberată, utilizată exclusiv pentru activare, validare periodică și dezactivare.</li>
+        <li><strong>Google Calendar Bridge (opțional / opt-in).</strong> Dezactivat implicit. Doar dacă alegi explicit să configurezi și să conectezi un cont Google din Preferințe &rarr; Integrări, PrioNudge comunică direct de pe PC-ul tău Windows cu serviciile Google OAuth și Google Calendar API.</li>
       </ul>
-      <p>Aceste operațiuni de licențiere transmit doar informațiile strict necesare verificării cheii tale de licență. Ele nu conțin și nu transmit niciodată sarcinile, proiectele, notițele sau datele tale de monitorizare.</p>
+      <p>Operațiunile de licențiere transmit doar informațiile strict necesare verificării cheii tale de licență. Ele nu conțin și nu transmit niciodată sarcinile, proiectele, notițele, datele de monitorizare sau datele de calendar.</p>
+
+      <h2>Google Calendar Bridge (opțional)</h2>
+      <p>Dacă alegi să activezi Google Calendar Bridge, PrioNudge comunică direct de pe dispozitivul tău cu serviciile Google (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code> și <code>www.googleapis.com/calendar/v3</code>), fără niciun server intermediar PrioNudge. Google acționează ca furnizor terț pentru datele schimbate cu contul tău Google, conform <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politicii de confidențialitate Google</a>.</p>
+      <ul>
+        <li><strong>Permisiuni OAuth.</strong> Autentificarea folosește fluxul OAuth 2.0 Authorization Code cu PKCE (S256) în browserul sistemului, cu un callback local temporar pe <code>127.0.0.1</code>. PrioNudge solicită exclusiv trei permisiuni restrânse Google Calendar:
+          <ul>
+            <li><code>calendar.app.created</code> &mdash; pentru a crea și gestiona un calendar secundar dedicat numit &bdquo;PrioNudge&rdquo; și evenimentele acestuia. PrioNudge nu modifică și nu șterge evenimente din calendarul tău principal sau din alte calendare Google externe.</li>
+            <li><code>calendar.calendarlist.readonly</code> &mdash; pentru a afișa lista calendarelor tale astfel încât să alegi pe care dorești să le verifici pentru intervale ocupate și pentru a identifica adresa de e-mail a calendarului principal (afișarea stării conexiunii și detectarea schimbării contului).</li>
+            <li><code>calendar.events.readonly</code> &mdash; pentru a citi orele de început/sfârșit, recurența, starea ocupat/liber (transparența), anulările și (opțional) titlurile evenimentelor din calendarele selectate de tine.</li>
+          </ul>
+        </li>
+        <li><strong>Date exportate (sarcini și sesiuni de studiu).</strong> Sunt exportate în calendarul secundar &bdquo;PrioNudge&rdquo; doar sarcinile care au atât dată, cât și oră de început programată și sunt activate pentru sincronizare; termenele limită (due dates) fără oră de început nu sunt exportate niciodată. Evenimentele exportate includ titlul sarcinii (sau titlul generic &bdquo;PrioNudge Study Session&rdquo; dacă activezi modul de confidențialitate pentru titluri), ora de început/sfârșit, fusul orar local, starea ocupat, memento-ul pop-up și metadate interne de asociere. Notițele sarcinilor sunt <strong>excluse implicit</strong> și sunt transmise doar dacă activezi explicit opțiunea &bdquo;Include notițele sarcinilor în evenimentele de calendar&rdquo;. Sesiunile finalizate din Tracker nu sunt exportate niciodată automat; doar la exportul manual declanșat de tine PrioNudge creează un eveniment în calendarul &bdquo;PrioNudge&rdquo; cu intervalul real, durata, titlul (sau eticheta generică) și notițele opționale (dacă sunt activate).</li>
+        <li><strong>Detalii ale evenimentelor importate.</strong> Din calendarele pe care le selectezi (calendarul principal este preselectat la conectarea inițială; calendarul &bdquo;PrioNudge&rdquo; este exclus), PrioNudge importă evenimentele dintr-o fereastră glisantă de 7 zile în urmă până la 30 de zile înainte în baza ta locală SQLite, ca angajamente ocupate doar-citire pentru detectarea conflictelor și ferestrele libere din Optimizator. Evenimentele externe nu sunt transformate niciodată în sarcini PrioNudge. Câmpurile stocate local se limitează la ID-ul/numele calendarului, ID-ul evenimentului, orele de început/sfârșit, fusul orar, indicatorul de toată ziua, starea ocupat/liber, starea confirmat/tentativ/anulat, marcajele de recurență, starea locală de participare și&mdash;dacă opțiunea &bdquo;Afișează titlurile evenimentelor importate&rdquo; este activă&mdash;titlul evenimentului. Descrierile, participanții și atașamentele nu sunt stocate. Dezactivarea opțiunii pentru titluri șterge imediat toate titlurile importate anterior din stocarea locală, păstrând doar blocurile de timp ocupat.</li>
+        <li><strong>Stocarea acreditărilor.</strong> Token-urile OAuth de acces și reîmprospătare, precum și orice Client ID / Client Secret opțional introdus de utilizator, sunt criptate local prin Windows DPAPI (<code>CryptProtectData</code>) în fișiere dedicate (<code>credentials/google_calendar_oauth.dpapi</code> și <code>credentials/google_calendar_client.dpapi</code>) în afara bazei de date <code>prionudge.db</code>. Token-urile și secretele nu sunt stocate niciodată în SQLite, <code>localStorage</code>, jurnale sau fișiere <code>.prionudge-backup</code>. Schimbul și reîmprospătarea token-urilor rulează în backend-ul nativ Rust, astfel încât token-urile de reîmprospătare nu ajung niciodată în WebView.</li>
+        <li><strong>Deconectare și ștergerea datelor.</strong> Apăsarea butonului <strong>Deconectare</strong> din Preferințe &rarr; Integrări suprascrie cu zerouri și șterge fișierul local de token-uri OAuth, șterge din SQLite toate angajamentele importate, lista surselor de calendar, ID-ul calendarului gestionat, marcajul ultimei sincronizări și evidența sesiunilor exportate, și resetează asocierile de sincronizare fără a afecta sarcinile sau istoricul tău local din Tracker. Cât timp contul este conectat, anularea programării sau ștergerea unei sarcini sincronizate fie șterge evenimentul corespunzător din calendarul Google &bdquo;PrioNudge&rdquo; (implicit), fie îl păstrează marcat <code>[Canceled]</code>, conform preferinței alese. Deconectarea din PrioNudge <em>nu</em> șterge automat calendarul &bdquo;PrioNudge&rdquo; sau evenimentele deja exportate în contul tău Google, nu revocă automat autorizarea OAuth pe serverele Google și păstrează eventuala configurație personalizată Client ID/Secret până când o ștergi din Configurarea avansată. Poți șterge calendarul &bdquo;PrioNudge&rdquo; direct din Google Calendar și poți revoca oricând accesul din <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">permisiunile contului tău Google</a>.</li>
+      </ul>
 
       <h2>Achiziții și plăți</h2>
       <p>Achizițiile plătite ale licențelor PrioNudge sunt procesate prin intermediul platformei Creem în calitate de Comerciant Înregistrat (Merchant of Record). Atunci când cumperi o licență, transmiți datele de plată și de contact către Creem, nu direct către PrioNudge. Termenii pentru cumpărători (<a href="https://www.creem.io/buyer-terms" target="_blank" rel="noopener">Buyer Terms of Service</a>) și politica de confidențialitate ale companiei Creem guvernează acest proces de plată. PrioNudge nu colectează și nu stochează datele cardului tău bancar.</p>
 
       <h2>Ce nu facem niciodată</h2>
       <ul>
-        <li>Nu sincronizăm sarcinile sau datele tale de monitorizare în cloud.</li>
+        <li>Nu găzduim baza ta de date și nu sincronizăm sarcinile pe servere cloud PrioNudge (sincronizarea Google Calendar este strict opțională și rulează direct între PC-ul tău și Google).</li>
         <li>Nu rulăm scripturi de telemetrie sau de monitorizare în interiorul aplicației.</li>
         <li>Nu colectăm amprente hardware invazive (device fingerprinting) pentru DRM.</li>
         <li>Nu condiționăm utilizarea datelor tale de productivitate de crearea unui cont online.</li>

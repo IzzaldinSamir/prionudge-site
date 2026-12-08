@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — PrioNudge</title>
-<meta name="description" content="PrioNudge privacy policy: local-first task and tracker data, no cloud syncing, no telemetry, and how licensing and update checks use the network.">
+<meta name="description" content="PrioNudge privacy policy: local-first task and tracker data, no telemetry, how licensing and update checks use the network, and how the opt-in Google Calendar Bridge works.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C0B">
 
@@ -18,13 +18,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ro_RO">
 <meta property="og:title" content="Privacy Policy — PrioNudge">
-<meta property="og:description" content="PrioNudge privacy policy: local-first task and tracker data, no cloud syncing, no telemetry, and how licensing and update checks use the network.">
+<meta property="og:description" content="PrioNudge privacy policy: local-first task and tracker data, no telemetry, how licensing and update checks use the network, and how the opt-in Google Calendar Bridge works.">
 <meta property="og:url" content="https://prionudge.com/privacy.html">
 <meta property="og:image" content="https://prionudge.com/assets/img/og.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy — PrioNudge">
-<meta name="twitter:description" content="PrioNudge privacy policy: local-first task and tracker data, no cloud syncing, no telemetry, and how licensing and update checks use the network.">
+<meta name="twitter:description" content="PrioNudge privacy policy: local-first task and tracker data, no telemetry, how licensing and update checks use the network, and how the opt-in Google Calendar Bridge works.">
 <meta name="twitter:image" content="https://prionudge.com/assets/img/og.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
         <a class="lang-switcher__btn is-active" href="privacy.html" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
         <a class="lang-switcher__btn" href="ro/privacy.html" hreflang="ro" lang="ro" aria-label="Română">RO</a>
       </div>
-      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe" data-dl="exe">Download</a>
+      <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.22/PrioNudge_0.1.22_x64-setup.exe" data-dl="exe">Download</a>
     </nav>
   </div>
 </header>
@@ -67,30 +67,47 @@
     </header>
 
     <div class="legal__body" data-reveal>
-      <p><strong>Effective date:</strong> October 2026</p>
+      <p><strong>Effective date:</strong> December 2026</p>
 
       <p>This Privacy Policy describes how PrioNudge treats information when you use the PrioNudge Windows desktop app and visit the PrioNudge website at <a href="https://prionudge.com/">prionudge.com</a>.</p>
 
       <h2>Local-first productivity data</h2>
-      <p>PrioNudge stores your tasks, priorities, tracker history, time estimates and related productivity data locally on your own Windows device. We do not host your task database or provide cloud task syncing. Your day-to-day productivity data generally stays on the device where it was created.</p>
+      <p>PrioNudge stores your tasks, priorities, tracker history, time estimates and related productivity data locally on your own Windows device in an on-disk SQLite database. We do not host your task database or operate PrioNudge cloud task-syncing servers. Unless you explicitly enable the optional Google Calendar Bridge described below, your productivity data stays on the device where it was created.</p>
 
       <h2>No telemetry, no analytics, no cookies</h2>
       <p>The PrioNudge app does not use telemetry or analytics. The PrioNudge website currently does not use analytics, advertising or tracking cookies.</p>
 
       <h2>Network use</h2>
-      <p>Because PrioNudge is a desktop app, some functions naturally use the internet:</p>
+      <p>Because PrioNudge is a desktop app, some functions use the internet:</p>
       <ul>
-        <li><strong>Release and update checks.</strong> The app may check for new versions and verify update payloads.</li>
+        <li><strong>Release and update checks.</strong> The app may check for new versions and verify update payloads cryptographically before installing.</li>
         <li><strong>Licensing.</strong> If you activate a commercial PrioNudge license, the app communicates with the licensing service to validate your license key and entitlement. This is a deliberate, limited network path for activation, validation and deactivation.</li>
+        <li><strong>Opt-in Google Calendar Bridge.</strong> Disabled by default. Only if you explicitly configure and connect a Google account in Preferences &rarr; Integrations does PrioNudge communicate directly from your Windows PC with Google OAuth and Google Calendar APIs.</li>
       </ul>
-      <p>These licensing operations send only the information needed to verify your license. They do not include your task or tracker data.</p>
+      <p>Licensing operations send only the information needed to verify your license. They do not include your task, tracker, or calendar data.</p>
+
+      <h2>Opt-in Google Calendar Bridge</h2>
+      <p>If you choose to enable the Google Calendar Bridge, PrioNudge connects directly from your device to Google&rsquo;s services (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, and <code>www.googleapis.com/calendar/v3</code>) with no PrioNudge server in between. Google acts as a third-party service provider for any data exchanged with your Google account, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.</p>
+      <ul>
+        <li><strong>OAuth permissions.</strong> Sign-in uses OAuth 2.0 Authorization Code flow with PKCE (S256) in your system browser via a temporary local loopback callback on <code>127.0.0.1</code>. PrioNudge requests only three Google Calendar scopes:
+          <ul>
+            <li><code>calendar.app.created</code> &mdash; to create and manage a dedicated secondary calendar named &ldquo;PrioNudge&rdquo; and its events. PrioNudge does not edit or delete events in your primary or other external Google calendars.</li>
+            <li><code>calendar.calendarlist.readonly</code> &mdash; to list your calendars so you can choose which ones to check for busy periods, and to identify your primary calendar email for connection status and account-switch detection.</li>
+            <li><code>calendar.events.readonly</code> &mdash; to read event start/end times, recurrence expansion, busy/free transparency, cancellation status, and (optionally) event titles from calendars you select.</li>
+          </ul>
+        </li>
+        <li><strong>Exported task and study session data.</strong> Only tasks that have both a scheduled date and a scheduled start time (and are enabled for sync) are exported to your secondary &ldquo;PrioNudge&rdquo; calendar; due dates without a scheduled start time are never exported. Exported events include the task title (or the generic label &ldquo;PrioNudge Study Session&rdquo; if you select generic title mode), start/end time, local timezone, busy status, popup reminder offset, and internal task-mapping metadata. Task notes are <strong>excluded by default</strong> and are sent only if you explicitly enable &ldquo;Include task notes in calendar events.&rdquo; Completed Activity Tracker sessions are never exported automatically; only when you manually trigger an export does PrioNudge write that session&rsquo;s actual start/end time, duration, title (or generic label), and optional notes (if enabled) to the &ldquo;PrioNudge&rdquo; calendar.</li>
+        <li><strong>Imported event details.</strong> From calendars you select (your primary calendar is preselected on initial connection; the &ldquo;PrioNudge&rdquo; calendar is excluded), PrioNudge imports events across a rolling window of 7 days back to 30 days ahead into your local SQLite database as read-only busy commitments for conflict detection and Dead-Time Optimizer free windows. External events are never converted into PrioNudge tasks. Stored fields are limited to calendar ID/name, event ID, start/end timestamps, timezone, all-day flag, busy/free status, confirmed/tentative/cancelled status, recurrence markers, local attendance check-in state, and&mdash;if &ldquo;Show imported event titles&rdquo; is on&mdash;the event title. Event descriptions, attendees, and attachments are not stored. Turning off &ldquo;Show imported event titles&rdquo; immediately purges previously imported titles from local storage while keeping busy time blocks intact.</li>
+        <li><strong>Credential storage.</strong> OAuth access and refresh tokens, as well as any optional user-entered Desktop OAuth Client ID and Client Secret, are encrypted at rest with Windows DPAPI (<code>CryptProtectData</code>) in dedicated local credential files (<code>credentials/google_calendar_oauth.dpapi</code> and <code>credentials/google_calendar_client.dpapi</code>) outside <code>prionudge.db</code>. Tokens and secrets are never written to SQLite, <code>localStorage</code>, logs, or <code>.prionudge-backup</code> files. Token exchange and refresh run in the native Rust backend so long-lived refresh tokens never enter the WebView.</li>
+        <li><strong>Disconnect and deletion behavior.</strong> Clicking <strong>Disconnect</strong> in Preferences &rarr; Integrations securely overwrites and deletes the local OAuth token file, deletes all locally cached imported commitments, calendar sources, managed calendar ID, last-sync timestamp, and exported-session tracking IDs, and resets task-sync mappings while preserving your local tasks and tracker history. While connected, unscheduling or deleting a synced task either removes the exported event from the &ldquo;PrioNudge&rdquo; Google Calendar (default) or marks it <code>[Canceled]</code>, based on your setting. Disconnecting in PrioNudge does <em>not</em> automatically delete the &ldquo;PrioNudge&rdquo; calendar or previously exported events inside Google Calendar, does not automatically revoke the OAuth grant on Google&rsquo;s servers, and preserves any custom OAuth Client ID/secret configuration until you clear it in Advanced configuration. You can delete the &ldquo;PrioNudge&rdquo; calendar directly in Google Calendar and revoke access at any time in your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions</a>.</li>
+      </ul>
 
       <h2>Purchases</h2>
       <p>Paid PrioNudge purchases are handled by Creem as the Merchant of Record. When you buy a license, you provide payment and contact information to Creem, not directly to PrioNudge. Creem's <a href="https://www.creem.io/buyer-terms" target="_blank" rel="noopener">Buyer Terms of Service</a> and privacy policy apply to that checkout process. PrioNudge does not collect or store your payment-card details.</p>
 
       <h2>What we do not do</h2>
       <ul>
-        <li>We do not sync your tasks or tracker data to the cloud.</li>
+        <li>We do not host your task database or sync your tasks to PrioNudge cloud servers (any Google Calendar sync is strictly opt-in and runs directly between your PC and Google).</li>
         <li>We do not run telemetry or analytics inside the app.</li>
         <li>We do not fingerprint your hardware for DRM.</li>
         <li>We do not require an account to use your productivity data.</li>

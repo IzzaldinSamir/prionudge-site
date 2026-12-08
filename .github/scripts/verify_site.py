@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Automated production-readiness verifier for prionudge-site.
+
+Catches:
+- Stale current-release versions across EN/RO homepages, legal pages, JSON-LD, and script.js
+- Mismatched installer URLs (tag vs filename vs expected version)
+- Accidental rewriting of historically accurate old screenshot captions
+- Broken internal links, fragment anchors, local assets, and sitemap entries
+- Missing Romanian translations, hreflang reciprocity, structural parity, and privacy disclosures
+- Unqualified local-first / offline network claims contradicting opt-in Google Calendar Bridge
+
+Usage:
+  python .github/scripts/verify_site.py
+  python .github/scripts/verify_site.py --expected-version 0.1.22
+  python .github/scripts/verify_site.py --check-github-latest --check-remote-endpoints
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from typing import Dict, List, Optional, Set, Tuple
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+RELEASES_REPO = "https://github.com/IzzaldinSamir/prionudge-releases"
+LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest"
+
+HTML_PAGES = [
+    "index.html",
+    "privacy.html",
+    "terms.html",
+    "ro/index.html",
+    "ro/privacy.html",
+    "ro/terms.html",
+]
+
+HOMEPAGES = ["index.html", "ro/index.html"]
+LEGAL_PAGES = ["privacy.html", "terms.html", "ro/privacy.html", "ro/terms.html"]
+PRIVACY_PAGES = ["privacy.html", "ro/privacy.html"]
+
+HISTORICAL_SCREENSHOT_VERSION = "0.1.21"
+
+
+class SiteHTMLParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.html_lang: Optional[str] = None
+        self.ids: Set[str] = set()
+        self.links: List[Tuple[str, str]] = []  # (tag, href/src)
+        self.dl_links: List[Tuple[str, str]] = []  # (kind, href)
+        self.data_version_texts: List[str] = []
+        self.eyebrow_texts: List[str] = []
+        self.eyebrow_has_data_version: bool = False
+        self.json_ld_blocks: List[str] = []
+        self.h2_texts: List[str] = []
+        self.hreflangs: Dict[str, str] = {}
+        self.og_locale: Optional[str] = None
+        self.canonical: Optional[str] = None
+        self.class_counts: Dict[str, int] = {}
+        self.img_alts: List[Tuple[str, str]] = []
+        self.figcaptions: List[str] = []
+        self.body_text_chunks: List[str] = []
+
+        self._stack: List[Tuple[str, Dict[str, Optional[str]]]] = []
+        self._in_json_ld = False
+        self._json_ld_buf: List[str] = []
+        self._in_data_version = False
+        self._data_version_buf: List[str] = []
+        self._in_eyebrow = False
+        self._eyebrow_buf: List[str] = []
+        self._in_h2 = False
+        self._h2_buf: List[str] = []
+        self._in_figcaption = False
+        self._figcaption_buf: List[str] = []
+        self._in_script_or_style = False
+
+    def handle_starttag(self, tag: str, attrs_list: List[Tuple[str, Optional[str]]]) -> None:
+        attrs = dict(attrs_list)
+        self._stack.append((tag, attrs))
+
+        if tag == "html":
+            self.html_lang = attrs.get("lang")
+
+        el_id = attrs.get("id")
+        if el_id:
+            self.ids.add(el_id)
+
+        classes = (attrs.get("class") or "").split()
+        for cls in classes:
+            self.class_counts[cls] = self.class_counts.get(cls, 0) + 1
+
+        if tag in ("a", "link") and attrs.get("href"):
+            self.links.append((tag, attrs["href"] or ""))
+        if tag in ("img", "script") and attrs.get("src"):
+            self.links.append((tag, attrs["src"] or ""))
+
+        if tag == "img":
+            self.img_alts.append((attrs.get("src") or "", attrs.get("alt") or ""))
+
+        if tag == "link":
+            rel = (attrs.get("rel") or "").lower()
+            href = attrs.get("href") or ""
+            if rel == "canonical":
+                self.canonical = href
+            elif rel == "alternate" and attrs.get("hreflang"):
+                self.hreflangs[attrs["hreflang"] or ""] = href
+
+        if tag == "meta":
+            if attrs.get("property") == "og:locale":
+                self.og_locale = attrs.get("content")
+
+        if tag == "a" and attrs.get("data-dl"):
+            self.dl_links.append((attrs["data-dl"] or "", attrs.get("href") or ""))
+
+        if "data-version" in attrs:
+            self._in_data_version = True
+            self._data_version_buf = []
+            if self._in_eyebrow:
+                self.eyebrow_has_data_version = True
+
+        if tag == "p" and "eyebrow" in classes:
+            self._in_eyebrow = True
+            self._eyebrow_buf = []
+
+        if tag == "script":
+            self._in_script_or_style = True
+            if (attrs.get("type") or "").lower() == "application/ld+json":
+                self._in_json_ld = True
+                self._json_ld_buf = []
+
+        if tag == "style":
+            self._in_script_or_style = True
+
+        if tag == "h2":
+            self._in_h2 = True
+            self._h2_buf = []
+
+        if tag == "figcaption":
+            self._in_figcaption = True
+            self._figcaption_buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._stack:
+            self._stack.pop()
+
+        if tag == "script":
+            self._in_script_or_style = False
+            if self._in_json_ld:
+                self._in_json_ld = False
+                self.json_ld_blocks.append("".join(self._json_ld_buf).strip())
+        elif tag == "style":
+            self._in_script_or_style = False
+
+        if self._in_data_version and tag == "span":
+            self._in_data_version = False
+            self.data_version_texts.append("".join(self._data_version_buf).strip())
+
+        if self._in_eyebrow and tag == "p":
+            self._in_eyebrow = False
+            self.eyebrow_texts.append(" ".join("".join(self._eyebrow_buf).split()))
+
+        if self._in_h2 and tag == "h2":
+            self._in_h2 = False
+            self.h2_texts.append(" ".join("".join(self._h2_buf).split()))
+
+        if self._in_figcaption and tag == "figcaption":
+            self._in_figcaption = False
+            self.figcaptions.append(" ".join("".join(self._figcaption_buf).split()))
+
+    def handle_data(self, data: str) -> None:
+        if self._in_json_ld:
+            self._json_ld_buf.append(data)
+        if self._in_data_version:
+            self._data_version_buf.append(data)
+        if self._in_eyebrow:
+            self._eyebrow_buf.append(data)
+        if self._in_h2:
+            self._h2_buf.append(data)
+        if self._in_figcaption:
+            self._figcaption_buf.append(data)
+        if not self._in_script_or_style:
+            self.body_text_chunks.append(data)
+
+
+def parse_page(rel_path: str) -> SiteHTMLParser:
+    p = SiteHTMLParser()
+    p.feed((ROOT / rel_path).read_text(encoding="utf-8"))
+    return p
+
+
+def read_script_fallback_version() -> str:
+    text = (ROOT / "script.js").read_text(encoding="utf-8")
+    m = re.search(r'var\s+FALLBACK_VERSION\s*=\s*"(\d+\.\d+\.\d+)"\s*;', text)
+    if not m:
+        raise ValueError("Could not find FALLBACK_VERSION in script.js")
+    return m.group(1)
+
+
+def fetch_github_latest_version() -> Tuple[str, Set[str]]:
+    req = urllib.request.Request(
+        LATEST_API,
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "prionudge-site-verifier"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    tag = str(data.get("tag_name") or "").lstrip("vV")
+    assets = {str(a.get("name") or "") for a in (data.get("assets") or [])}
+    return tag, assets
+
+
+def head_status(url: str) -> int:
+    req = urllib.request.Request(
+        url,
+        method="HEAD",
+        headers={"User-Agent": "prionudge-site-verifier"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return int(resp.status)
+
+
+def verify_all(expected_version: Optional[str], check_github_latest: bool, check_remote: bool) -> List[str]:
+    errors: List[str] = []
+
+    script_version = read_script_fallback_version()
+    target_version = expected_version or script_version
+
+    if check_github_latest:
+        try:
+            gh_version, gh_assets = fetch_github_latest_version()
+            if expected_version and gh_version != expected_version:
+                errors.append(
+                    f"Expected version {expected_version} does not match GitHub latest release {gh_version}"
+                )
+            target_version = gh_version
+            expected_exe_name = f"PrioNudge_{target_version}_x64-setup.exe"
+            expected_msi_name = f"PrioNudge_{target_version}_x64_en-US.msi"
+            if expected_exe_name not in gh_assets:
+                errors.append(f"GitHub release v{target_version} missing expected asset {expected_exe_name}")
+            if expected_msi_name not in gh_assets:
+                errors.append(f"GitHub release v{target_version} missing expected asset {expected_msi_name}")
+        except Exception as exc:
+            errors.append(f"Failed to query GitHub latest release API: {exc}")
+
+    if script_version != target_version:
+        errors.append(f"script.js FALLBACK_VERSION is {script_version}, expected {target_version}")
+
+    expected_exe = f"{RELEASES_REPO}/releases/download/v{target_version}/PrioNudge_{target_version}_x64-setup.exe"
+    expected_msi = f"{RELEASES_REPO}/releases/download/v{target_version}/PrioNudge_{target_version}_x64_en-US.msi"
+
+    parsed: Dict[str, SiteHTMLParser] = {}
+    for rel in HTML_PAGES:
+        full = ROOT / rel
+        if not full.exists():
+            errors.append(f"Missing required page: {rel}")
+            continue
+        parsed[rel] = parse_page(rel)
+
+    # 1. Version, download fallback, JSON-LD, and hero eyebrow checks
+    for rel in HOMEPAGES:
+        p = parsed[rel]
+        if not p.eyebrow_texts:
+            errors.append(f"{rel}: missing hero .eyebrow element")
+        else:
+            if not p.eyebrow_has_data_version:
+                errors.append(f"{rel}: hero .eyebrow must wrap version in [data-version]")
+            if f"v{target_version}" not in p.eyebrow_texts[0]:
+                errors.append(f"{rel}: hero .eyebrow '{p.eyebrow_texts[0]}' does not show v{target_version}")
+
+        if len(p.data_version_texts) < 3:
+            errors.append(f"{rel}: expected >= 3 [data-version] elements, found {len(p.data_version_texts)}")
+        for dv in p.data_version_texts:
+            if dv != f"v{target_version}":
+                errors.append(f"{rel}: stale [data-version] text '{dv}', expected 'v{target_version}'")
+
+        if not p.json_ld_blocks:
+            errors.append(f"{rel}: missing JSON-LD SoftwareApplication block")
+        else:
+            try:
+                ld = json.loads(p.json_ld_blocks[0])
+                if ld.get("softwareVersion") != target_version:
+                    errors.append(
+                        f"{rel}: JSON-LD softwareVersion is {ld.get('softwareVersion')!r}, expected {target_version!r}"
+                    )
+                if ld.get("downloadUrl") != expected_exe:
+                    errors.append(
+                        f"{rel}: JSON-LD downloadUrl is {ld.get('downloadUrl')!r}, expected {expected_exe!r}"
+                    )
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: invalid JSON-LD JSON: {exc}")
+
+        exe_links = [href for kind, href in p.dl_links if kind == "exe"]
+        msi_links = [href for kind, href in p.dl_links if kind == "msi"]
+        if len(exe_links) < 4:
+            errors.append(f"{rel}: expected >= 4 EXE download links, found {len(exe_links)}")
+        if len(msi_links) < 1:
+            errors.append(f"{rel}: expected >= 1 MSI download link, found {len(msi_links)}")
+        for href in exe_links:
+            if href != expected_exe:
+                errors.append(f"{rel}: EXE fallback mismatch '{href}', expected '{expected_exe}'")
+        for href in msi_links:
+            if href != expected_msi:
+                errors.append(f"{rel}: MSI fallback mismatch '{href}', expected '{expected_msi}'")
+
+        # Historical screenshot captions must NOT be falsely relabeled as target_version (when > 0.1.21)
+        if target_version != HISTORICAL_SCREENSHOT_VERSION:
+            hero_alts = [alt for src, alt in p.img_alts if "hero-today.webp" in src]
+            if not hero_alts or f"v{HISTORICAL_SCREENSHOT_VERSION}" not in hero_alts[0]:
+                errors.append(
+                    f"{rel}: hero-today.webp alt text must preserve historical v{HISTORICAL_SCREENSHOT_VERSION}"
+                )
+            if not p.figcaptions or f"v{HISTORICAL_SCREENSHOT_VERSION}" not in p.figcaptions[0]:
+                errors.append(
+                    f"{rel}: hero screenshot figcaption must preserve historical v{HISTORICAL_SCREENSHOT_VERSION}"
+                )
+            for src, alt in p.img_alts:
+                if any(k in src for k in ("hero-today.webp", "detail-tracker.webp", "detail-project.webp")):
+                    if f"v{target_version}" in alt:
+                        errors.append(
+                            f"{rel}: screenshot {src} alt text falsely claims v{target_version} on v{HISTORICAL_SCREENSHOT_VERSION} screenshot"
+                        )
+
+    for rel in LEGAL_PAGES:
+        p = parsed[rel]
+        exe_links = [href for kind, href in p.dl_links if kind == "exe"]
+        if not exe_links:
+            errors.append(f"{rel}: missing header EXE download link")
+        for href in exe_links:
+            if href != expected_exe:
+                errors.append(f"{rel}: legal page download link mismatch '{href}', expected '{expected_exe}'")
+
+    # 2. Mismatched installer URL check across all HTML files
+    dl_pattern = re.compile(
+        r"prionudge-releases/releases/download/v(\d+\.\d+\.\d+)/PrioNudge_(\d+\.\d+\.\d+)_x64(?:-setup\.exe|_en-US\.msi)"
+    )
+    for rel in HTML_PAGES:
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        for m in dl_pattern.finditer(raw):
+            tag_ver, file_ver = m.group(1), m.group(2)
+            if tag_ver != file_ver:
+                errors.append(f"{rel}: mismatched installer URL tag v{tag_ver} vs filename {file_ver}")
+            if tag_ver != target_version:
+                errors.append(f"{rel}: stale installer URL version v{tag_ver}, expected v{target_version}")
+
+    # 3. Internal links, fragment anchors, and local assets
+    for rel, p in parsed.items():
+        base_dir = (ROOT / rel).parent
+        for tag, target in p.links:
+            if target.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
+                continue
+            if target.startswith("#"):
+                frag = target[1:]
+                if frag and frag not in p.ids:
+                    errors.append(f"{rel}: broken same-page anchor '#{frag}'")
+                continue
+
+            parts = urllib.parse.urlsplit(target)
+            path_part = parts.path
+            frag = parts.fragment
+
+            resolved = (base_dir / path_part).resolve()
+            if resolved.is_dir():
+                resolved = resolved / "index.html"
+            if not resolved.exists():
+                errors.append(f"{rel}: broken internal {tag} link '{target}' -> {resolved}")
+                continue
+
+            if frag and resolved.suffix == ".html":
+                target_rel = resolved.relative_to(ROOT).as_posix()
+                target_parsed = parsed.get(target_rel)
+                if target_parsed and frag not in target_parsed.ids:
+                    errors.append(f"{rel}: broken cross-page anchor '{target}'")
+
+    # Check sitemap.xml local file correspondence
+    sitemap_tree = ET.parse(ROOT / "sitemap.xml")
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap_locs = [el.text or "" for el in sitemap_tree.findall("sm:url/sm:loc", ns)]
+    expected_locs = {
+        "https://prionudge.com/",
+        "https://prionudge.com/ro/",
+        "https://prionudge.com/privacy.html",
+        "https://prionudge.com/ro/privacy.html",
+        "https://prionudge.com/terms.html",
+        "https://prionudge.com/ro/terms.html",
+    }
+    if set(sitemap_locs) != expected_locs:
+        errors.append(f"sitemap.xml locs mismatch: got {sorted(sitemap_locs)}")
+
+    # 4. Translation completeness, hreflang reciprocity, and EN/RO structural parity
+    page_pairs = [
+        ("index.html", "ro/index.html"),
+        ("privacy.html", "ro/privacy.html"),
+        ("terms.html", "ro/terms.html"),
+    ]
+    for en_rel, ro_rel in page_pairs:
+        en_p, ro_p = parsed[en_rel], parsed[ro_rel]
+        if en_p.html_lang != "en":
+            errors.append(f"{en_rel}: expected lang='en', got {en_p.html_lang!r}")
+        if ro_p.html_lang != "ro":
+            errors.append(f"{ro_rel}: expected lang='ro', got {ro_p.html_lang!r}")
+        if en_p.og_locale != "en_US":
+            errors.append(f"{en_rel}: expected og:locale='en_US', got {en_p.og_locale!r}")
+        if ro_p.og_locale != "ro_RO":
+            errors.append(f"{ro_rel}: expected og:locale='ro_RO', got {ro_p.og_locale!r}")
+
+        for code in ("en", "ro", "x-default"):
+            if code not in en_p.hreflangs:
+                errors.append(f"{en_rel}: missing hreflang='{code}'")
+            if code not in ro_p.hreflangs:
+                errors.append(f"{ro_rel}: missing hreflang='{code}'")
+            if en_p.hreflangs.get(code) != ro_p.hreflangs.get(code):
+                errors.append(
+                    f"hreflang '{code}' mismatch between {en_rel} ({en_p.hreflangs.get(code)}) and {ro_rel} ({ro_p.hreflangs.get(code)})"
+                )
+
+        if len(en_p.h2_texts) != len(ro_p.h2_texts):
+            errors.append(
+                f"Heading count mismatch: {en_rel} has {len(en_p.h2_texts)} <h2> headings vs {ro_rel} has {len(ro_p.h2_texts)}"
+            )
+        if len(en_p.dl_links) != len(ro_p.dl_links):
+            errors.append(
+                f"Download link count mismatch: {en_rel} ({len(en_p.dl_links)}) vs {ro_rel} ({len(ro_p.dl_links)})"
+            )
+
+    en_home, ro_home = parsed["index.html"], parsed["ro/index.html"]
+    if en_home.ids != ro_home.ids:
+        errors.append(f"Section/element ID parity mismatch between EN and RO homepages: {en_home.ids ^ ro_home.ids}")
+    for cls in ("faq__item", "bento__card", "principle", "workflow-step", "feature"):
+        if en_home.class_counts.get(cls) != ro_home.class_counts.get(cls):
+            errors.append(
+                f"Homepage structural parity mismatch for .{cls}: EN={en_home.class_counts.get(cls)} vs RO={ro_home.class_counts.get(cls)}"
+            )
+
+    # Check Romanian homepage doesn't keep untranslated English hero/CTA phrases
+    ro_home_text = " ".join(ro_home.body_text_chunks)
+    for forbidden_en in (
+        "Windows desktop app",
+        "Download free trial",
+        "Buy Founder license",
+        "Frequently Asked Questions",
+        "Spend less time deciding.",
+    ):
+        if forbidden_en in ro_home_text:
+            errors.append(f"ro/index.html contains untranslated English copy: {forbidden_en!r}")
+
+    # 5. Customer-facing claims & Privacy Policy Google Calendar Bridge disclosures
+    for rel in HOMEPAGES:
+        text = " ".join(parsed[rel].body_text_chunks)
+        for bad_claim in (
+            "PrioNudge never sends your productivity data to the cloud",
+            "PrioNudge nu trimite niciodată datele tale de productivitate în cloud",
+            "uses the network only for signature-verified update checks and license validation.",
+            "utilizează rețeaua exclusiv pentru validarea semnăturii la actualizări și verificarea licenței.",
+        ):
+            if bad_claim in text:
+                errors.append(
+                    f"{rel}: unqualified claim contradicts opt-in Google Calendar Bridge: {bad_claim!r}"
+                )
+
+    required_privacy_tokens = [
+        "calendar.app.created",
+        "calendar.calendarlist.readonly",
+        "calendar.events.readonly",
+        "DPAPI",
+        "CryptProtectData",
+        "policies.google.com/privacy",
+        "myaccount.google.com/permissions",
+        "127.0.0.1",
+        "PKCE",
+    ]
+    for rel in PRIVACY_PAGES:
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        for token in required_privacy_tokens:
+            if token not in raw:
+                errors.append(f"{rel}: missing required Google Calendar Bridge disclosure token {token!r}")
+
+    # 6. Optional live download endpoint checks
+    if check_remote:
+        for url in (expected_exe, expected_msi, f"{RELEASES_REPO}/releases/latest/download/latest.json"):
+            try:
+                status = head_status(url)
+                if status != 200:
+                    errors.append(f"Remote endpoint {url} returned HTTP {status}, expected 200")
+            except Exception as exc:
+                errors.append(f"Remote endpoint check failed for {url}: {exc}")
+
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify prionudge-site release readiness.")
+    parser.add_argument("--expected-version", help="Expected semver (e.g. 0.1.22). Defaults to script.js FALLBACK_VERSION.")
+    parser.add_argument("--check-github-latest", action="store_true", help="Compare against live GitHub latest release API.")
+    parser.add_argument("--check-remote-endpoints", action="store_true", help="Perform HTTP HEAD checks on release installers.")
+    args = parser.parse_args()
+
+    errors = verify_all(args.expected_version, args.check_github_latest, args.check_remote_endpoints)
+    if errors:
+        print(f"FAILED ({len(errors)} issue(s)):")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    ver = args.expected_version or read_script_fallback_version()
+    print(f"PASS: All site verification checks passed for v{ver}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1814,7 +1814,16 @@ kbd {
   margin: 0 0 18px 0;
   padding-left: 22px;
 }
+.legal__body ul ul, .legal__body ol ul {
+  margin: 8px 0 4px 0;
+}
 .legal__body li { margin-bottom: 8px; }
+.legal__body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
 .legal__body a {
   color: var(--amber-soft);
   text-decoration: underline;

@@ -1,0 +1,33 @@
+name: Verify PrioNudge Site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run static site, link, translation, and version checks
+        run: python .github/scripts/verify_site.py --check-github-latest --check-remote-endpoints
+
+      - name: Run runtime release-resolution simulation tests
+        run: node .github/scripts/test_release_script.mjs

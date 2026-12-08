@@ -8,7 +8,7 @@
 
   var RELEASES_REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
   var LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest";
-  var FALLBACK_VERSION = "0.1.21";
+  var FALLBACK_VERSION = "0.1.22";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -192,8 +192,38 @@
 
   /* ---------------------------------------------------------
      5. Resolve the latest release so the download links keep
-        working after v0.1.21. Falls back to the pinned URLs.
+        working after v0.1.22. Falls back to the pinned URLs.
      --------------------------------------------------------- */
+  function parseSemver(version) {
+    var match = /^\s*v?(\d+)\.(\d+)\.(\d+)\s*$/i.exec(String(version || ""));
+    if (!match) return null;
+    return [
+      parseInt(match[1], 10),
+      parseInt(match[2], 10),
+      parseInt(match[3], 10)
+    ];
+  }
+
+  function compareSemver(a, b) {
+    var pa = parseSemver(a);
+    var pb = parseSemver(b);
+    if (!pa || !pb) return null;
+    for (var i = 0; i < 3; i += 1) {
+      if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+    }
+    return 0;
+  }
+
+  function isTrustedReleaseUrl(url) {
+    return typeof url === "string" &&
+      url.indexOf(RELEASES_REPO + "/releases/download/") === 0;
+  }
+
+  function assetMatchesVersion(assetName, expectedVersion) {
+    var match = /PrioNudge_(\d+\.\d+\.\d+)_x64/i.exec(assetName || "");
+    return !match || match[1] === expectedVersion;
+  }
+
   function setDownload(kind, url) {
     if (!url) return;
     document.querySelectorAll('[data-dl="' + kind + '"]').forEach(function (el) {
@@ -223,24 +253,46 @@
         return response.json();
       })
       .then(function (release) {
-        var assets = (release && release.assets) || [];
+        if (!release || release.draft || release.prerelease) return;
+
+        var remoteVersion = (release.tag_name || "").replace(/^v/i, "").trim();
+        var cmp = compareSemver(remoteVersion, FALLBACK_VERSION);
+        if (cmp === null || cmp < 0) return;
+
+        var assets = Array.isArray(release.assets) ? release.assets : [];
         var exe = null;
         var msi = null;
 
         assets.forEach(function (asset) {
           var name = (asset && asset.name) || "";
-          if (!exe && /_x64-setup\.exe$/i.test(name)) exe = asset.browser_download_url;
-          else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = asset.browser_download_url;
+          var url = asset && asset.browser_download_url;
+          if (!isTrustedReleaseUrl(url) || !assetMatchesVersion(name, remoteVersion)) return;
+          if (!exe && /_x64-setup\.exe$/i.test(name)) exe = url;
+          else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = url;
         });
 
-        if (!exe) return; // keep the pinned links
+        var releasePageUrl = (typeof release.html_url === "string" &&
+          release.html_url.indexOf(RELEASES_REPO + "/releases/tag/") === 0)
+          ? release.html_url
+          : RELEASES_REPO + "/releases/latest";
+
+        if (!exe) {
+          /* If a newer release exists without a matching EXE asset, send users
+             to the release page rather than silently serving an older fallback. */
+          if (cmp > 0) {
+            setDownload("exe", releasePageUrl);
+            setDownload("msi", msi || releasePageUrl);
+            setVersion(remoteVersion);
+          }
+          return;
+        }
 
         setDownload("exe", exe);
-        setDownload("msi", msi);
-        setVersion((release.tag_name || "").replace(/^v/i, "") || FALLBACK_VERSION);
+        setDownload("msi", msi || (cmp > 0 ? releasePageUrl : null));
+        setVersion(remoteVersion);
       })
       .catch(function () {
-        /* Offline, rate-limited or blocked: the pinned v0.1.21 URLs stand. */
+        /* Offline, rate-limited or blocked: the pinned v0.1.22 URLs stand. */
       })
       .then(function () { window.clearTimeout(timer); });
   }
