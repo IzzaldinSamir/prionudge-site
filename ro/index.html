@@ -34,6 +34,7 @@
 <link rel="apple-touch-icon" href="../assets/favicon.svg">
 <link rel="preload" href="../assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
+<script>(function(){try{var d=new Date(),y=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(y>=20261211&&y<=20270105)document.documentElement.setAttribute("data-season","winter-2026");}catch(e){}})();</script>
 <noscript><style>[data-reveal]{opacity:1;transform:none}[data-reveal] [data-reveal]{opacity:1;transform:none}</style></noscript>
 
 <script type="application/ld+json">
@@ -94,11 +95,30 @@
   <section class="hero" id="top">
     <div class="hero__ambiance" aria-hidden="true">
       <div class="hero__aura"></div>
+      <div class="hero__winter-frost"></div>
       <div class="hero__grid"></div>
+      <svg class="hero__winter-crystals" viewBox="0 0 1440 640" fill="none" focusable="false" aria-hidden="true">
+        <g class="winter-crystal winter-crystal--lg" transform="translate(116 96) scale(1.45)"><use href="#pn-frost"/></g>
+        <g class="winter-crystal winter-crystal--sm" transform="translate(238 232) scale(0.72)"><use href="#pn-frost"/></g>
+        <g class="winter-crystal winter-crystal--md" transform="translate(1274 118) scale(1.22)"><use href="#pn-frost"/></g>
+        <g class="winter-crystal winter-crystal--sm" transform="translate(1176 266) scale(0.68)"><use href="#pn-frost"/></g>
+        <g class="winter-glint winter-glint--a" transform="translate(194 64)"><path d="M0 -6 L1.2 -1.2 L6 0 L1.2 1.2 L0 6 L-1.2 1.2 L-6 0 L-1.2 -1.2 Z" fill="currentColor"/></g>
+        <g class="winter-glint winter-glint--b" transform="translate(1236 74)"><path d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1 Z" fill="currentColor"/></g>
+        <circle class="winter-mote" cx="84" cy="212" r="1.4" fill="currentColor"/>
+        <circle class="winter-mote" cx="298" cy="128" r="1.1" fill="currentColor"/>
+        <circle class="winter-mote" cx="164" cy="348" r="1.2" fill="currentColor"/>
+        <circle class="winter-mote" cx="1142" cy="144" r="1.1" fill="currentColor"/>
+        <circle class="winter-mote" cx="1348" cy="242" r="1.4" fill="currentColor"/>
+        <circle class="winter-mote" cx="1276" cy="364" r="1.1" fill="currentColor"/>
+      </svg>
       <div class="hero__vignette"></div>
     </div>
 
     <div class="container hero__inner">
+      <p class="hero__seasonal-note" data-reveal>
+        <svg class="hero__seasonal-icon" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="#pn-frost"/></svg>
+        <span>Sărbători liniștite &middot; Claritate și focus în noul an</span>
+      </p>
       <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span>Aplicație desktop Windows &middot; <span data-version>v0.1.22</span> disponibilă</span></p>
 
       <h1 class="hero__title" data-reveal>Nu-ți mai gestiona la nesfârșit lista.<br><span class="grad">Află direct ce ai de făcut.</span></h1>
@@ -701,6 +721,12 @@
       <rect x="14" y="14" width="484" height="484" rx="114" fill="url(#pn-bg)" stroke="#4A4E46" stroke-width="14"/>
       <rect x="110" y="284" width="230" height="84" rx="42" fill="#D97757"/>
       <path d="M 180 144 L 348 144 L 416 186 L 348 228 L 180 228 A 42 42 0 0 1 180 144 Z" fill="#EA9A3E"/>
+    </g>
+    <g id="pn-frost" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3V29M13.4 6.6L16 9.2L18.6 6.6M13.4 25.4L16 22.8L18.6 25.4"/>
+      <path d="M16 3V29M13.4 6.6L16 9.2L18.6 6.6M13.4 25.4L16 22.8L18.6 25.4" transform="rotate(60 16 16)"/>
+      <path d="M16 3V29M13.4 6.6L16 9.2L18.6 6.6M13.4 25.4L16 22.8L18.6 25.4" transform="rotate(120 16 16)"/>
+      <path d="M16 13.6L18.08 14.8V17.2L16 18.4L13.92 17.2V14.8Z"/>
     </g>
   </defs>
 </svg>
