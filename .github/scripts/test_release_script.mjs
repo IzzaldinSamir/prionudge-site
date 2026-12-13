@@ -2,7 +2,7 @@
 /**
  * Simulates script.js runtime release resolution across real HTML pages:
  *  1. Successful GitHub latest-release response (newer release v0.1.25 with EXE + MSI)
- *  2. GitHub API failure (HTTP 403 rate limit, HTTP 500, network error) -> safe v0.1.22 fallback
+ *  2. GitHub API failure (HTTP 403 rate limit, HTTP 500, network error) -> safe v0.1.23 fallback
  *  3. Downgrade / draft / prerelease protection -> never downgrades below FALLBACK_VERSION
  *  4. Partial / missing asset protection -> never leaves an outdated MSI/EXE fallback unintentionally
  *  5. Untrusted URL / filename-version mismatch protection
@@ -108,7 +108,7 @@ async function runScriptAgainstPage(relPath, fetchImpl) {
 }
 
 const REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
-const PINNED_VER = "0.1.22";
+const PINNED_VER = "0.1.23";
 const PINNED_EXE = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64-setup.exe`;
 const PINNED_MSI = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64_en-US.msi`;
 
@@ -166,7 +166,7 @@ const PAGES = [
       res.versions.forEach((v) => assert.equal(v, `v${PINNED_VER}`, `${page} (${label}) keeps v${PINNED_VER}`));
     }
   }
-  console.log("PASS [2/5]: GitHub API failure preserves verified v0.1.22 fallback links & labels cleanly");
+  console.log("PASS [2/5]: GitHub API failure preserves verified v0.1.23 fallback links & labels cleanly");
 }
 
 // Test 3: Downgrade, draft, and prerelease responses are rejected
@@ -196,7 +196,7 @@ const PAGES = [
     res.exeHrefs.forEach((h) => assert.equal(h, PINNED_EXE));
     res.versions.forEach((v) => assert.equal(v, `v${PINNED_VER}`));
   }
-  console.log("PASS [3/5]: Older release / prerelease responses cannot downgrade pinned v0.1.22 links");
+  console.log("PASS [3/5]: Older release / prerelease responses cannot downgrade pinned v0.1.23 links");
 }
 
 // Test 4: Newer release with missing MSI or missing EXE never leaves stale fallback unintentionally
