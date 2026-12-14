@@ -109,7 +109,7 @@ async function runScriptAgainstPage(relPath, fetchImpl) {
 
 const REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
 const PINNED_VER = "0.1.25";
-const PINNED_EXE = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64-installer.exe`;
+const PINNED_EXE = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64-setup.exe`;
 const PINNED_MSI = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64_en-US.msi`;
 
 const PAGES = [
@@ -123,7 +123,7 @@ const PAGES = [
 
 // Test 1: GitHub API success with newer release v0.1.25
 {
-  const newerExe = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64-installer.exe`;
+  const newerExe = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64-setup.exe`;
   const newerMsi = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64_en-US.msi`;
   const okFetch = async () => ({
     ok: true,
@@ -134,7 +134,7 @@ const PAGES = [
       prerelease: false,
       html_url: `${REPO}/releases/tag/v0.1.25`,
       assets: [
-        { name: "PrioNudge_0.1.25_x64-installer.exe", browser_download_url: newerExe },
+        { name: "PrioNudge_0.1.25_x64-setup.exe", browser_download_url: newerExe },
         { name: "PrioNudge_0.1.25_x64_en-US.msi", browser_download_url: newerMsi },
       ],
     }),

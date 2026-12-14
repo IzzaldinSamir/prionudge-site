@@ -259,7 +259,7 @@
       else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = url;
     });
 
-    var exe = customExe || setupExe;
+    var exe = remoteVersion === "0.1.25" ? (setupExe || customExe) : (customExe || setupExe);
     var releasePageUrl = (typeof release.html_url === "string" &&
       release.html_url.indexOf(RELEASES_REPO + "/releases/tag/") === 0)
       ? release.html_url
