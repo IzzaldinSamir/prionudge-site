@@ -2,7 +2,7 @@
 /**
  * Simulates script.js runtime release resolution across real HTML pages:
  *  1. Successful GitHub latest-release response (newer release v0.1.25 with EXE + MSI)
- *  2. GitHub API failure (HTTP 403 rate limit, HTTP 500, network error) -> safe v0.1.24 fallback
+ *  2. GitHub API failure (HTTP 403 rate limit, HTTP 500, network error) -> safe v0.1.25 fallback
  *  3. Downgrade / draft / prerelease protection -> never downgrades below FALLBACK_VERSION
  *  4. Partial / missing asset protection -> never leaves an outdated MSI/EXE fallback unintentionally
  *  5. Untrusted URL / filename-version mismatch protection
@@ -108,8 +108,8 @@ async function runScriptAgainstPage(relPath, fetchImpl) {
 }
 
 const REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
-const PINNED_VER = "0.1.24";
-const PINNED_EXE = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64-setup.exe`;
+const PINNED_VER = "0.1.25";
+const PINNED_EXE = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64-installer.exe`;
 const PINNED_MSI = `${REPO}/releases/download/v${PINNED_VER}/PrioNudge_${PINNED_VER}_x64_en-US.msi`;
 
 const PAGES = [
@@ -123,7 +123,7 @@ const PAGES = [
 
 // Test 1: GitHub API success with newer release v0.1.25
 {
-  const newerExe = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64-setup.exe`;
+  const newerExe = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64-installer.exe`;
   const newerMsi = `${REPO}/releases/download/v0.1.25/PrioNudge_0.1.25_x64_en-US.msi`;
   const okFetch = async () => ({
     ok: true,
@@ -134,7 +134,7 @@ const PAGES = [
       prerelease: false,
       html_url: `${REPO}/releases/tag/v0.1.25`,
       assets: [
-        { name: "PrioNudge_0.1.25_x64-setup.exe", browser_download_url: newerExe },
+        { name: "PrioNudge_0.1.25_x64-installer.exe", browser_download_url: newerExe },
         { name: "PrioNudge_0.1.25_x64_en-US.msi", browser_download_url: newerMsi },
       ],
     }),
@@ -166,7 +166,7 @@ const PAGES = [
       res.versions.forEach((v) => assert.equal(v, `v${PINNED_VER}`, `${page} (${label}) keeps v${PINNED_VER}`));
     }
   }
-  console.log("PASS [2/5]: GitHub API failure preserves verified v0.1.24 fallback links & labels cleanly");
+  console.log("PASS [2/5]: GitHub API failure preserves verified v0.1.25 fallback links & labels cleanly");
 }
 
 // Test 3: Downgrade, draft, and prerelease responses are rejected
@@ -176,7 +176,7 @@ const PAGES = [
     draft: false,
     prerelease: false,
     assets: [
-      { name: "PrioNudge_0.1.21_x64-setup.exe", browser_download_url: `${REPO}/releases/download/v0.1.21/PrioNudge_0.1.21_x64-setup.exe` },
+      { name: "PrioNudge_0.1.21_x64-installer.exe", browser_download_url: `${REPO}/releases/download/v0.1.21/PrioNudge_0.1.21_x64-installer.exe` },
     ],
   };
   const prereleasePayload = {
@@ -184,7 +184,7 @@ const PAGES = [
     draft: false,
     prerelease: true,
     assets: [
-      { name: "PrioNudge_0.1.99_x64-setup.exe", browser_download_url: `${REPO}/releases/download/v0.1.99/PrioNudge_0.1.99_x64-setup.exe` },
+      { name: "PrioNudge_0.1.99_x64-installer.exe", browser_download_url: `${REPO}/releases/download/v0.1.99/PrioNudge_0.1.99_x64-installer.exe` },
     ],
   };
   for (const payload of [downgradePayload, prereleasePayload]) {
@@ -196,7 +196,7 @@ const PAGES = [
     res.exeHrefs.forEach((h) => assert.equal(h, PINNED_EXE));
     res.versions.forEach((v) => assert.equal(v, `v${PINNED_VER}`));
   }
-  console.log("PASS [3/5]: Older release / prerelease responses cannot downgrade pinned v0.1.24 links");
+  console.log("PASS [3/5]: Older release / prerelease responses cannot downgrade pinned v0.1.25 links");
 }
 
 // Test 4: Newer release with missing MSI or missing EXE never leaves stale fallback unintentionally
@@ -210,12 +210,12 @@ const PAGES = [
       prerelease: false,
       html_url: `${REPO}/releases/tag/v0.1.26`,
       assets: [
-        { name: "PrioNudge_0.1.26_x64-setup.exe", browser_download_url: `${REPO}/releases/download/v0.1.26/PrioNudge_0.1.26_x64-setup.exe` },
+        { name: "PrioNudge_0.1.26_x64-installer.exe", browser_download_url: `${REPO}/releases/download/v0.1.26/PrioNudge_0.1.26_x64-installer.exe` },
       ],
     }),
   });
   const res1 = await runScriptAgainstPage("index.html", exeOnlyFetch);
-  res1.exeHrefs.forEach((h) => assert.equal(h, `${REPO}/releases/download/v0.1.26/PrioNudge_0.1.26_x64-setup.exe`));
+  res1.exeHrefs.forEach((h) => assert.equal(h, `${REPO}/releases/download/v0.1.26/PrioNudge_0.1.26_x64-installer.exe`));
   res1.msiHrefs.forEach((h) => assert.equal(h, `${REPO}/releases/tag/v0.1.26`));
   res1.versions.forEach((v) => assert.equal(v, "v0.1.26"));
 
@@ -248,7 +248,7 @@ const PAGES = [
       prerelease: false,
       html_url: `${REPO}/releases/tag/v0.1.28`,
       assets: [
-        { name: "PrioNudge_0.1.21_x64-setup.exe", browser_download_url: `${REPO}/releases/download/v0.1.28/PrioNudge_0.1.21_x64-setup.exe` },
+        { name: "PrioNudge_0.1.21_x64-installer.exe", browser_download_url: `${REPO}/releases/download/v0.1.28/PrioNudge_0.1.21_x64-installer.exe` },
         { name: "PrioNudge_0.1.28_x64_en-US.msi", browser_download_url: "https://evil.example/PrioNudge_0.1.28_x64_en-US.msi" },
       ],
     }),
