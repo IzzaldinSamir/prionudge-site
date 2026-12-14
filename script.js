@@ -8,7 +8,7 @@
 
   var RELEASES_REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
   var LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest";
-  var FALLBACK_VERSION = "0.1.24";
+  var FALLBACK_VERSION = "0.1.25";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -238,6 +238,51 @@
     });
   }
 
+  function selectReleaseAssets(release, fallbackVersion) {
+    if (!release || release.draft || release.prerelease) return null;
+
+    var remoteVersion = (release.tag_name || "").replace(/^v/i, "").trim();
+    var cmp = compareSemver(remoteVersion, fallbackVersion);
+    if (cmp === null || cmp < 0) return null;
+
+    var assets = Array.isArray(release.assets) ? release.assets : [];
+    var customExe = null;
+    var setupExe = null;
+    var msi = null;
+
+    assets.forEach(function (asset) {
+      var name = (asset && asset.name) || "";
+      var url = asset && asset.browser_download_url;
+      if (!isTrustedReleaseUrl(url) || !assetMatchesVersion(name, remoteVersion)) return;
+      if (!customExe && /_x64-installer\.exe$/i.test(name)) customExe = url;
+      else if (!setupExe && /_x64-setup\.exe$/i.test(name)) setupExe = url;
+      else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = url;
+    });
+
+    var exe = customExe || setupExe;
+    var releasePageUrl = (typeof release.html_url === "string" &&
+      release.html_url.indexOf(RELEASES_REPO + "/releases/tag/") === 0)
+      ? release.html_url
+      : RELEASES_REPO + "/releases/latest";
+
+    if (!exe) {
+      if (cmp > 0) {
+        return {
+          exe: releasePageUrl,
+          msi: msi || releasePageUrl,
+          version: remoteVersion
+        };
+      }
+      return null;
+    }
+
+    return {
+      exe: exe,
+      msi: msi || (cmp > 0 ? releasePageUrl : null),
+      version: remoteVersion
+    };
+  }
+
   function upgradeDownloadLinks() {
     if (typeof fetch !== "function" || !("AbortController" in window)) return;
 
@@ -253,46 +298,14 @@
         return response.json();
       })
       .then(function (release) {
-        if (!release || release.draft || release.prerelease) return;
-
-        var remoteVersion = (release.tag_name || "").replace(/^v/i, "").trim();
-        var cmp = compareSemver(remoteVersion, FALLBACK_VERSION);
-        if (cmp === null || cmp < 0) return;
-
-        var assets = Array.isArray(release.assets) ? release.assets : [];
-        var exe = null;
-        var msi = null;
-
-        assets.forEach(function (asset) {
-          var name = (asset && asset.name) || "";
-          var url = asset && asset.browser_download_url;
-          if (!isTrustedReleaseUrl(url) || !assetMatchesVersion(name, remoteVersion)) return;
-          if (!exe && /_x64-setup\.exe$/i.test(name)) exe = url;
-          else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = url;
-        });
-
-        var releasePageUrl = (typeof release.html_url === "string" &&
-          release.html_url.indexOf(RELEASES_REPO + "/releases/tag/") === 0)
-          ? release.html_url
-          : RELEASES_REPO + "/releases/latest";
-
-        if (!exe) {
-          /* If a newer release exists without a matching EXE asset, send users
-             to the release page rather than silently serving an older fallback. */
-          if (cmp > 0) {
-            setDownload("exe", releasePageUrl);
-            setDownload("msi", msi || releasePageUrl);
-            setVersion(remoteVersion);
-          }
-          return;
-        }
-
-        setDownload("exe", exe);
-        setDownload("msi", msi || (cmp > 0 ? releasePageUrl : null));
-        setVersion(remoteVersion);
+        var selected = selectReleaseAssets(release, FALLBACK_VERSION);
+        if (!selected) return;
+        setDownload("exe", selected.exe);
+        setDownload("msi", selected.msi);
+        setVersion(selected.version);
       })
       .catch(function () {
-        /* Offline, rate-limited or blocked: the pinned v0.1.24 URLs stand. */
+        /* Offline, rate-limited or blocked: the pinned v0.1.25 URLs stand. */
       })
       .then(function () { window.clearTimeout(timer); });
   }
