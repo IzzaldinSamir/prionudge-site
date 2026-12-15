@@ -240,8 +240,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
                     f"Expected version {expected_version} does not match GitHub latest release {gh_version}"
                 )
             target_version = gh_version
-            expected_exe_name = f"PrioNudge_{target_version}_x64-setup.exe"
-            expected_setup_name = f"PrioNudge_{target_version}_x64-setup.exe"
+            expected_exe_name = f"PrioNudge_{target_version}_x64-installer.exe"
+            expected_setup_name = f"PrioNudge_{target_version}_x64-installer.exe"
             expected_msi_name = f"PrioNudge_{target_version}_x64_en-US.msi"
             if expected_exe_name not in gh_assets:
                 errors.append(f"GitHub release v{target_version} missing expected asset {expected_exe_name}")
@@ -255,7 +255,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     if script_version != target_version:
         errors.append(f"script.js FALLBACK_VERSION is {script_version}, expected {target_version}")
 
-    expected_exe = f"{RELEASES_REPO}/releases/download/v{target_version}/PrioNudge_{target_version}_x64-setup.exe"
+    expected_exe = f"{RELEASES_REPO}/releases/download/v{target_version}/PrioNudge_{target_version}_x64-installer.exe"
     expected_msi = f"{RELEASES_REPO}/releases/download/v{target_version}/PrioNudge_{target_version}_x64_en-US.msi"
 
     parsed: Dict[str, SiteHTMLParser] = {}

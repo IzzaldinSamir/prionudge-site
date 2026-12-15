@@ -8,7 +8,7 @@
 
   var RELEASES_REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
   var LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest";
-  var FALLBACK_VERSION = "0.1.25";
+  var FALLBACK_VERSION = "0.1.26";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -259,7 +259,7 @@
       else if (!msi && /_x64(?:_en-US)?\.msi$/i.test(name)) msi = url;
     });
 
-    var exe = remoteVersion === "0.1.25" ? (setupExe || customExe) : (customExe || setupExe);
+    var exe = customExe || setupExe;
     var releasePageUrl = (typeof release.html_url === "string" &&
       release.html_url.indexOf(RELEASES_REPO + "/releases/tag/") === 0)
       ? release.html_url
