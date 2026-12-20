@@ -346,5 +346,94 @@
     });
   }
 
+  /* ---------------------------------------------------------
+     7. Lightweight scroll-snap carousel dot sync & keyboard nav
+        Progressive enhancement only; native swipe works without JS.
+     --------------------------------------------------------- */
+  var carousels = document.querySelectorAll("[data-carousel]");
+  carousels.forEach(function (wrap) {
+    var track = wrap.querySelector(".carousel-track");
+    var dotsWrap = wrap.querySelector(".carousel-dots");
+    if (!track || !dotsWrap) return;
+
+    var slides = Array.prototype.slice.call(track.children);
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll(".carousel-dot"));
+    if (slides.length < 2 || dots.length !== slides.length) return;
+
+    function setActive(index) {
+      dots.forEach(function (dot, i) {
+        var isActive = i === index;
+        dot.classList.toggle("is-active", isActive);
+        dot.setAttribute("aria-selected", isActive ? "true" : "false");
+        dot.setAttribute("tabindex", isActive ? "0" : "-1");
+      });
+    }
+
+    function goTo(index) {
+      var clamped = Math.max(0, Math.min(slides.length - 1, index));
+      var target = slides[clamped];
+      if (!target) return;
+      var padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+      track.scrollTo({
+        left: Math.max(0, target.offsetLeft - padLeft),
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      setActive(clamped);
+    }
+
+    function getCurrentIndex() {
+      var scrollLeft = track.scrollLeft;
+      var padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      slides.forEach(function (slide, i) {
+        var dist = Math.abs((slide.offsetLeft - padLeft) - scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    }
+
+    var scrollRaf = null;
+    track.addEventListener("scroll", function () {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(function () {
+        scrollRaf = null;
+        setActive(getCurrentIndex());
+      });
+    }, { passive: true });
+
+    track.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(getCurrentIndex() + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(getCurrentIndex() - 1);
+      }
+    });
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { goTo(i); });
+      dot.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          var next = (i + 1) % dots.length;
+          dots[next].focus();
+          goTo(next);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          var prev = (i - 1 + dots.length) % dots.length;
+          dots[prev].focus();
+          goTo(prev);
+        }
+      });
+    });
+
+    setActive(0);
+  });
+
   upgradeDownloadLinks();
 })();

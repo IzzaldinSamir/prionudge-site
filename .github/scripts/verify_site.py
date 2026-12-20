@@ -312,17 +312,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             if href != expected_msi:
                 errors.append(f"{rel}: MSI fallback mismatch '{href}', expected '{expected_msi}'")
 
-        # Historical screenshot captions must NOT be falsely relabeled as target_version (when > 0.1.21)
+        # Old screenshots must NOT be falsely relabeled as target_version
         if target_version != HISTORICAL_SCREENSHOT_VERSION:
-            hero_alts = [alt for src, alt in p.img_alts if "hero-today.webp" in src]
-            if not hero_alts or f"v{HISTORICAL_SCREENSHOT_VERSION}" not in hero_alts[0]:
-                errors.append(
-                    f"{rel}: hero-today.webp alt text must preserve historical v{HISTORICAL_SCREENSHOT_VERSION}"
-                )
-            if not p.figcaptions or f"v{HISTORICAL_SCREENSHOT_VERSION}" not in p.figcaptions[0]:
-                errors.append(
-                    f"{rel}: hero screenshot figcaption must preserve historical v{HISTORICAL_SCREENSHOT_VERSION}"
-                )
             for src, alt in p.img_alts:
                 if any(k in src for k in ("hero-today.webp", "detail-tracker.webp", "detail-project.webp")):
                     if f"v{target_version}" in alt:
@@ -435,23 +426,46 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     en_home, ro_home = parsed["index.html"], parsed["ro/index.html"]
     if en_home.ids != ro_home.ids:
         errors.append(f"Section/element ID parity mismatch between EN and RO homepages: {en_home.ids ^ ro_home.ids}")
-    for cls in ("faq__item", "bento__card", "principle", "workflow-step", "feature"):
+    for cls in ("faq__item", "bento__card", "principle", "workflow-step", "feature", "compare-card"):
         if en_home.class_counts.get(cls) != ro_home.class_counts.get(cls):
             errors.append(
                 f"Homepage structural parity mismatch for .{cls}: EN={en_home.class_counts.get(cls)} vs RO={ro_home.class_counts.get(cls)}"
             )
 
-    # Check Romanian homepage doesn't keep untranslated English hero/CTA phrases
+    # Check both homepages link to the live Beta web app origin
+    for rel in HOMEPAGES:
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        if "https://prionudge-pilot.pages.dev/" not in raw:
+            errors.append(f"{rel}: missing link to Beta web app https://prionudge-pilot.pages.dev/")
+        if "v0.1.21" in raw:
+            errors.append(f"{rel}: contains historical feature version string 'v0.1.21'")
+        for dev_stage in ("Stage 01", "Stage 02", "Stage 03", "Stage 04", "Stage 05", "Stage 06", "Etapa 01", "Etapa 02", "Etapa 03", "Etapa 04", "Etapa 05", "Etapa 06"):
+            if dev_stage in raw:
+                errors.append(f"{rel}: contains development-stage numbering '{dev_stage}'")
+
+    # Check Romanian homepage and legal pages for terminology consistency
     ro_home_text = " ".join(ro_home.body_text_chunks)
-    for forbidden_en in (
+    for forbidden_ro in (
+        "Licență perpetuă",
+        "perpetuă",
+        "perpetuu",
+        "Sesiune Focus",
+        "Sesiunile Focus",
+        "Sesiunea de focus",
+        "Modul Focus",
         "Windows desktop app",
         "Download free trial",
         "Buy Founder license",
         "Frequently Asked Questions",
         "Spend less time deciding.",
     ):
-        if forbidden_en in ro_home_text:
-            errors.append(f"ro/index.html contains untranslated English copy: {forbidden_en!r}")
+        if forbidden_ro in ro_home_text:
+            errors.append(f"ro/index.html contains forbidden/unnatural phrase: {forbidden_ro!r}")
+    if "Licență permanentă" not in ro_home_text:
+        errors.append("ro/index.html must use 'Licență permanentă'")
+    ro_terms_text = (ROOT / "ro/terms.html").read_text(encoding="utf-8")
+    if "perpetu" in ro_terms_text.lower():
+        errors.append("ro/terms.html must replace 'perpetuă' with 'permanentă'")
 
     # 5. Customer-facing claims & Privacy Policy Google Calendar Bridge disclosures
     for rel in HOMEPAGES:
