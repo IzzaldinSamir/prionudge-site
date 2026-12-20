@@ -435,8 +435,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     # Check both homepages link to the live Beta web app origin
     for rel in HOMEPAGES:
         raw = (ROOT / rel).read_text(encoding="utf-8")
-        if "https://prionudge-pilot.pages.dev/" not in raw:
-            errors.append(f"{rel}: missing link to Beta web app https://prionudge-pilot.pages.dev/")
+        if "https://app.prionudge.com/" not in raw:
+            errors.append(f"{rel}: missing link to Beta web app https://app.prionudge.com/")
         if "v0.1.21" in raw:
             errors.append(f"{rel}: contains historical feature version string 'v0.1.21'")
         for dev_stage in ("Stage 01", "Stage 02", "Stage 03", "Stage 04", "Stage 05", "Stage 06", "Etapa 01", "Etapa 02", "Etapa 03", "Etapa 04", "Etapa 05", "Etapa 06"):
