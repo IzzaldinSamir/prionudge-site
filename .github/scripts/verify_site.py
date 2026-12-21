@@ -42,6 +42,11 @@ HTML_PAGES = [
     "ro/terms.html",
 ]
 
+ERROR_PAGES = [
+    ("404.html", "en", "/"),
+    ("ro/404.html", "ro", "/ro/"),
+]
+
 HOMEPAGES = ["index.html", "ro/index.html"]
 LEGAL_PAGES = ["privacy.html", "terms.html", "ro/privacy.html", "ro/terms.html"]
 PRIVACY_PAGES = ["privacy.html", "ro/privacy.html"]
@@ -497,6 +502,42 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
         for token in required_privacy_tokens:
             if token not in raw:
                 errors.append(f"{rel}: missing required Google Calendar Bridge disclosure token {token!r}")
+
+    # 5b. Branded 404 error pages (EN & RO)
+    for rel, expected_lang, expected_home in ERROR_PAGES:
+        full = ROOT / rel
+        if not full.exists():
+            errors.append(f"Missing required error page: {rel}")
+            continue
+        raw = full.read_text(encoding="utf-8")
+        ep = parse_page(rel)
+        if ep.html_lang != expected_lang:
+            errors.append(f"{rel}: expected lang={expected_lang!r}, got {ep.html_lang!r}")
+        if not re.search(r'<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*>', raw, re.IGNORECASE):
+            errors.append(f"{rel}: missing <meta name=\"robots\" content=\"noindex, nofollow\">")
+        if re.search(r'http-equiv\s*=\s*["\']?refresh', raw, re.IGNORECASE):
+            errors.append(f"{rel}: must not contain meta refresh redirect")
+        if re.search(r"<script\b", raw, re.IGNORECASE):
+            errors.append(f"{rel}: should not load JavaScript runtime dependencies")
+        if ep.canonical is not None:
+            errors.append(f"{rel}: 404 page should not declare a canonical link")
+        if "https://app.prionudge.com/" not in raw:
+            errors.append(f"{rel}: missing link to https://app.prionudge.com/")
+        home_targets = {href for tag, href in ep.links if tag == "a"}
+        if expected_home not in home_targets:
+            errors.append(f"{rel}: missing link back to homepage {expected_home!r}")
+        for tag, target in ep.links:
+            if target.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "#")):
+                continue
+            if not target.startswith("/"):
+                errors.append(f"{rel}: {tag} path {target!r} must be root-relative (start with '/')")
+                continue
+            path_part = urllib.parse.urlsplit(target).path.lstrip("/")
+            resolved = (ROOT / path_part).resolve() if path_part else ROOT
+            if resolved.is_dir():
+                resolved = resolved / "index.html"
+            if not resolved.exists():
+                errors.append(f"{rel}: broken root-relative {tag} path {target!r} -> {resolved}")
 
     # 6. Optional live download endpoint checks
     if check_remote:
