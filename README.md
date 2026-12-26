@@ -22,6 +22,7 @@ styles.css          design system + layout
 script.js           nav backdrop, reveal-on-scroll, latest-release lookup
 robots.txt
 sitemap.xml
+llms.txt            short plain-text product facts for AI tools
 .github/
   scripts/
     verify_site.py        automated site verification (versions, links, translations, privacy claims)
@@ -45,9 +46,9 @@ python -m http.server 8080
 # then open http://localhost:8080
 ```
 
-Any static server works — `npx serve`, `npx http-server`, VS Code Live Server, etc.
-Opening `index.html` directly with `file://` also works, though the browser will
-block the GitHub API request (the pinned download links still function).
+Links to the legal pages use the live addresses (`/privacy`, not `/privacy.html`).
+Python's server and `file://` do not resolve those, so open `privacy.html`
+directly, or use a server with clean URLs such as `npx serve`.
 
 ## Automated verification
 
@@ -75,8 +76,21 @@ domains on the same project. Cloudflare Single Redirect rules match only
 string** enabled. Attach and verify the apex domain before enabling redirects;
 keep the old hostname attached. Do not create a second project or deployment.
 
-The canonical link, `og:url`, and SoftwareApplication JSON-LD `url` use
-`https://prionudge.com/`. The social images are
+Cloudflare Pages redirects `/privacy.html` to `/privacy`, so canonical links,
+hreflang, the sitemap and internal links all use the address without `.html`.
+
+Browsers keep `styles.css` and `script.js` for up to four hours. Both are linked
+with `?v=<hash>`; after editing either file, run `verify_site.py` and copy the hash
+it prints into the pages.
+
+Support addresses sit inside `<!--email_off-->` comments. Without them,
+Cloudflare replaces the address with "[email protected]" for anyone, including
+search and AI crawlers, that does not run JavaScript.
+
+Structured data on both homepages describes the same entities: the site, the
+Windows app (`https://prionudge.com/#app`), the web app and the developer
+(`https://ezzulddin.com/#person`). The portfolio uses the same two identifiers.
+Keep them stable, and add ratings or reviews only if real ones are on the page. The social images are
 `assets/img/og-en.jpg` and `assets/img/og-ro.jpg`. The JSON-LD `downloadUrl` remains the
 GitHub release installer URL, and the author's personal URL stays unchanged.
 

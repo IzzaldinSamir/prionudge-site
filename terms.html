@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C0B">
 
-<link rel="canonical" href="https://prionudge.com/terms.html">
-<link rel="alternate" hreflang="en" href="https://prionudge.com/terms.html">
-<link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms.html">
-<link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms.html">
+<link rel="canonical" href="https://prionudge.com/terms">
+<link rel="alternate" hreflang="en" href="https://prionudge.com/terms">
+<link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms">
+<link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PrioNudge">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="ro_RO">
 <meta property="og:title" content="Terms of Service — PrioNudge">
 <meta property="og:description" content="PrioNudge software terms: personal use license, up to three device activations, no subscription, no lifetime updates promise, and support contact.">
-<meta property="og:url" content="https://prionudge.com/terms.html">
+<meta property="og:url" content="https://prionudge.com/terms">
 <meta property="og:image" content="https://prionudge.com/assets/img/og-en.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2d6911a5">
 <noscript><style>[data-reveal]{opacity:1;transform:none}[data-reveal] [data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="legal-page">
@@ -42,7 +42,7 @@
 
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a class="nav__brand" href="index.html" aria-label="PrioNudge, back to home">
+    <a class="nav__brand" href="./" aria-label="PrioNudge, back to home">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><use href="#pn-mark"/></svg>
       </span>
@@ -50,8 +50,8 @@
     </a>
     <nav class="nav__links" aria-label="Primary">
       <div class="lang-switcher" role="navigation" aria-label="Language">
-        <a class="lang-switcher__btn is-active" href="terms.html" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
-        <a class="lang-switcher__btn" href="ro/terms.html" hreflang="ro" lang="ro" aria-label="Română">RO</a>
+        <a class="lang-switcher__btn is-active" href="terms" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
+        <a class="lang-switcher__btn" href="ro/terms" hreflang="ro" lang="ro" aria-label="Română">RO</a>
       </div>
       <a class="btn btn--primary btn--sm" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.33/PrioNudge_0.1.33_x64-installer.exe" data-dl="exe">Download</a>
     </nav>
@@ -61,7 +61,7 @@
 <main id="main">
   <div class="legal__container">
     <header class="legal__header" data-reveal>
-      <a class="legal__back" href="index.html">
+      <a class="legal__back" href="./">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L1.5 7.293a1 1 0 0 0 0 1.414l5.793 5.793a1 1 0 1 0 1.414-1.414L4.414 8.5H14.5a1 1 0 0 0 0-2H4.414l4.293-4.293a1 1 0 0 0 0-1.414z"/></svg>
         Back to PrioNudge
       </a>
@@ -91,7 +91,7 @@
 
       <h2>Purchases</h2>
       <p>Paid licenses are sold through Creem as the Merchant of Record. Creem handles checkout, payment processing and applicable taxes. Creem's <a href="https://www.creem.io/buyer-terms" target="_blank" rel="noopener">Buyer Terms of Service</a> and any other purchase-related terms imposed by Creem also apply. PrioNudge does not collect your payment-card details.</p>
-      <p>For purchase or refund questions, contact <a href="mailto:support@prionudge.com">support@prionudge.com</a>. Eligible refunds are handled through Creem, subject to applicable consumer rights and the terms governing the purchase.</p>
+      <p>For purchase or refund questions, contact <!--email_off--><a href="mailto:support@prionudge.com">support@prionudge.com</a><!--/email_off-->. Eligible refunds are handled through Creem, subject to applicable consumer rights and the terms governing the purchase.</p>
 
       <h2>Availability and changes</h2>
       <p>PrioNudge is under active development. Features, pricing and availability may evolve. We may update these Terms from time to time; the current version will be posted on this page.</p>
@@ -104,7 +104,7 @@
 
       <h2>Support</h2>
       <div class="legal__contact">
-        <p>Questions or support requests? Email <a href="mailto:support@prionudge.com">support@prionudge.com</a>.</p>
+        <p>Questions or support requests? Email <!--email_off--><a href="mailto:support@prionudge.com">support@prionudge.com</a><!--/email_off-->.</p>
       </div>
     </div>
   </div>
@@ -122,13 +122,13 @@
       </div>
     </div>
     <nav class="footer__links" aria-label="Footer">
-      <a href="mailto:support@prionudge.com">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html" aria-current="page">Terms</a>
+      <!--email_off--><a href="mailto:support@prionudge.com">Support</a><!--/email_off-->
+      <a href="privacy">Privacy</a>
+      <a href="terms" aria-current="page">Terms</a>
       <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener">Changelog</a>
       <div class="lang-switcher lang-switcher--footer" role="navigation" aria-label="Language">
-        <a class="lang-switcher__btn is-active" href="terms.html" hreflang="en" lang="en" aria-current="page">EN</a>
-        <a class="lang-switcher__btn" href="ro/terms.html" hreflang="ro" lang="ro">RO</a>
+        <a class="lang-switcher__btn is-active" href="terms" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a class="lang-switcher__btn" href="ro/terms" hreflang="ro" lang="ro">RO</a>
       </div>
     </nav>
     <p class="footer__copy">&copy; 2026 <a href="https://ezzulddin.com/" class="footer__author-link" target="_blank" rel="noopener">Izzaldin Samir</a></p>
@@ -148,6 +148,6 @@
   </defs>
 </svg>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=c6ee2653" defer></script>
 </body>
 </html>

@@ -38,49 +38,170 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2d6911a5">
 <script>(function(){try{var d=new Date(),y=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(y>=20261211&&y<=20270105)document.documentElement.setAttribute("data-season","winter-2026");}catch(e){}})();</script>
 <noscript><style>[data-reveal]{opacity:1;transform:none}[data-reveal] [data-reveal]{opacity:1;transform:none}</style></noscript>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "PrioNudge",
-  "applicationCategory": "ProductivityApplication",
-  "operatingSystem": "Windows 10, Windows 11, Android, iOS, iPadOS, Web Browser",
-  "softwareVersion": "0.1.33",
-  "description": "Task planner that weighs your schedule, priorities and deadlines, then suggests one task and tells you why. Available for Windows and as a web app in Beta.",
-  "url": "https://prionudge.com/",
-  "installUrl": "https://app.prionudge.com/",
-  "downloadUrl": "https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.33/PrioNudge_0.1.33_x64-installer.exe",
-  "featureList": [
-    "One next action: a single suggested task with its reasons",
-    "Plan my time for a free window, by place, device and energy",
-    "Quick capture of dates, durations, priorities and repeats",
-    "Focus sessions with built-in background sounds",
-    "Activity Tracker with daily targets and estimate comparison",
-    "Full Tracker history and CSV export",
-    "Project deadlines with capacity and risk",
-    "Repeating tasks and subtasks",
-    "Light, Dark and OLED Ink themes",
-    "Data stored on your device"
-  ],
-  "offers": {
-    "@type": "Offer",
-    "price": "14.99",
-    "priceCurrency": "EUR",
-    "priceValidUntil": "2027-12-31",
-    "availability": "https://schema.org/InStock",
-    "url": "https://prionudge.com/"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Izzaldin Samir",
-    "url": "https://ezzulddin.com/"
-  },
-  "image": "https://prionudge.com/assets/img/og-en.jpg",
-  "inLanguage": "en"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://prionudge.com/#website",
+      "url": "https://prionudge.com/",
+      "name": "PrioNudge",
+      "inLanguage": [
+        "en",
+        "ro"
+      ],
+      "publisher": {
+        "@id": "https://ezzulddin.com/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://prionudge.com/#webpage",
+      "url": "https://prionudge.com/",
+      "name": "PrioNudge — Know what to do next | Task planner for Windows and web",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://prionudge.com/#website"
+      },
+      "about": {
+        "@id": "https://prionudge.com/#app"
+      },
+      "mentions": {
+        "@id": "https://prionudge.com/#web-app"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://prionudge.com/assets/img/og-en.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://prionudge.com/#app",
+      "name": "PrioNudge",
+      "description": "Task planner for Windows that weighs your schedule, priorities and deadlines, then suggests one task and tells you why. Tasks are stored on your PC. No account and no telemetry.",
+      "url": "https://prionudge.com/",
+      "mainEntityOfPage": {
+        "@id": "https://prionudge.com/#webpage"
+      },
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareRequirements": "Windows 10 version 1809 or later, or Windows 11, 64-bit",
+      "softwareVersion": "0.1.33",
+      "downloadUrl": "https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.33/PrioNudge_0.1.33_x64-installer.exe",
+      "releaseNotes": "https://github.com/IzzaldinSamir/prionudge-releases/releases",
+      "sameAs": "https://github.com/IzzaldinSamir/prionudge-releases",
+      "inLanguage": [
+        "en",
+        "ro"
+      ],
+      "image": [
+        {
+          "@type": "ImageObject",
+          "name": "PrioNudge logo",
+          "url": "https://prionudge.com/assets/favicon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "https://prionudge.com/assets/img/og-en.jpg"
+      ],
+      "screenshot": {
+        "@type": "ImageObject",
+        "url": "https://prionudge.com/assets/img/en/today.webp",
+        "width": 2480,
+        "height": 1550
+      },
+      "featureList": [
+        "One next action: a single suggested task with its reasons",
+        "Plan my time for a free window, by place, device and energy",
+        "Quick capture of dates, durations, priorities and repeats",
+        "Focus sessions with built-in background sounds",
+        "Activity Tracker with daily targets and estimate comparison",
+        "Full Tracker history and CSV export",
+        "Project deadlines with capacity and risk",
+        "Repeating tasks and subtasks",
+        "Light, Dark and OLED Ink themes",
+        "Data stored on your device"
+      ],
+      "license": "https://prionudge.com/terms",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://prionudge.com/#faq"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "Founder Early Access for Windows",
+        "description": "One payment after a 14-day trial with every feature. No subscription. Up to three of your own Windows devices. Sold through Creem as Merchant of Record.",
+        "price": "14.99",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://prionudge.com/#pricing"
+      },
+      "author": {
+        "@id": "https://ezzulddin.com/#person"
+      },
+      "publisher": {
+        "@id": "https://ezzulddin.com/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://ezzulddin.com/#person"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://prionudge.com/#web-app",
+      "name": "PrioNudge web app",
+      "description": "The browser version of PrioNudge, in Beta. Tasks stay in your browser and don’t sync with the Windows app.",
+      "url": "https://app.prionudge.com/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "A current browser on Android, iPhone, iPad or a computer",
+      "creativeWorkStatus": "Beta",
+      "inLanguage": [
+        "en",
+        "ro"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "description": "Free during the Beta. This may change.",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@id": "https://ezzulddin.com/#person"
+      },
+      "publisher": {
+        "@id": "https://ezzulddin.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ezzulddin.com/#person",
+      "name": "Izzaldin Samir",
+      "alternateName": "Izz al-Din Samir",
+      "jobTitle": "Communication Engineer",
+      "url": "https://ezzulddin.com/",
+      "sameAs": [
+        "https://github.com/IzzaldinSamir",
+        "https://linkedin.com/in/izzaldinsamir"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@prionudge.com",
+        "availableLanguage": [
+          "en",
+          "ro"
+        ]
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -101,7 +222,7 @@
       <a class="nav__link" href="#tech">Privacy</a>
       <a class="nav__link" href="#pricing">Pricing</a>
       <div class="lang-switcher" role="navigation" aria-label="Language">
-        <a class="lang-switcher__btn is-active" href="index.html" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
+        <a class="lang-switcher__btn is-active" href="./" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
         <a class="lang-switcher__btn" href="ro/" hreflang="ro" lang="ro" aria-label="Română">RO</a>
       </div>
       <a class="btn btn--primary btn--sm nav__desktop-cta" href="https://github.com/IzzaldinSamir/prionudge-releases/releases/download/v0.1.33/PrioNudge_0.1.33_x64-installer.exe" data-dl="exe">Download trial</a>
@@ -364,7 +485,7 @@
       <h2 class="section__title" id="founder-title">Built and owned by its developer.</h2>
       <div class="founder__body">
         <p>I design, build and release PrioNudge independently, and I own every decision in it.</p>
-        <p>Write to <a class="text-link" href="mailto:support@prionudge.com">support@prionudge.com</a> and you reach me directly. If something is wrong, I answer for it.</p>
+        <p>Write to <!--email_off--><a class="text-link" href="mailto:support@prionudge.com">support@prionudge.com</a><!--/email_off--> and you reach me directly. If something is wrong, I answer for it.</p>
         <p class="founder__sign">Izzaldin Samir<span>Communication engineer, Bucharest</span></p>
         <p><a class="text-link" href="https://ezzulddin.com/" target="_blank" rel="noopener">More of my work at ezzulddin.com</a></p>
       </div>
@@ -405,20 +526,24 @@
       <h2 class="section__title" id="faq-title">Before you install</h2>
       <div class="faq__grid">
         <details class="faq__item">
+          <summary class="faq__question"><span>What is PrioNudge?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="faq__answer"><p>PrioNudge is a task planner that suggests one task to do next and shows the reasons. The Windows app has a 14-day trial, then costs €14.99 once. There is also a web app in Beta. PrioNudge is designed, built and released by Izzaldin Samir, an independent developer.</p></div>
+        </details>
+        <details class="faq__item">
           <summary class="faq__question"><span>How does the trial work?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="faq__answer"><p>It starts the first time you open the Windows app and runs for 14 days with every feature. You don’t need an account, an email address or a card.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__question"><span>What does the license cover?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="faq__answer"><p>A one-time €14.99 payment gives you a perpetual license for the version of PrioNudge you buy, on up to three of your own Windows devices. It does not promise lifetime updates, and future major versions or separate products may be sold separately. The <a class="text-link" href="terms.html">Terms</a> have the full wording.</p></div>
+          <div class="faq__answer"><p>A one-time €14.99 payment gives you a perpetual license for the version of PrioNudge you buy, on up to three of your own Windows devices. It does not promise lifetime updates, and future major versions or separate products may be sold separately. The <a class="text-link" href="terms">Terms</a> have the full wording.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__question"><span>Can I get a refund?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="faq__answer"><p>Write to <a class="text-link" href="mailto:support@prionudge.com">support@prionudge.com</a>. Eligible refunds are handled through Creem, subject to applicable consumer rights and the terms governing the purchase. Nothing here limits the rights the law gives you. See our <a class="text-link" href="terms.html">Terms</a> and <a class="text-link" href="https://www.creem.io/buyer-terms" target="_blank" rel="noopener">Creem’s Buyer Terms</a>.</p></div>
+          <div class="faq__answer"><p>Write to <!--email_off--><a class="text-link" href="mailto:support@prionudge.com">support@prionudge.com</a><!--/email_off-->. Eligible refunds are handled through Creem, subject to applicable consumer rights and the terms governing the purchase. Nothing here limits the rights the law gives you. See our <a class="text-link" href="terms">Terms</a> and <a class="text-link" href="https://www.creem.io/buyer-terms" target="_blank" rel="noopener">Creem’s Buyer Terms</a>.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__question"><span>How do I activate PrioNudge after buying?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="faq__answer"><p>Creem emails a receipt with your license key. In the Windows app, open Settings, then License, paste the key and choose Activate. If the email doesn’t arrive, check spam and then write to support@prionudge.com.</p></div>
+          <div class="faq__answer"><p>Creem emails a receipt with your license key. In the Windows app, open Settings, then License, paste the key and choose Activate. If the email doesn’t arrive, check spam and then write to <!--email_off-->support@prionudge.com<!--/email_off-->.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__question"><span>Can I move the license to another PC?</span><svg class="faq__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -480,12 +605,12 @@
     </div>
     <nav class="footer__links" aria-label="Footer">
       <a href="https://app.prionudge.com/" target="_blank" rel="noopener">Web app (Beta)</a>
-      <a href="mailto:support@prionudge.com">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <!--email_off--><a href="mailto:support@prionudge.com">Support</a><!--/email_off-->
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
       <a href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener">Changelog</a>
       <div class="lang-switcher lang-switcher--footer" role="navigation" aria-label="Language">
-        <a class="lang-switcher__btn is-active" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a class="lang-switcher__btn is-active" href="./" hreflang="en" lang="en" aria-current="page">EN</a>
         <a class="lang-switcher__btn" href="ro/" hreflang="ro" lang="ro">RO</a>
       </div>
     </nav>
@@ -525,6 +650,6 @@
   </defs>
 </svg>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=c6ee2653" defer></script>
 </body>
 </html>

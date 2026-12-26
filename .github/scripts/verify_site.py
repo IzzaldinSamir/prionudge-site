@@ -7,6 +7,9 @@ Catches:
 - Retired screenshots, version numbers in screenshot alt text, and missing EN/RO image pairs
 - Marketing claims the license terms or the current release do not support
 - Broken internal links, fragment anchors, local assets, and sitemap entries
+- Canonical, hreflang and internal links that point at a redirect
+- Structured data that disagrees between languages or with the page
+- Cached CSS/JS that would outlive a release, and support addresses Cloudflare would hide
 - Missing Romanian translations, hreflang reciprocity, structural parity, and privacy disclosures
 - Unqualified local-first / offline network claims contradicting opt-in Google Calendar Bridge
 
@@ -19,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -53,6 +57,14 @@ LEGAL_PAGES = ["privacy.html", "terms.html", "ro/privacy.html", "ro/terms.html"]
 PRIVACY_PAGES = ["privacy.html", "ro/privacy.html"]
 
 RETIRED_IMAGES = ("hero-today.webp", "detail-", "og.jpg")
+
+# The portfolio at ezzulddin.com uses the same #person and #app identifiers.
+ENTITY_IDS = {
+    "https://prionudge.com/#website",
+    "https://prionudge.com/#app",
+    "https://prionudge.com/#web-app",
+    "https://ezzulddin.com/#person",
+}
 
 # Claims that contradict the Terms, or that described a release that has shipped.
 STALE_CLAIMS = (
@@ -218,6 +230,19 @@ def parse_page(rel_path: str) -> SiteHTMLParser:
     return p
 
 
+def resolve_page(path: pathlib.Path) -> pathlib.Path:
+    """Map an address to its file the way Cloudflare Pages does: /ro/ and /privacy."""
+    if path.is_dir():
+        return path / "index.html"
+    if not path.exists() and not path.suffix:
+        return path.with_suffix(".html")
+    return path
+
+
+def clean_url(rel: str) -> str:
+    return "https://prionudge.com/" + re.sub(r"(?:index)?\.html$", "", rel)
+
+
 def read_script_fallback_version() -> str:
     text = (ROOT / "script.js").read_text(encoding="utf-8")
     m = re.search(r'var\s+FALLBACK_VERSION\s*=\s*"(\d+\.\d+\.\d+)"\s*;', text)
@@ -309,7 +334,19 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             errors.append(f"{rel}: missing JSON-LD SoftwareApplication block")
         else:
             try:
-                ld = json.loads(p.json_ld_blocks[0])
+                nodes = {n.get("@id"): n for n in json.loads(p.json_ld_blocks[0])["@graph"]}
+                missing_ids = ENTITY_IDS - set(nodes)
+                if missing_ids:
+                    errors.append(f"{rel}: JSON-LD is missing {sorted(missing_ids)}")
+                    continue
+                refs = set(re.findall(r'\{\s*"@id": "([^"]+)"\s*\}', p.json_ld_blocks[0]))
+                if refs - set(nodes):
+                    errors.append(f"{rel}: JSON-LD points at undefined {sorted(refs - set(nodes))}")
+                ld = nodes["https://prionudge.com/#app"]
+                price = (ld.get("offers") or {}).get("price")
+                shown = f"{price} €".replace(".", ",") if rel.startswith("ro/") else f"€{price}"
+                if shown not in " ".join(" ".join(p.body_text_chunks).split()):
+                    errors.append(f"{rel}: JSON-LD price {price!r} is not the price shown on the page")
                 if ld.get("softwareVersion") != target_version:
                     errors.append(
                         f"{rel}: JSON-LD softwareVersion is {ld.get('softwareVersion')!r}, expected {target_version!r}"
@@ -318,8 +355,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
                     errors.append(
                         f"{rel}: JSON-LD downloadUrl is {ld.get('downloadUrl')!r}, expected {expected_exe!r}"
                     )
-            except json.JSONDecodeError as exc:
-                errors.append(f"{rel}: invalid JSON-LD JSON: {exc}")
+            except (json.JSONDecodeError, KeyError) as exc:
+                errors.append(f"{rel}: invalid JSON-LD: {exc!r}")
 
         exe_links = [href for kind, href in p.dl_links if kind == "exe"]
         msi_links = [href for kind, href in p.dl_links if kind == "msi"]
@@ -389,9 +426,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             path_part = parts.path
             frag = parts.fragment
 
-            resolved = (base_dir / path_part).resolve()
-            if resolved.is_dir():
-                resolved = resolved / "index.html"
+            resolved = resolve_page((base_dir / path_part).resolve())
             if not resolved.exists():
                 errors.append(f"{rel}: broken internal {tag} link '{target}' -> {resolved}")
                 continue
@@ -409,13 +444,46 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     expected_locs = {
         "https://prionudge.com/",
         "https://prionudge.com/ro/",
-        "https://prionudge.com/privacy.html",
-        "https://prionudge.com/ro/privacy.html",
-        "https://prionudge.com/terms.html",
-        "https://prionudge.com/ro/terms.html",
+        "https://prionudge.com/privacy",
+        "https://prionudge.com/ro/privacy",
+        "https://prionudge.com/terms",
+        "https://prionudge.com/ro/terms",
     }
     if set(sitemap_locs) != expected_locs:
         errors.append(f"sitemap.xml locs mismatch: got {sorted(sitemap_locs)}")
+
+    # 3b. One address per page: Cloudflare Pages redirects /x.html to /x
+    if ".html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+        errors.append("sitemap.xml: lists a .html address that redirects")
+    for rel, p in parsed.items():
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        clean = clean_url(rel)
+        if p.canonical != clean:
+            errors.append(f"{rel}: canonical is {p.canonical!r}, expected {clean!r}")
+        if p.hreflangs.get(p.html_lang or "") != clean:
+            errors.append(f"{rel}: hreflang for its own language is not {clean!r}")
+        if f'property="og:url" content="{clean}"' not in raw:
+            errors.append(f"{rel}: og:url is not {clean!r}")
+        for tag, target in p.links:
+            if tag == "a" and re.search(r"^(?!https?:).*\.html(?:$|[?#])", target):
+                errors.append(f"{rel}: link '{target}' redirects, drop .html")
+
+    # 3c. CSS and JS stay in browsers for hours, so their address must change with their content
+    for rel in HTML_PAGES + [e[0] for e in ERROR_PAGES]:
+        raw = (ROOT / rel).read_text(encoding="utf-8")
+        for name, tag_hash in re.findall(r'(?:href|src)="(?:\.\./|/)?(styles\.css|script\.js)(?:\?v=(\w+))?"', raw):
+            want = hashlib.sha256((ROOT / name).read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:8]
+            if tag_hash != want:
+                errors.append(f"{rel}: {name} must be linked as {name}?v={want}")
+        # Without these comments Cloudflare replaces the address with "[email protected]" for readers without JavaScript
+        bare = re.sub(r"<!--email_off-->.*?<!--/email_off-->|<script\b.*?</script>", "", raw, flags=re.S)
+        if "support@prionudge.com" in bare:
+            errors.append(f"{rel}: support address outside <!--email_off--> comments")
+
+    # 3d. llms.txt repeats page facts and must not go stale
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if "€14.99 once" not in llms or re.search(r"\bv?0\.\d+\.\d+\b", llms):
+        errors.append("llms.txt: must state the current price and must not name an app version")
 
     # 4. Translation completeness, hreflang reciprocity, and EN/RO structural parity
     page_pairs = [
@@ -563,9 +631,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
                 errors.append(f"{rel}: {tag} path {target!r} must be root-relative (start with '/')")
                 continue
             path_part = urllib.parse.urlsplit(target).path.lstrip("/")
-            resolved = (ROOT / path_part).resolve() if path_part else ROOT
-            if resolved.is_dir():
-                resolved = resolved / "index.html"
+            resolved = resolve_page((ROOT / path_part).resolve())
             if not resolved.exists():
                 errors.append(f"{rel}: broken root-relative {tag} path {target!r} -> {resolved}")
 

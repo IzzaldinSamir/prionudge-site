@@ -1,0 +1,26 @@
+# PrioNudge
+
+> PrioNudge is a task planner that suggests one task to do next and shows the reasons. It is a Windows app with a 14-day trial, plus a web app in Beta.
+
+## Facts
+
+- Windows app: Windows 10 (version 1809 or later) and Windows 11, 64-bit. The trial lasts 14 days, includes every feature, and needs no account or card.
+- Windows price: €14.99 once, with no subscription. The license is perpetual for the version purchased, on up to three of the buyer's own Windows devices. Lifetime updates are not promised.
+- Web app (Beta): runs in browsers on Android, iPhone, iPad and computers. It is free during the Beta, and this may change.
+- The two apps do not sync with each other.
+- Privacy: no account and no telemetry. Tasks are stored on the device. The Windows app goes online for update and license checks, and for Google Calendar only if the user connects it.
+- Languages: English and Romanian.
+- Suggestions are ranked on the device, with no AI service involved.
+- Developer and owner: Izzaldin Samir, an independent developer in Bucharest.
+- Payments: Creem, as Merchant of Record.
+- Support: support@prionudge.com
+
+## Pages
+
+- [Home](https://prionudge.com/): features, Windows and web comparison, pricing and FAQ
+- [Home in Romanian](https://prionudge.com/ro/)
+- [Privacy policy](https://prionudge.com/privacy)
+- [Terms](https://prionudge.com/terms): license, trial and refunds
+- [Web app](https://app.prionudge.com/)
+- [Releases and release notes](https://github.com/IzzaldinSamir/prionudge-releases/releases)
+- [About the developer](https://ezzulddin.com/)

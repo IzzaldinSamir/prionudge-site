@@ -20,39 +20,39 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/"/>
   </url>
   <url>
-    <loc>https://prionudge.com/privacy.html</loc>
+    <loc>https://prionudge.com/privacy</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/privacy"/>
   </url>
   <url>
-    <loc>https://prionudge.com/ro/privacy.html</loc>
+    <loc>https://prionudge.com/ro/privacy</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/privacy"/>
   </url>
   <url>
-    <loc>https://prionudge.com/terms.html</loc>
+    <loc>https://prionudge.com/terms</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms"/>
   </url>
   <url>
-    <loc>https://prionudge.com/ro/terms.html</loc>
+    <loc>https://prionudge.com/ro/terms</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prionudge.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://prionudge.com/ro/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prionudge.com/terms"/>
   </url>
 </urlset>
