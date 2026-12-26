@@ -1,7 +1,7 @@
 # PrioNudge — landing site
 
-One-page marketing site for [PrioNudge](https://github.com/IzzaldinSamir/prionudge-releases),
-a keyboard-first Windows desktop task manager.
+Marketing site for [PrioNudge](https://github.com/IzzaldinSamir/prionudge-releases),
+a task planner for Windows with a web app in Beta. English and Romanian.
 
 Plain HTML, CSS and a small amount of vanilla JavaScript. No build step, no
 dependencies, no backend, no analytics, no cookies.
@@ -16,6 +16,8 @@ ro/
   index.html        Romanian landing page
   privacy.html      Romanian privacy policy
   terms.html        Romanian software terms of service
+  404.html          Romanian error page
+404.html            English error page
 styles.css          design system + layout
 script.js           nav backdrop, reveal-on-scroll, latest-release lookup
 robots.txt
@@ -31,13 +33,8 @@ assets/
   fonts/
     geist-variable.woff2
   img/
-    hero-today.webp     the main app screenshot (Today view)
-    detail-tracker.webp activity tracker with targets & history
-    detail-project.webp project intelligence rollups
-    detail-optimize.webp
-    detail-capture.webp
-    detail-focus.webp
-    og.jpg              social preview card, 1200x630
+    en/  ro/            v0.1.33 screenshots, same file names in both languages
+    og-en.jpg  og-ro.jpg  social preview cards, 1200x630
 ```
 
 ## Preview locally
@@ -55,13 +52,13 @@ block the GitHub API request (the pinned download links still function).
 ## Automated verification
 
 ```bash
-python .github/scripts/verify_site.py --expected-version 0.1.22
+python .github/scripts/verify_site.py --expected-version 0.1.33
 node .github/scripts/test_release_script.mjs
 ```
 
 Checks current-release versions, EXE/MSI download fallbacks, JSON-LD metadata,
-historical screenshot version preservation, internal links and assets, EN/RO
-translation parity, and simulated GitHub latest-release success/failure behavior.
+localized screenshots, claims the Terms do not support, internal links and
+assets, EN/RO translation parity, and simulated GitHub latest-release success/failure behavior.
 
 ## Deploying
 
@@ -79,8 +76,8 @@ string** enabled. Attach and verify the apex domain before enabling redirects;
 keep the old hostname attached. Do not create a second project or deployment.
 
 The canonical link, `og:url`, and SoftwareApplication JSON-LD `url` use
-`https://prionudge.com/`. Both social image URLs use
-`https://prionudge.com/assets/img/og.jpg`. The JSON-LD `downloadUrl` remains the
+`https://prionudge.com/`. The social images are
+`assets/img/og-en.jpg` and `assets/img/og-ro.jpg`. The JSON-LD `downloadUrl` remains the
 GitHub release installer URL, and the author's personal URL stays unchanged.
 
 Website DNS coexists with Cloudflare Email Routing for `support@prionudge.com`.
@@ -93,15 +90,15 @@ Public support and privacy questions: `support@prionudge.com`.
 
 ## Download links
 
-The buttons ship with pinned `v0.1.22` asset URLs so they work with JavaScript
+The buttons ship with pinned `v0.1.33` asset URLs so they work with JavaScript
 disabled. On load, `script.js` asks the GitHub API for the latest release in
 `IzzaldinSamir/prionudge-releases`, validates that the release is a non-draft,
 non-prerelease version equal to or newer than `FALLBACK_VERSION` with trusted
-matching `_x64-setup.exe` / `.msi` assets, and rewrites `[data-dl]` links and
+matching `_x64-installer.exe` / `.msi` assets, and rewrites `[data-dl]` links and
 `[data-version]` labels (including the EN and RO hero eyebrows). If a newer
 release exists without a matching installer asset, download buttons point to the
 new release page rather than silently serving an outdated binary. If the API
-request fails — offline, rate limited, or blocked — the pinned `v0.1.22` links
+request fails — offline, rate limited, or blocked — the pinned `v0.1.33` links
 stand.
 
 A plain `releases/latest/download/<file>` URL is deliberately *not* used: the
@@ -112,13 +109,12 @@ To change the version advertised as the fallback, update these places (and run
 `python .github/scripts/verify_site.py --expected-version <X.Y.Z>`):
 
 - `index.html` and `ro/index.html` — every `data-dl="exe"` / `data-dl="msi"`
-  href, every `<span data-version>` element (hero eyebrow, final CTA, sticky
-  mobile CTA), and `softwareVersion` / `downloadUrl` in the JSON-LD block
+  href, every `<span data-version>` element (hero eyebrow, final CTA), and `softwareVersion` / `downloadUrl` in the JSON-LD block
 - `script.js` — `FALLBACK_VERSION`
 - `privacy.html`, `terms.html`, `ro/privacy.html`, and `ro/terms.html` — header
   download links
-- Do **not** alter historical version captions on older screenshots until
-  replacement screenshots are captured.
+- Alt text and captions never name a version. Replace the screenshots in both
+  languages when the views they show change.
 
 ## Notes
 
@@ -128,7 +124,8 @@ To change the version advertised as the fallback, update these places (and run
 - The Windows installers are not Authenticode-signed, so the copy says the
   *update* bundle is signature-verified (which it is — Tauri minisign) rather
   than claiming a signed installer.
-- Screenshots are captured from the real application UI, not mocked up.
+- Screenshots are captured from the real application UI with synthetic data in
+  an isolated profile, not mocked up.
 - `geist-variable.woff2` is the font the desktop app itself uses; Geist is
   licensed under the SIL Open Font License 1.1.
 
@@ -136,4 +133,4 @@ To change the version advertised as the fallback, update these places (and run
   **€14.99 one-time** (perpetual license for the purchased version, up to three
   activations, no subscription, no lifetime-updates promise). Every download
   includes a full 14-day local trial with no account required.
-- Checkout is powered by Creem as Merchant of Record via `pay.prionudge.com`.
+- Checkout is powered by Creem as Merchant of Record.

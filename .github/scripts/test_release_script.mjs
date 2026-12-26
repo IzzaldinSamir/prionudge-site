@@ -146,7 +146,7 @@ const PAGES = [
     res.exeHrefs.forEach((h) => assert.equal(h, newerExe, `${page} EXE should upgrade to v0.1.34`));
     res.msiHrefs.forEach((h) => assert.equal(h, newerMsi, `${page} MSI should upgrade to v0.1.34`));
     if (page.endsWith("index.html")) {
-      assert.equal(res.versions.length, 3, `${page} must update hero, final CTA, and sticky CTA versions`);
+      assert.equal(res.versions.length, 2, `${page} must update hero and final CTA versions`);
       res.versions.forEach((v) => assert.equal(v, "v0.1.34", `${page} [data-version] should be v0.1.34`));
     }
   }

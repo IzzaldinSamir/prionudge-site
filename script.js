@@ -11,7 +11,6 @@
   var FALLBACK_VERSION = "0.1.33";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
 
   /* ---------------------------------------------------------
      1. Nav backdrop once the page has scrolled
@@ -96,103 +95,8 @@
   }
 
   /* ---------------------------------------------------------
-     4. Subtle hero parallax + cursor lighting
-        Only on fine-pointer devices and when reduced motion
-        is not requested.
-     --------------------------------------------------------- */
-  var heroSection = document.querySelector(".hero");
-  var shotFrame = document.querySelector(".shot__frame");
-  if (heroSection && shotFrame && finePointer && !reduceMotion) {
-    heroSection.classList.add("hero--parallax");
-
-    var bounds = heroSection.getBoundingClientRect();
-    var targetX = 0;
-    var targetY = 0;
-    var currentX = 0;
-    var currentY = 0;
-    var raf = null;
-    var isActive = true;
-    var scrollScheduled = false;
-
-    var updateBounds = function () {
-      bounds = heroSection.getBoundingClientRect();
-    };
-
-    var onScroll = function () {
-      if (!isActive || scrollScheduled) return;
-      scrollScheduled = true;
-      window.requestAnimationFrame(function () {
-        scrollScheduled = false;
-        if (isActive) updateBounds();
-      });
-    };
-
-    var apply = function () {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-
-      // tiny tilt: max 1.5deg
-      var rx = currentY * -1.5;
-      var ry = currentX * 1.5;
-      shotFrame.style.setProperty("--rx", rx.toFixed(3) + "deg");
-      shotFrame.style.setProperty("--ry", ry.toFixed(3) + "deg");
-
-      // cursor glow position relative to frame
-      var px = ((currentX + 1) / 2) * bounds.width;
-      var py = ((currentY + 1) / 2) * bounds.height;
-      shotFrame.style.setProperty("--px", px.toFixed(1));
-      shotFrame.style.setProperty("--py", py.toFixed(1));
-
-      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
-        raf = window.requestAnimationFrame(apply);
-      } else {
-        raf = null;
-      }
-    };
-
-    var onEnter = function () {
-      updateBounds();
-    };
-
-    var onMove = function (event) {
-      if (!isActive || !bounds.width) return;
-      var x = (event.clientX - bounds.left) / bounds.width;
-      var y = (event.clientY - bounds.top) / bounds.height;
-      targetX = Math.max(-1, Math.min(1, x * 2 - 1));
-      targetY = Math.max(-1, Math.min(1, y * 2 - 1));
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    };
-
-    var onLeave = function () {
-      targetX = 0;
-      targetY = 0;
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    };
-
-    // pause when not visible to avoid wasted work
-    var visObserver = new IntersectionObserver(
-      function (entries) {
-        isActive = entries[0].isIntersecting;
-        if (!isActive) {
-          onLeave();
-        } else {
-          updateBounds();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    visObserver.observe(heroSection);
-
-    window.addEventListener("resize", updateBounds, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    heroSection.addEventListener("mouseenter", onEnter, { passive: true });
-    heroSection.addEventListener("mousemove", onMove, { passive: true });
-    heroSection.addEventListener("mouseleave", onLeave, { passive: true });
-  }
-
-  /* ---------------------------------------------------------
-     5. Resolve the latest release so the download links keep
-        working after v0.1.24. Falls back to the pinned URLs.
+     4. Resolve the latest release so the download links keep
+        working after a new release. Falls back to the pinned URLs.
      --------------------------------------------------------- */
   function parseSemver(version) {
     var match = /^\s*v?(\d+)\.(\d+)\.(\d+)\s*$/i.exec(String(version || ""));
@@ -305,135 +209,10 @@
         setVersion(selected.version);
       })
       .catch(function () {
-        /* Offline, rate-limited or blocked: the pinned v0.1.25 URLs stand. */
+        /* Offline, rate-limited or blocked: the pinned FALLBACK_VERSION URLs stand. */
       })
       .then(function () { window.clearTimeout(timer); });
   }
-
-  /* ---------------------------------------------------------
-     6. Workflow rail active indicator on scroll
-     --------------------------------------------------------- */
-  var workflowSteps = document.querySelectorAll(".workflow-step");
-  if (workflowSteps.length && "IntersectionObserver" in window && !reduceMotion) {
-    var stepMap = {};
-    workflowSteps.forEach(function (step) {
-      var href = step.getAttribute("href");
-      if (href && href.charAt(0) === "#") {
-        var id = href.slice(1);
-        var target = document.getElementById(id);
-        if (target) stepMap[id] = step;
-      }
-    });
-
-    var activeObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var activeStep = stepMap[entry.target.id];
-            if (activeStep) {
-              workflowSteps.forEach(function (s) { s.classList.remove("is-active"); });
-              activeStep.classList.add("is-active");
-            }
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
-    );
-
-    Object.keys(stepMap).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) activeObserver.observe(el);
-    });
-  }
-
-  /* ---------------------------------------------------------
-     7. Lightweight scroll-snap carousel dot sync & keyboard nav
-        Progressive enhancement only; native swipe works without JS.
-     --------------------------------------------------------- */
-  var carousels = document.querySelectorAll("[data-carousel]");
-  carousels.forEach(function (wrap) {
-    var track = wrap.querySelector(".carousel-track");
-    var dotsWrap = wrap.querySelector(".carousel-dots");
-    if (!track || !dotsWrap) return;
-
-    var slides = Array.prototype.slice.call(track.children);
-    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll(".carousel-dot"));
-    if (slides.length < 2 || dots.length !== slides.length) return;
-
-    function setActive(index) {
-      dots.forEach(function (dot, i) {
-        var isActive = i === index;
-        dot.classList.toggle("is-active", isActive);
-        dot.setAttribute("aria-selected", isActive ? "true" : "false");
-        dot.setAttribute("tabindex", isActive ? "0" : "-1");
-      });
-    }
-
-    function goTo(index) {
-      var clamped = Math.max(0, Math.min(slides.length - 1, index));
-      var target = slides[clamped];
-      if (!target) return;
-      var padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
-      track.scrollTo({
-        left: Math.max(0, target.offsetLeft - padLeft),
-        behavior: reduceMotion ? "auto" : "smooth"
-      });
-      setActive(clamped);
-    }
-
-    function getCurrentIndex() {
-      var scrollLeft = track.scrollLeft;
-      var padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
-      var bestIdx = 0;
-      var bestDist = Infinity;
-      slides.forEach(function (slide, i) {
-        var dist = Math.abs((slide.offsetLeft - padLeft) - scrollLeft);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = i;
-        }
-      });
-      return bestIdx;
-    }
-
-    var scrollRaf = null;
-    track.addEventListener("scroll", function () {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(function () {
-        scrollRaf = null;
-        setActive(getCurrentIndex());
-      });
-    }, { passive: true });
-
-    track.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        goTo(getCurrentIndex() + 1);
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        goTo(getCurrentIndex() - 1);
-      }
-    });
-
-    dots.forEach(function (dot, i) {
-      dot.addEventListener("click", function () { goTo(i); });
-      dot.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          var next = (i + 1) % dots.length;
-          dots[next].focus();
-          goTo(next);
-        } else if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          var prev = (i - 1 + dots.length) % dots.length;
-          dots[prev].focus();
-          goTo(prev);
-        }
-      });
-    });
-
-    setActive(0);
-  });
 
   upgradeDownloadLinks();
 })();

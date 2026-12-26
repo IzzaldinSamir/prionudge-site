@@ -4,14 +4,15 @@
 Catches:
 - Stale current-release versions across EN/RO homepages, legal pages, JSON-LD, and script.js
 - Mismatched installer URLs (tag vs filename vs expected version)
-- Accidental rewriting of historically accurate old screenshot captions
+- Retired screenshots, version numbers in screenshot alt text, and missing EN/RO image pairs
+- Marketing claims the license terms or the current release do not support
 - Broken internal links, fragment anchors, local assets, and sitemap entries
 - Missing Romanian translations, hreflang reciprocity, structural parity, and privacy disclosures
 - Unqualified local-first / offline network claims contradicting opt-in Google Calendar Bridge
 
 Usage:
   python .github/scripts/verify_site.py
-  python .github/scripts/verify_site.py --expected-version 0.1.22
+  python .github/scripts/verify_site.py --expected-version 0.1.33
   python .github/scripts/verify_site.py --check-github-latest --check-remote-endpoints
 """
 
@@ -51,7 +52,20 @@ HOMEPAGES = ["index.html", "ro/index.html"]
 LEGAL_PAGES = ["privacy.html", "terms.html", "ro/privacy.html", "ro/terms.html"]
 PRIVACY_PAGES = ["privacy.html", "ro/privacy.html"]
 
-HISTORICAL_SCREENSHOT_VERSION = "0.1.21"
+RETIRED_IMAGES = ("hero-today.webp", "detail-", "og.jpg")
+
+# Claims that contradict the Terms, or that described a release that has shipped.
+STALE_CLAIMS = (
+    "coming to next Windows release",
+    "urmează pe Windows",
+    "Dead-Time Optimizer",
+    "Regular desktop updates",
+    "regular updates",
+    "free updates",
+    "lifetime updates included",
+    "actualizări regulate",
+    "actualizări gratuite",
+)
 
 
 class SiteHTMLParser(HTMLParser):
@@ -106,6 +120,9 @@ class SiteHTMLParser(HTMLParser):
             self.links.append((tag, attrs["href"] or ""))
         if tag in ("img", "script") and attrs.get("src"):
             self.links.append((tag, attrs["src"] or ""))
+        if tag in ("img", "source") and attrs.get("srcset"):
+            for candidate in (attrs["srcset"] or "").split(","):
+                self.links.append((tag, candidate.strip().split(" ")[0]))
 
         if tag == "img":
             self.img_alts.append((attrs.get("src") or "", attrs.get("alt") or ""))
@@ -282,8 +299,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             if f"v{target_version}" not in p.eyebrow_texts[0]:
                 errors.append(f"{rel}: hero .eyebrow '{p.eyebrow_texts[0]}' does not show v{target_version}")
 
-        if len(p.data_version_texts) < 3:
-            errors.append(f"{rel}: expected >= 3 [data-version] elements, found {len(p.data_version_texts)}")
+        if len(p.data_version_texts) < 2:
+            errors.append(f"{rel}: expected >= 2 [data-version] elements, found {len(p.data_version_texts)}")
         for dv in p.data_version_texts:
             if dv != f"v{target_version}":
                 errors.append(f"{rel}: stale [data-version] text '{dv}', expected 'v{target_version}'")
@@ -317,14 +334,22 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             if href != expected_msi:
                 errors.append(f"{rel}: MSI fallback mismatch '{href}', expected '{expected_msi}'")
 
-        # Old screenshots must NOT be falsely relabeled as target_version
-        if target_version != HISTORICAL_SCREENSHOT_VERSION:
-            for src, alt in p.img_alts:
-                if any(k in src for k in ("hero-today.webp", "detail-tracker.webp", "detail-project.webp")):
-                    if f"v{target_version}" in alt:
-                        errors.append(
-                            f"{rel}: screenshot {src} alt text falsely claims v{target_version} on v{HISTORICAL_SCREENSHOT_VERSION} screenshot"
-                        )
+        # Screenshots are localized and never name a version, so they cannot go stale silently
+        raw_home = (ROOT / rel).read_text(encoding="utf-8")
+        img_dir = "assets/img/ro/" if rel.startswith("ro/") else "assets/img/en/"
+        for src, alt in p.img_alts:
+            if img_dir not in src:
+                errors.append(f"{rel}: screenshot {src} is not from {img_dir}")
+            if not alt and "next-card.webp" not in src:  # repeats part of the hero image
+                errors.append(f"{rel}: screenshot {src} has no alt text")
+            if re.search(r"v?\d+\.\d+\.\d+", alt):
+                errors.append(f"{rel}: screenshot {src} alt text names a version")
+        for retired in RETIRED_IMAGES:
+            if f"/{retired}" in raw_home:
+                errors.append(f"{rel}: references retired image '{retired}'")
+        for claim in STALE_CLAIMS:
+            if claim.lower() in raw_home.lower():
+                errors.append(f"{rel}: contains unsupported claim '{claim}'")
 
     for rel in LEGAL_PAGES:
         p = parsed[rel]
@@ -337,7 +362,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
 
     # 2. Mismatched installer URL check across all HTML files
     dl_pattern = re.compile(
-        r"prionudge-releases/releases/download/v(\d+\.\d+\.\d+)/PrioNudge_(\d+\.\d+\.\d+)_x64(?:-setup\.exe|_en-US\.msi)"
+        r"prionudge-releases/releases/download/v(\d+\.\d+\.\d+)/PrioNudge_(\d+\.\d+\.\d+)_x64(?:-(?:installer|setup)\.exe|_en-US\.msi)"
     )
     for rel in HTML_PAGES:
         raw = (ROOT / rel).read_text(encoding="utf-8")
@@ -431,11 +456,16 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     en_home, ro_home = parsed["index.html"], parsed["ro/index.html"]
     if en_home.ids != ro_home.ids:
         errors.append(f"Section/element ID parity mismatch between EN and RO homepages: {en_home.ids ^ ro_home.ids}")
-    for cls in ("faq__item", "bento__card", "principle", "workflow-step", "feature", "compare-card"):
+    for cls in ("faq__item", "principle", "feature", "fact", "theme", "editions"):
         if en_home.class_counts.get(cls) != ro_home.class_counts.get(cls):
             errors.append(
                 f"Homepage structural parity mismatch for .{cls}: EN={en_home.class_counts.get(cls)} vs RO={ro_home.class_counts.get(cls)}"
             )
+
+    en_imgs = {f.name for f in (ROOT / "assets/img/en").iterdir()}
+    ro_imgs = {f.name for f in (ROOT / "assets/img/ro").iterdir()}
+    if en_imgs != ro_imgs:
+        errors.append(f"EN and RO screenshots differ: {sorted(en_imgs ^ ro_imgs)}")
 
     # Check both homepages link to the live Beta web app origin
     for rel in HOMEPAGES:
@@ -554,7 +584,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify prionudge-site release readiness.")
-    parser.add_argument("--expected-version", help="Expected semver (e.g. 0.1.22). Defaults to script.js FALLBACK_VERSION.")
+    parser.add_argument("--expected-version", help="Expected semver (e.g. 0.1.33). Defaults to script.js FALLBACK_VERSION.")
     parser.add_argument("--check-github-latest", action="store_true", help="Compare against live GitHub latest release API.")
     parser.add_argument("--check-remote-endpoints", action="store_true", help="Perform HTTP HEAD checks on release installers.")
     args = parser.parse_args()
