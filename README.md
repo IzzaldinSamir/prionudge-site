@@ -30,7 +30,7 @@ llms.txt            short plain-text product facts for AI tools
   workflows/
     verify-site.yml       CI verification gate on PRs and pushes to main
 assets/
-  favicon.svg       the real PrioNudge app mark
+  favicon.svg       the PrioNudge app mark (icons and inline marks are generated: run `node scripts/generate_icons.cjs --site <this folder>` in the app repository)
   fonts/
     geist-variable.woff2
   img/
