@@ -34,7 +34,7 @@ assets/
   fonts/
     geist-variable.woff2
   img/
-    en/  ro/            v0.1.33 screenshots, same file names in both languages
+    en/  ro/            real app screenshots, same file names in both languages
     og-en.jpg  og-ro.jpg  social preview cards, 1200x630
 ```
 
@@ -53,7 +53,7 @@ directly, or use a server with clean URLs such as `npx serve`.
 ## Automated verification
 
 ```bash
-python .github/scripts/verify_site.py --expected-version 0.1.33
+python .github/scripts/verify_site.py --expected-version 0.1.34
 node .github/scripts/test_release_script.mjs
 ```
 
@@ -104,7 +104,7 @@ Public support and privacy questions: `support@prionudge.com`.
 
 ## Download links
 
-The buttons ship with pinned `v0.1.33` asset URLs so they work with JavaScript
+The buttons ship with pinned `v0.1.34` asset URLs so they work with JavaScript
 disabled. On load, `script.js` asks the GitHub API for the latest release in
 `IzzaldinSamir/prionudge-releases`, validates that the release is a non-draft,
 non-prerelease version equal to or newer than `FALLBACK_VERSION` with trusted
@@ -112,7 +112,7 @@ matching `_x64-installer.exe` / `.msi` assets, and rewrites `[data-dl]` links an
 `[data-version]` labels (including the EN and RO hero eyebrows). If a newer
 release exists without a matching installer asset, download buttons point to the
 new release page rather than silently serving an outdated binary. If the API
-request fails — offline, rate limited, or blocked — the pinned `v0.1.33` links
+request fails — offline, rate limited, or blocked — the pinned `v0.1.34` links
 stand.
 
 A plain `releases/latest/download/<file>` URL is deliberately *not* used: the

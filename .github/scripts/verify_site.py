@@ -15,7 +15,7 @@ Catches:
 
 Usage:
   python .github/scripts/verify_site.py
-  python .github/scripts/verify_site.py --expected-version 0.1.33
+  python .github/scripts/verify_site.py --expected-version 0.1.34
   python .github/scripts/verify_site.py --check-github-latest --check-remote-endpoints
 """
 
@@ -650,7 +650,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify prionudge-site release readiness.")
-    parser.add_argument("--expected-version", help="Expected semver (e.g. 0.1.33). Defaults to script.js FALLBACK_VERSION.")
+    parser.add_argument("--expected-version", help="Expected semver (e.g. 0.1.34). Defaults to script.js FALLBACK_VERSION.")
     parser.add_argument("--check-github-latest", action="store_true", help="Compare against live GitHub latest release API.")
     parser.add_argument("--check-remote-endpoints", action="store_true", help="Perform HTTP HEAD checks on release installers.")
     args = parser.parse_args()
