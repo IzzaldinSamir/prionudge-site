@@ -22,6 +22,7 @@
 
   (function syncArabicAvailability() {
     var root = document.documentElement;
+    if (!root || typeof root.getAttribute !== "function") return;
     if ((root.getAttribute("lang") || "").toLowerCase() !== "ar") return;
     var winLive = ARABIC_APP_STATUS.windows === "live";
     var webLive = ARABIC_APP_STATUS.web === "live";
