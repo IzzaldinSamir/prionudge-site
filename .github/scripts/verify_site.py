@@ -111,8 +111,11 @@ class SiteHTMLParser(HTMLParser):
         self.img_alts: List[Tuple[str, str]] = []
         self.figcaptions: List[str] = []
         self.body_text_chunks: List[str] = []
+        self.lang_switchers: List[List[Dict[str, Optional[str]]]] = []
 
         self._stack: List[Tuple[str, Dict[str, Optional[str]]]] = []
+        self._in_lang_switcher = False
+        self._current_switcher: List[Dict[str, Optional[str]]] = []
         self._in_json_ld = False
         self._json_ld_buf: List[str] = []
         self._in_data_version = False
@@ -140,6 +143,19 @@ class SiteHTMLParser(HTMLParser):
         classes = (attrs.get("class") or "").split()
         for cls in classes:
             self.class_counts[cls] = self.class_counts.get(cls, 0) + 1
+
+        if tag == "div" and "lang-switcher" in classes:
+            self._in_lang_switcher = True
+            self._current_switcher = []
+
+        if self._in_lang_switcher and tag == "a":
+            self._current_switcher.append({
+                "href": attrs.get("href"),
+                "lang": attrs.get("lang"),
+                "hreflang": attrs.get("hreflang"),
+                "aria_current": attrs.get("aria-current"),
+                "aria_label": attrs.get("aria-label"),
+            })
 
         if tag in ("a", "link") and attrs.get("href"):
             self.links.append((tag, attrs["href"] or ""))
@@ -196,7 +212,11 @@ class SiteHTMLParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if self._stack:
-            self._stack.pop()
+            popped_tag, popped_attrs = self._stack.pop()
+            if popped_tag == "div" and self._in_lang_switcher and "lang-switcher" in (popped_attrs.get("class") or "").split():
+                self._in_lang_switcher = False
+                self.lang_switchers.append(self._current_switcher)
+                self._current_switcher = []
 
         if tag == "script":
             self._in_script_or_style = False
@@ -667,6 +687,44 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             resolved = resolve_page((ROOT / path_part).resolve())
             if not resolved.exists():
                 errors.append(f"{rel}: broken root-relative {tag} path {target!r} -> {resolved}")
+
+    # 5c. Header & footer language switcher completeness across all 12 pages (EN, RO, AR)
+    all_pages_for_switchers = [(r, "ar" if r.startswith("ar/") else "ro" if r.startswith("ro/") else "en") for r in HTML_PAGES] + [
+        (r, lang) for r, lang, _ in ERROR_PAGES
+    ]
+    for rel, page_lang in all_pages_for_switchers:
+        sp = parsed.get(rel) or parse_page(rel)
+        if len(sp.lang_switchers) < 2:
+            errors.append(f"{rel}: expected >= 2 .lang-switcher blocks (header & footer), found {len(sp.lang_switchers)}")
+            continue
+        base_name = pathlib.Path(rel).name  # index.html | privacy.html | terms.html | 404.html
+        expected_targets = {
+            "en": (ROOT / base_name).resolve(),
+            "ro": (ROOT / "ro" / base_name).resolve(),
+            "ar": (ROOT / "ar" / base_name).resolve(),
+        }
+        page_dir = (ROOT / rel).parent
+        for idx, switcher in enumerate(sp.lang_switchers, 1):
+            by_lang = {item.get("lang"): item for item in switcher}
+            if set(by_lang.keys()) != {"en", "ro", "ar"}:
+                errors.append(f"{rel}: .lang-switcher #{idx} must offer EN, RO and AR; got {sorted(k or '' for k in by_lang)}")
+                continue
+            for code in ("en", "ro", "ar"):
+                item = by_lang[code]
+                if item.get("hreflang") != code:
+                    errors.append(f"{rel}: .lang-switcher #{idx} '{code}' has mismatched hreflang={item.get('hreflang')!r}")
+                if not item.get("aria_label"):
+                    errors.append(f"{rel}: .lang-switcher #{idx} '{code}' missing aria-label")
+                want_current = "page" if code == page_lang else None
+                if item.get("aria_current") != want_current:
+                    errors.append(f"{rel}: .lang-switcher #{idx} '{code}' aria-current={item.get('aria_current')!r}, expected {want_current!r}")
+                href = item.get("href") or ""
+                target_path = (ROOT / href.lstrip("/")) if href.startswith("/") else (page_dir / href)
+                resolved = resolve_page(target_path.resolve())
+                if resolved != expected_targets[code]:
+                    errors.append(
+                        f"{rel}: .lang-switcher #{idx} '{code}' points to {resolved.name} ({href!r}), expected equivalent {expected_targets[code]}"
+                    )
 
     # 6. Optional live download endpoint checks
     if check_remote:
