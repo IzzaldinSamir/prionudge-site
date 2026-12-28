@@ -8,7 +8,7 @@
 
   var RELEASES_REPO = "https://github.com/IzzaldinSamir/prionudge-releases";
   var LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest";
-  var FALLBACK_VERSION = "0.1.35";
+  var FALLBACK_VERSION = "0.1.36";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
