@@ -1494,10 +1494,65 @@ html[data-season="winter-2026"] .hero__seasonal-icon {
 }
 
 /* =========================================================
-   RTL & Arabic Typography
+   RTL & Arabic Typography — Option B (Alexandria + Tajawal)
+   Self-hosted SIL OFL-1.1 static WOFF2 (48.0 KB total).
+   Strict Arabic unicode-range guarantees 0 bytes for EN/RO.
    ========================================================= */
+@font-face {
+  font-family: 'Alexandria';
+  src: url('assets/fonts/arabic/alexandria-arabic-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Alexandria';
+  src: url('assets/fonts/arabic/alexandria-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+html[lang="ar"] {
+  --font-sans: 'Tajawal', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-display: 'Alexandria', 'Geist', system-ui, -apple-system, sans-serif;
+  font-size: 105%;
+}
+
 html[dir="rtl"] body {
-  line-height: 1.7;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 html[dir="rtl"] h1,
@@ -1513,11 +1568,43 @@ html[dir="rtl"] .faq__q {
   letter-spacing: 0;
 }
 
-html[dir="rtl"] h1,
-html[dir="rtl"] h2,
-html[dir="rtl"] h3,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .section__title,
+html[lang="ar"] .error__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.34;
+}
+
+/* ~5% reduced Arabic hero display scale for optimal desktop & mobile balance */
+html[lang="ar"] .hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 6.27vw, 4.37rem);
+  line-height: 1.28;
+}
+
+@media (max-width: 680px) {
+  html[lang="ar"] .hero__title {
+    font-size: clamp(1.66rem, 8.26vw, 3.23rem);
+  }
+}
+
+/* Lifted secondary contrast for airy Tajawal on dark surfaces */
+html[lang="ar"] .hero__lead,
+html[lang="ar"] .hero__note,
+html[lang="ar"] .nav__link {
+  color: #D2D7DA;
+}
+
+html[lang="ar"] .eyebrow {
+  color: #B4BEC4;
+}
+
 html[dir="rtl"] h4 {
-  line-height: 1.32;
+  line-height: 1.38;
 }
 
 html[dir="rtl"] kbd,
