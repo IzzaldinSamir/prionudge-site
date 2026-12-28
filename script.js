@@ -10,6 +10,38 @@
   var LATEST_API = "https://api.github.com/repos/IzzaldinSamir/prionudge-releases/releases/latest";
   var FALLBACK_VERSION = "0.1.36";
 
+  /* ---------------------------------------------------------
+     Centralized Arabic application availability switch.
+     Flip `windows` and/or `web` independently to "live" when
+     each platform launches public Arabic support.
+     --------------------------------------------------------- */
+  var ARABIC_APP_STATUS = {
+    windows: "coming-soon", // "coming-soon" | "live"
+    web: "coming-soon"      // "coming-soon" | "live"
+  };
+
+  (function syncArabicAvailability() {
+    var root = document.documentElement;
+    if (!root || typeof root.getAttribute !== "function") return;
+    if ((root.getAttribute("lang") || "").toLowerCase() !== "ar") return;
+    var winLive = ARABIC_APP_STATUS.windows === "live";
+    var webLive = ARABIC_APP_STATUS.web === "live";
+    var state = winLive && webLive ? "live" : (winLive || webLive ? "partial" : "coming-soon");
+
+    root.setAttribute("data-ar-app-status", state);
+    root.setAttribute("data-ar-windows", ARABIC_APP_STATUS.windows);
+    root.setAttribute("data-ar-web", ARABIC_APP_STATUS.web);
+
+    if (state === "partial") {
+      var partialMsg = webLive
+        ? "تطبيق الويب متاح بالعربية الآن · دعم العربية لتطبيق Windows قريبًا."
+        : "تطبيق Windows متاح بالعربية الآن · دعم العربية لتطبيق الويب قريبًا.";
+      document.querySelectorAll("[data-ar-availability-text]").forEach(function (el) {
+        el.textContent = partialMsg;
+      });
+    }
+  })();
+
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------

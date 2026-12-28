@@ -44,8 +44,9 @@
   --radius-sm:     12px;
   --radius-xs:     8px;
 
-  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
-          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: "Geist", "Segoe UI Variable Text", "Segoe UI", "SF Pro Arabic",
+          "Geeza Pro", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system,
+          Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
@@ -336,7 +337,7 @@ kbd {
   outline-offset: 1px;
 }
 .lang-switcher--footer {
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 /* =========================================================
@@ -586,7 +587,7 @@ kbd {
 /* =========================================================
    WINDOWS AND WEB
    ========================================================= */
-.editions { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.editions { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
 .editions thead td { width: 30%; }
 .editions thead th { padding: 24px 24px 26px; vertical-align: top; font-weight: 400; }
 .editions__name {
@@ -643,7 +644,7 @@ kbd {
 }
 .price__offer h3 { font-size: 1.12rem; letter-spacing: -0.018em; }
 .price__amount { margin-top: 12px; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.price__amount span { font-size: 1.05rem; font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); margin-left: 4px; }
+.price__amount span { font-size: 1.05rem; font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); margin-inline-start: 4px; }
 .price__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .price__fine { margin-top: 18px; max-width: 46ch; color: var(--text-2); font-size: 0.9rem; }
 .price__terms { list-style: none; padding: 0; }
@@ -978,7 +979,7 @@ kbd {
 .legal__body p { margin-bottom: 16px; }
 .legal__body ul, .legal__body ol {
   margin: 0 0 18px 0;
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 .legal__body ul ul, .legal__body ol ul {
   margin: 8px 0 4px 0;
@@ -1037,7 +1038,7 @@ kbd {
 
 @media (max-width: 680px) {
   .legal-page main { padding-block: 40px 64px; }
-  .legal__body ul, .legal__body ol { padding-left: 18px; }
+  .legal__body ul, .legal__body ol { padding-inline-start: 18px; }
 }
 
 @media print {
@@ -1489,5 +1490,337 @@ html[data-season="winter-2026"] .hero__seasonal-icon {
   .error__lead,
   .error__note a {
     color: #111;
+  }
+}
+
+/* =========================================================
+   RTL & Arabic Typography — Option B (Alexandria + Tajawal)
+   Self-hosted SIL OFL-1.1 static WOFF2 (48.0 KB total).
+   Strict Arabic unicode-range guarantees 0 bytes for EN/RO.
+   ========================================================= */
+@font-face {
+  font-family: 'Alexandria';
+  src: url('assets/fonts/arabic/alexandria-arabic-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Alexandria';
+  src: url('assets/fonts/arabic/alexandria-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  src: url('assets/fonts/arabic/tajawal-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+html[lang="ar"] {
+  --font-sans: 'Tajawal', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-display: 'Alexandria', 'Geist', system-ui, -apple-system, sans-serif;
+  font-size: 105%;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .badge,
+html[dir="rtl"] .beta-badge,
+html[dir="rtl"] .price__amount span,
+html[dir="rtl"] .faq__q {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .section__title,
+html[lang="ar"] .error__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.34;
+}
+
+/* ~5% reduced Arabic hero display scale for optimal desktop & mobile balance */
+html[lang="ar"] .hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 6.27vw, 4.37rem);
+  line-height: 1.28;
+}
+
+@media (max-width: 680px) {
+  html[lang="ar"] .hero__title {
+    font-size: clamp(1.66rem, 8.26vw, 3.23rem);
+  }
+}
+
+/* Lifted secondary contrast for airy Tajawal on dark surfaces */
+html[lang="ar"] .hero__lead,
+html[lang="ar"] .hero__note,
+html[lang="ar"] .nav__link {
+  color: #D2D7DA;
+}
+
+html[lang="ar"] .eyebrow {
+  color: #B4BEC4;
+}
+
+html[dir="rtl"] h4 {
+  line-height: 1.38;
+}
+
+html[dir="rtl"] kbd,
+html[dir="rtl"] .nav__wordmark,
+html[dir="rtl"] .footer__name,
+html[dir="rtl"] [data-version],
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] .ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .lang-switcher {
+  direction: ltr;
+}
+
+/* RTL hero lifted One Next Action card aligns pixel-for-pixel over today.webp */
+html[dir="rtl"] .shot__frame .shot__lift {
+  left: auto;
+  right: 21.29%;
+  top: 20.55%;
+  width: 75.16%;
+}
+
+/* Pricing prominence for Arabic: keep €14.99 at full display scale with restrained one-time benefit emphasis */
+html[lang="ar"] .price__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-top: 16px;
+  font-size: clamp(2.9rem, 5.8vw, 4.1rem);
+  font-weight: 700;
+  color: #F6F3ED;
+  line-height: 1.05;
+}
+
+html[lang="ar"] .price__amount bdi {
+  font-family: 'Geist', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="ar"] .price__amount .price__once {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(234, 154, 62, 0.12);
+  border: 1px solid rgba(234, 154, 62, 0.28);
+  color: var(--amber-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-inline-start: 0;
+}
+
+/* =========================================================
+   Arabic Coming-Soon State (centralized via data-ar-app-status)
+   ========================================================= */
+html[data-ar-app-status="live"] [data-ar-preview-only] {
+  display: none !important;
+}
+
+html:not([data-ar-app-status="live"]) [data-ar-live-only] {
+  display: none !important;
+}
+
+.ar-availability {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(234, 154, 62, 0.08);
+  border: 1px solid rgba(234, 154, 62, 0.24);
+  color: #E7DFD3;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ar-availability__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex: 0 0 auto;
+}
+
+.ar-availability--subtle {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-top: 12px;
+  color: #B4BEC4;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+
+.ar-coming-soon {
+  max-width: 780px;
+  margin: clamp(24px, 3vw, 36px) auto 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(234, 154, 62, 0.22);
+  border-inline-start: 2px solid var(--amber);
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ar-coming-soon__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--amber-soft);
+}
+
+.ar-coming-soon__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.ar-coming-soon__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.ar-coming-soon__text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #D2D7DA;
+}
+
+/* Tasteful early-preview badge on Arabic product screenshots */
+.shot__frame,
+.proof__media,
+.feature__media {
+  position: relative;
+}
+
+.preview-pill {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 12, 11, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(234, 154, 62, 0.34);
+  color: #F1ECE3;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.preview-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+@media (max-width: 680px) {
+  html[dir="rtl"],
+  html[dir="rtl"] body {
+    overflow-x: clip;
+  }
+  .ar-coming-soon {
+    padding: 15px 16px;
+    margin-top: 20px;
+  }
+  .ar-availability {
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    border-radius: 14px;
+  }
+  .preview-pill {
+    inset-block-end: 8px;
+    inset-inline-end: 8px;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+}
+
+/* Keep #capture preview badge in bottom-right empty space, clear of the left-side action button */
+#capture .preview-pill {
+  inset-inline-end: auto;
+  inset-inline-start: 12px;
+}
+
+/* Prevent nav__mobile-cta beta badge from crowding 384–440px Arabic mobile headers */
+@media (max-width: 440px) {
+  html[dir="rtl"] .nav__mobile-cta .beta-badge {
+    display: none;
   }
 }
