@@ -45,16 +45,27 @@ HTML_PAGES = [
     "ro/index.html",
     "ro/privacy.html",
     "ro/terms.html",
+    "ar/index.html",
+    "ar/privacy.html",
+    "ar/terms.html",
 ]
 
 ERROR_PAGES = [
     ("404.html", "en", "/"),
     ("ro/404.html", "ro", "/ro/"),
+    ("ar/404.html", "ar", "/ar/"),
 ]
 
-HOMEPAGES = ["index.html", "ro/index.html"]
-LEGAL_PAGES = ["privacy.html", "terms.html", "ro/privacy.html", "ro/terms.html"]
-PRIVACY_PAGES = ["privacy.html", "ro/privacy.html"]
+HOMEPAGES = ["index.html", "ro/index.html", "ar/index.html"]
+LEGAL_PAGES = [
+    "privacy.html",
+    "terms.html",
+    "ro/privacy.html",
+    "ro/terms.html",
+    "ar/privacy.html",
+    "ar/terms.html",
+]
+PRIVACY_PAGES = ["privacy.html", "ro/privacy.html", "ar/privacy.html"]
 
 RETIRED_IMAGES = ("hero-today.webp", "detail-", "og.jpg")
 
@@ -84,6 +95,7 @@ class SiteHTMLParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.html_lang: Optional[str] = None
+        self.html_dir: Optional[str] = None
         self.ids: Set[str] = set()
         self.links: List[Tuple[str, str]] = []  # (tag, href/src)
         self.dl_links: List[Tuple[str, str]] = []  # (kind, href)
@@ -119,6 +131,7 @@ class SiteHTMLParser(HTMLParser):
 
         if tag == "html":
             self.html_lang = attrs.get("lang")
+            self.html_dir = attrs.get("dir")
 
         el_id = attrs.get("id")
         if el_id:
@@ -373,7 +386,12 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
 
         # Screenshots are localized and never name a version, so they cannot go stale silently
         raw_home = (ROOT / rel).read_text(encoding="utf-8")
-        img_dir = "assets/img/ro/" if rel.startswith("ro/") else "assets/img/en/"
+        if rel.startswith("ro/"):
+            img_dir = "assets/img/ro/"
+        elif rel.startswith("ar/"):
+            img_dir = "assets/img/ar/"
+        else:
+            img_dir = "assets/img/en/"
         for src, alt in p.img_alts:
             if img_dir not in src:
                 errors.append(f"{rel}: screenshot {src} is not from {img_dir}")
@@ -444,10 +462,13 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     expected_locs = {
         "https://prionudge.com/",
         "https://prionudge.com/ro/",
+        "https://prionudge.com/ar/",
         "https://prionudge.com/privacy",
         "https://prionudge.com/ro/privacy",
+        "https://prionudge.com/ar/privacy",
         "https://prionudge.com/terms",
         "https://prionudge.com/ro/terms",
+        "https://prionudge.com/ar/terms",
     }
     if set(sitemap_locs) != expected_locs:
         errors.append(f"sitemap.xml locs mismatch: got {sorted(sitemap_locs)}")
@@ -485,55 +506,65 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     if "€14.99 once" not in llms or re.search(r"\bv?0\.\d+\.\d+\b", llms):
         errors.append("llms.txt: must state the current price and must not name an app version")
 
-    # 4. Translation completeness, hreflang reciprocity, and EN/RO structural parity
-    page_pairs = [
-        ("index.html", "ro/index.html"),
-        ("privacy.html", "ro/privacy.html"),
-        ("terms.html", "ro/terms.html"),
+    # 4. Translation completeness, hreflang reciprocity, and EN/RO/AR structural parity
+    page_groups = [
+        ("index.html", "ro/index.html", "ar/index.html"),
+        ("privacy.html", "ro/privacy.html", "ar/privacy.html"),
+        ("terms.html", "ro/terms.html", "ar/terms.html"),
     ]
-    for en_rel, ro_rel in page_pairs:
-        en_p, ro_p = parsed[en_rel], parsed[ro_rel]
+    for en_rel, ro_rel, ar_rel in page_groups:
+        en_p, ro_p, ar_p = parsed[en_rel], parsed[ro_rel], parsed[ar_rel]
         if en_p.html_lang != "en":
             errors.append(f"{en_rel}: expected lang='en', got {en_p.html_lang!r}")
         if ro_p.html_lang != "ro":
             errors.append(f"{ro_rel}: expected lang='ro', got {ro_p.html_lang!r}")
+        if ar_p.html_lang != "ar":
+            errors.append(f"{ar_rel}: expected lang='ar', got {ar_p.html_lang!r}")
+        if ar_p.html_dir != "rtl":
+            errors.append(f"{ar_rel}: expected dir='rtl', got {ar_p.html_dir!r}")
         if en_p.og_locale != "en_US":
             errors.append(f"{en_rel}: expected og:locale='en_US', got {en_p.og_locale!r}")
         if ro_p.og_locale != "ro_RO":
             errors.append(f"{ro_rel}: expected og:locale='ro_RO', got {ro_p.og_locale!r}")
+        if ar_p.og_locale != "ar_AR":
+            errors.append(f"{ar_rel}: expected og:locale='ar_AR', got {ar_p.og_locale!r}")
 
-        for code in ("en", "ro", "x-default"):
-            if code not in en_p.hreflangs:
-                errors.append(f"{en_rel}: missing hreflang='{code}'")
-            if code not in ro_p.hreflangs:
-                errors.append(f"{ro_rel}: missing hreflang='{code}'")
-            if en_p.hreflangs.get(code) != ro_p.hreflangs.get(code):
+        for code in ("en", "ro", "ar", "x-default"):
+            for rel_p, page_p in ((en_rel, en_p), (ro_rel, ro_p), (ar_rel, ar_p)):
+                if code not in page_p.hreflangs:
+                    errors.append(f"{rel_p}: missing hreflang='{code}'")
+            if not (en_p.hreflangs.get(code) == ro_p.hreflangs.get(code) == ar_p.hreflangs.get(code)):
                 errors.append(
-                    f"hreflang '{code}' mismatch between {en_rel} ({en_p.hreflangs.get(code)}) and {ro_rel} ({ro_p.hreflangs.get(code)})"
+                    f"hreflang '{code}' mismatch across {en_rel} ({en_p.hreflangs.get(code)}), {ro_rel} ({ro_p.hreflangs.get(code)}), {ar_rel} ({ar_p.hreflangs.get(code)})"
                 )
 
-        if len(en_p.h2_texts) != len(ro_p.h2_texts):
-            errors.append(
-                f"Heading count mismatch: {en_rel} has {len(en_p.h2_texts)} <h2> headings vs {ro_rel} has {len(ro_p.h2_texts)}"
-            )
-        if len(en_p.dl_links) != len(ro_p.dl_links):
-            errors.append(
-                f"Download link count mismatch: {en_rel} ({len(en_p.dl_links)}) vs {ro_rel} ({len(ro_p.dl_links)})"
-            )
+        for other_rel, other_p in ((ro_rel, ro_p), (ar_rel, ar_p)):
+            if len(en_p.h2_texts) != len(other_p.h2_texts):
+                errors.append(
+                    f"Heading count mismatch: {en_rel} has {len(en_p.h2_texts)} <h2> headings vs {other_rel} has {len(other_p.h2_texts)}"
+                )
+            if len(en_p.dl_links) != len(other_p.dl_links):
+                errors.append(
+                    f"Download link count mismatch: {en_rel} ({len(en_p.dl_links)}) vs {other_rel} ({len(other_p.dl_links)})"
+                )
 
-    en_home, ro_home = parsed["index.html"], parsed["ro/index.html"]
-    if en_home.ids != ro_home.ids:
-        errors.append(f"Section/element ID parity mismatch between EN and RO homepages: {en_home.ids ^ ro_home.ids}")
-    for cls in ("faq__item", "principle", "feature", "fact", "theme", "editions"):
-        if en_home.class_counts.get(cls) != ro_home.class_counts.get(cls):
-            errors.append(
-                f"Homepage structural parity mismatch for .{cls}: EN={en_home.class_counts.get(cls)} vs RO={ro_home.class_counts.get(cls)}"
-            )
+    en_home, ro_home, ar_home = parsed["index.html"], parsed["ro/index.html"], parsed["ar/index.html"]
+    for label, other_home in (("RO", ro_home), ("AR", ar_home)):
+        if en_home.ids != other_home.ids:
+            errors.append(f"Section/element ID parity mismatch between EN and {label} homepages: {en_home.ids ^ other_home.ids}")
+        for cls in ("faq__item", "principle", "feature", "fact", "theme", "editions"):
+            if en_home.class_counts.get(cls) != other_home.class_counts.get(cls):
+                errors.append(
+                    f"Homepage structural parity mismatch for .{cls}: EN={en_home.class_counts.get(cls)} vs {label}={other_home.class_counts.get(cls)}"
+                )
 
     en_imgs = {f.name for f in (ROOT / "assets/img/en").iterdir()}
     ro_imgs = {f.name for f in (ROOT / "assets/img/ro").iterdir()}
+    ar_imgs = {f.name for f in (ROOT / "assets/img/ar").iterdir()} if (ROOT / "assets/img/ar").exists() else set()
     if en_imgs != ro_imgs:
         errors.append(f"EN and RO screenshots differ: {sorted(en_imgs ^ ro_imgs)}")
+    if en_imgs != ar_imgs:
+        errors.append(f"EN and AR screenshots differ: {sorted(en_imgs ^ ar_imgs)}")
 
     # Check both homepages link to the live Beta web app origin
     for rel in HOMEPAGES:
@@ -601,7 +632,7 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
             if token not in raw:
                 errors.append(f"{rel}: missing required Google Calendar Bridge disclosure token {token!r}")
 
-    # 5b. Branded 404 error pages (EN & RO)
+    # 5b. Branded 404 error pages (EN, RO & AR)
     for rel, expected_lang, expected_home in ERROR_PAGES:
         full = ROOT / rel
         if not full.exists():
@@ -611,6 +642,8 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
         ep = parse_page(rel)
         if ep.html_lang != expected_lang:
             errors.append(f"{rel}: expected lang={expected_lang!r}, got {ep.html_lang!r}")
+        if expected_lang == "ar" and ep.html_dir != "rtl":
+            errors.append(f"{rel}: expected dir='rtl', got {ep.html_dir!r}")
         if not re.search(r'<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*>', raw, re.IGNORECASE):
             errors.append(f"{rel}: missing <meta name=\"robots\" content=\"noindex, nofollow\">")
         if re.search(r'http-equiv\s*=\s*["\']?refresh', raw, re.IGNORECASE):

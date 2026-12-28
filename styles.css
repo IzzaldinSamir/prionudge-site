@@ -44,8 +44,9 @@
   --radius-sm:     12px;
   --radius-xs:     8px;
 
-  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
-          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: "Geist", "Segoe UI Variable Text", "Segoe UI", "SF Pro Arabic",
+          "Geeza Pro", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system,
+          Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
@@ -336,7 +337,7 @@ kbd {
   outline-offset: 1px;
 }
 .lang-switcher--footer {
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 /* =========================================================
@@ -586,7 +587,7 @@ kbd {
 /* =========================================================
    WINDOWS AND WEB
    ========================================================= */
-.editions { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.editions { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
 .editions thead td { width: 30%; }
 .editions thead th { padding: 24px 24px 26px; vertical-align: top; font-weight: 400; }
 .editions__name {
@@ -643,7 +644,7 @@ kbd {
 }
 .price__offer h3 { font-size: 1.12rem; letter-spacing: -0.018em; }
 .price__amount { margin-top: 12px; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.price__amount span { font-size: 1.05rem; font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); margin-left: 4px; }
+.price__amount span { font-size: 1.05rem; font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); margin-inline-start: 4px; }
 .price__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .price__fine { margin-top: 18px; max-width: 46ch; color: var(--text-2); font-size: 0.9rem; }
 .price__terms { list-style: none; padding: 0; }
@@ -978,7 +979,7 @@ kbd {
 .legal__body p { margin-bottom: 16px; }
 .legal__body ul, .legal__body ol {
   margin: 0 0 18px 0;
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 .legal__body ul ul, .legal__body ol ul {
   margin: 8px 0 4px 0;
@@ -1037,7 +1038,7 @@ kbd {
 
 @media (max-width: 680px) {
   .legal-page main { padding-block: 40px 64px; }
-  .legal__body ul, .legal__body ol { padding-left: 18px; }
+  .legal__body ul, .legal__body ol { padding-inline-start: 18px; }
 }
 
 @media print {
@@ -1490,4 +1491,45 @@ html[data-season="winter-2026"] .hero__seasonal-icon {
   .error__note a {
     color: #111;
   }
+}
+
+/* =========================================================
+   RTL & Arabic Typography
+   ========================================================= */
+html[dir="rtl"] body {
+  line-height: 1.7;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .badge,
+html[dir="rtl"] .beta-badge,
+html[dir="rtl"] .price__amount span,
+html[dir="rtl"] .faq__q {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  line-height: 1.32;
+}
+
+html[dir="rtl"] kbd,
+html[dir="rtl"] .nav__wordmark,
+html[dir="rtl"] .footer__name,
+html[dir="rtl"] [data-version],
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] .ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .lang-switcher {
+  direction: ltr;
 }
