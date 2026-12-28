@@ -1621,6 +1621,46 @@ html[dir="rtl"] .lang-switcher {
   direction: ltr;
 }
 
+/* RTL hero lifted One Next Action card aligns pixel-for-pixel over today.webp */
+html[dir="rtl"] .shot__frame .shot__lift {
+  left: auto;
+  right: 21.29%;
+  top: 20.55%;
+  width: 75.16%;
+}
+
+/* Pricing prominence for Arabic: keep €14.99 at full display scale with restrained one-time benefit emphasis */
+html[lang="ar"] .price__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-top: 16px;
+  font-size: clamp(2.9rem, 5.8vw, 4.1rem);
+  font-weight: 700;
+  color: #F6F3ED;
+  line-height: 1.05;
+}
+
+html[lang="ar"] .price__amount bdi {
+  font-family: 'Geist', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="ar"] .price__amount .price__once {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(234, 154, 62, 0.12);
+  border: 1px solid rgba(234, 154, 62, 0.28);
+  color: var(--amber-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-inline-start: 0;
+}
+
 /* =========================================================
    Arabic Coming-Soon State (centralized via data-ar-app-status)
    ========================================================= */
@@ -1769,5 +1809,18 @@ html:not([data-ar-app-status="live"]) [data-ar-live-only] {
     inset-inline-end: 8px;
     font-size: 0.7rem;
     padding: 3px 8px;
+  }
+}
+
+/* Keep #capture preview badge in bottom-right empty space, clear of the left-side action button */
+#capture .preview-pill {
+  inset-inline-end: auto;
+  inset-inline-start: 12px;
+}
+
+/* Prevent nav__mobile-cta beta badge from crowding 384–440px Arabic mobile headers */
+@media (max-width: 440px) {
+  html[dir="rtl"] .nav__mobile-cta .beta-badge {
+    display: none;
   }
 }
