@@ -373,4 +373,20 @@
       });
     });
   })();
+
+  /* ---------------------------------------------------------
+     6. Auto-open FAQ <details> when navigated via hash anchor
+        (e.g. #faq-activate from pricing activation/recovery link)
+     --------------------------------------------------------- */
+  (function initFaqHashOpen() {
+    if (typeof window.addEventListener !== "function" || typeof document.getElementById !== "function") return;
+    function openTargetDetails() {
+      var hash = (window.location && window.location.hash) || "";
+      if (!hash || hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if (target && target.tagName === "DETAILS") target.open = true;
+    }
+    window.addEventListener("hashchange", openTargetDetails);
+    openTargetDetails();
+  })();
 })();
