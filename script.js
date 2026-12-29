@@ -274,4 +274,103 @@
   }
 
   upgradeDownloadLinks();
+
+  /* ---------------------------------------------------------
+     5. Lightweight accessible click-to-enlarge screenshot viewer
+        Progressive enhancement only; keyboard & touch friendly.
+     --------------------------------------------------------- */
+  (function initLightbox() {
+    if (typeof document.createElement !== "function" || typeof document.querySelectorAll !== "function") return;
+    var targets = document.querySelectorAll(
+      ".shot__frame picture img, .proof__media img, .feature__media img, .theme img"
+    );
+    if (!targets || !targets.length) return;
+
+    var lang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "en").toLowerCase();
+    var i18n = lang === "ar"
+      ? { openPrefix: "تكبير اللقطة: ", close: "إغلاق المعاينة", dialog: "معاينة مكبّرة للقطة الشاشة" }
+      : lang === "ro"
+        ? { openPrefix: "Mărește captura: ", close: "Închide previzualizarea", dialog: "Previzualizare mărită a capturii de ecran" }
+        : { openPrefix: "Enlarge screenshot: ", close: "Close preview", dialog: "Enlarged screenshot preview" };
+
+    var dialog = null;
+    var lbImg = null;
+    var lbCap = null;
+    var lbClose = null;
+    var lastTrigger = null;
+
+    function ensureDialog() {
+      if (dialog) return dialog;
+      dialog = document.createElement("dialog");
+      dialog.className = "pn-lightbox";
+      dialog.setAttribute("aria-label", i18n.dialog);
+
+      var inner = document.createElement("div");
+      inner.className = "pn-lightbox__inner";
+
+      lbClose = document.createElement("button");
+      lbClose.type = "button";
+      lbClose.className = "pn-lightbox__close";
+      lbClose.setAttribute("aria-label", i18n.close);
+      lbClose.textContent = "×";
+
+      lbImg = document.createElement("img");
+      lbImg.className = "pn-lightbox__img";
+      lbImg.alt = "";
+
+      lbCap = document.createElement("p");
+      lbCap.className = "pn-lightbox__caption";
+
+      inner.appendChild(lbClose);
+      inner.appendChild(lbImg);
+      inner.appendChild(lbCap);
+      dialog.appendChild(inner);
+      document.body.appendChild(dialog);
+
+      var restoreFocus = function () {
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+        lastTrigger = null;
+      };
+
+      lbClose.addEventListener("click", function () {
+        if (dialog.open) dialog.close();
+      });
+
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog && dialog.open) dialog.close();
+      });
+
+      dialog.addEventListener("close", restoreFocus);
+      return dialog;
+    }
+
+    function openLightbox(img) {
+      var dlg = ensureDialog();
+      if (typeof dlg.showModal !== "function") return;
+      lastTrigger = img;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbCap.textContent = img.alt || "";
+      lbCap.style.display = img.alt ? "" : "none";
+      dlg.showModal();
+      if (lbClose && typeof lbClose.focus === "function") lbClose.focus();
+    }
+
+    targets.forEach(function (img) {
+      if (img.classList && img.classList.contains("shot__lift")) return;
+      img.classList.add("is-zoomable");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", i18n.openPrefix + (img.alt || ""));
+      img.addEventListener("click", function () { openLightbox(img); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+  })();
 })();
