@@ -586,6 +586,26 @@ def verify_all(expected_version: Optional[str], check_github_latest: bool, check
     if en_imgs != ar_imgs:
         errors.append(f"EN and AR screenshots differ: {sorted(en_imgs ^ ar_imgs)}")
 
+    # 4b. Screenshot uniqueness & non-empty integrity safeguard per language
+    for lang_code in ("en", "ro", "ar"):
+        lang_dir = ROOT / "assets" / "img" / lang_code
+        if not lang_dir.exists():
+            continue
+        seen_hashes: Dict[str, str] = {}
+        for img_path in sorted(lang_dir.iterdir()):
+            if not img_path.is_file():
+                continue
+            raw_bytes = img_path.read_bytes()
+            if len(raw_bytes) < 3000:
+                errors.append(f"assets/img/{lang_code}/{img_path.name}: suspiciously small screenshot ({len(raw_bytes)} bytes)")
+            digest = hashlib.sha256(raw_bytes).hexdigest()[:12]
+            if digest in seen_hashes:
+                errors.append(
+                    f"assets/img/{lang_code}/{img_path.name}: byte-identical duplicate of {seen_hashes[digest]} (sha256:{digest})"
+                )
+            else:
+                seen_hashes[digest] = img_path.name
+
     # Check both homepages link to the live Beta web app origin
     for rel in HOMEPAGES:
         raw = (ROOT / rel).read_text(encoding="utf-8")
