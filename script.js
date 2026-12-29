@@ -20,6 +20,21 @@
     web: "coming-soon"      // "coming-soon" | "live"
   };
 
+  /* ---------------------------------------------------------
+     Platform-aware hero CTA priority (Windows desktop keeps
+     Windows download primary; Android/iOS and non-Windows
+     desktop promote the Web app CTA while keeping both visible).
+     --------------------------------------------------------- */
+  (function detectPlatform() {
+    var root = document.documentElement;
+    if (!root || typeof root.setAttribute !== "function") return;
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+    var isMobile = /android|iphone|ipad|ipod|mobile/.test(ua);
+    var isWindows = !isMobile && (/win/.test(plat) || /windows/.test(ua));
+    root.setAttribute("data-platform", isMobile ? "mobile" : (isWindows ? "windows" : "non-windows"));
+  })();
+
   (function syncArabicAvailability() {
     var root = document.documentElement;
     if (!root || typeof root.getAttribute !== "function") return;
