@@ -1967,6 +1967,12 @@ html:not([data-ar-app-status="live"]) [data-ar-live-only] {
   background: transparent;
   color: var(--text);
   overflow: visible;
+  overscroll-behavior: contain;
+}
+html:has(dialog.pn-lightbox[open]),
+html:has(dialog.pn-lightbox[open]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 .pn-lightbox::backdrop {
   background: rgba(8, 9, 8, 0.9);
@@ -2027,11 +2033,12 @@ html:not([data-ar-app-status="live"]) [data-ar-live-only] {
   border-color: rgba(234, 154, 62, 0.5);
 }
 @media (max-width: 680px) {
-  .pn-lightbox__inner { padding: 10px; }
+  .pn-lightbox__inner { padding: 10px; gap: 8px; }
   .pn-lightbox__close {
-    inset-block-start: 10px;
-    inset-inline-end: 10px;
-    background: rgba(11, 12, 11, 0.88);
+    position: static;
+    align-self: flex-end;
+    background: var(--surface-2);
+    box-shadow: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
