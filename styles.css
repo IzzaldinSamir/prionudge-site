@@ -1022,7 +1022,7 @@ html[data-platform="mobile"] .hero__actions .btn--mobile-secondary:hover {
   .nav__wordmark { font-size: 0.95rem; }
   .nav__inner { gap: 8px; }
   .nav__links { gap: 8px; }
-  .lang-switcher__btn { min-width: 30px; min-height: 38px; padding: 0 7px; font-size: 0.78rem; }
+  .lang-switcher__btn { min-width: 34px; min-height: 44px; padding: 0 8px; font-size: 0.78rem; }
   .nav__mobile-cta { padding: 7px 11px; font-size: 0.82rem; }
   .nav__mobile-cta .beta-badge, .sticky-cta .beta-badge { display: none; }
 }
@@ -1034,7 +1034,7 @@ html[data-platform="mobile"] .hero__actions .btn--mobile-secondary:hover {
   .nav__wordmark { font-size: 0.88rem; }
   .nav__inner { gap: 6px; }
   .nav__links { gap: 6px; }
-  .lang-switcher__btn { min-width: 26px; min-height: 36px; padding: 0 5px; font-size: 0.74rem; }
+  .lang-switcher__btn { min-width: 30px; min-height: 44px; padding: 0 5px; font-size: 0.74rem; }
   .nav__mobile-cta { padding: 6px 9px; font-size: 0.78rem; }
   .legal-page .nav .btn--sm, .error-page .nav .btn--sm { padding-inline: 9px; font-size: 0.78rem; }
 }
@@ -1828,50 +1828,42 @@ html:not([data-ar-app-status="live"]) [data-ar-live-only] {
 }
 
 .ar-coming-soon {
-  max-width: 780px;
-  margin: clamp(24px, 3vw, 36px) auto 0;
-  padding: 18px 22px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.015));
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.014));
   border: 1px solid rgba(234, 154, 62, 0.22);
   border-inline-start: 2px solid var(--amber);
   text-align: start;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
-.ar-coming-soon__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  width: fit-content;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--amber-soft);
+.ar-coming-soon__line {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #D2D7DA;
 }
 
 .ar-coming-soon__dot {
+  display: inline-block;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--amber);
+  margin-inline-end: 8px;
+  vertical-align: middle;
 }
 
-.ar-coming-soon__title {
-  margin: 0;
+.ar-coming-soon__lead {
   font-family: var(--font-display);
-  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
   font-weight: 600;
-  line-height: 1.38;
   color: var(--text);
 }
 
-.ar-coming-soon__text {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.68;
-  color: #D2D7DA;
+.ar-coming-soon__sep {
+  margin-inline: 6px;
+  color: rgba(234, 154, 62, 0.65);
 }
 
 /* Tasteful early-preview badge on Arabic product screenshots */
