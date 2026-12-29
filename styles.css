@@ -1071,6 +1071,8 @@ html[data-platform="mobile"] .hero__actions .btn--mobile-secondary:hover {
   .lang-switcher__btn { min-width: 30px; min-height: 44px; padding: 0 5px; font-size: 0.74rem; }
   .nav__mobile-cta { padding: 6px 9px; font-size: 0.78rem; }
   .legal-page .nav .btn--sm, .error-page .nav .btn--sm { padding-inline: 9px; font-size: 0.78rem; }
+  .sticky-cta { gap: 6px; padding-inline: 10px; }
+  .sticky-cta__btn { padding: 9px 10px; font-size: 0.84rem; }
 }
 
 /* =========================================================
