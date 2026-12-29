@@ -1931,8 +1931,9 @@ html:not([data-ar-app-status="live"]) [data-ar-live-only] {
   }
 }
 
-/* Keep #capture preview badge in bottom-right empty space, clear of the left-side action button */
-#capture .preview-pill {
+/* Keep #capture and #tracker preview badges in empty bottom-right space, clear of left-side action buttons */
+#capture .preview-pill,
+#tracker .preview-pill {
   inset-inline-end: auto;
   inset-inline-start: 12px;
 }
