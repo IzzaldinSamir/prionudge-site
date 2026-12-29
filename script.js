@@ -20,6 +20,33 @@
     web: "coming-soon"      // "coming-soon" | "live"
   };
 
+  /* ---------------------------------------------------------
+     Platform-aware hero CTA priority (Windows desktop keeps
+     Windows download primary; Android/iOS and non-Windows
+     desktop promote the Web app CTA while keeping both visible).
+     --------------------------------------------------------- */
+  (function detectPlatform() {
+    var root = document.documentElement;
+    if (!root || typeof root.setAttribute !== "function") return;
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+    var isMobile = /android|iphone|ipad|ipod|mobile/.test(ua);
+    var isWindows = !isMobile && (/win/.test(plat) || /windows/.test(ua));
+    var mode = isMobile ? "mobile" : (isWindows ? "windows" : "non-windows");
+    root.setAttribute("data-platform", mode);
+
+    // Keep DOM tab order aligned with visual CTA order when Web app is promoted first
+    if (mode !== "windows" && typeof document.querySelectorAll === "function") {
+      document.querySelectorAll(".hero__actions").forEach(function (group) {
+        var webBtn = group.querySelector(".btn--mobile-primary");
+        var winBtn = group.querySelector(".btn--mobile-secondary");
+        if (webBtn && winBtn && webBtn.parentNode === group && winBtn.parentNode === group) {
+          group.insertBefore(webBtn, winBtn);
+        }
+      });
+    }
+  })();
+
   (function syncArabicAvailability() {
     var root = document.documentElement;
     if (!root || typeof root.getAttribute !== "function") return;
