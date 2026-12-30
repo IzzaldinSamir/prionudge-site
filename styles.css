@@ -852,7 +852,8 @@ html[data-platform="mobile"] .hero__actions .btn--mobile-secondary:hover {
   gap: 20px 32px;
 }
 .footer__brand { display: flex; align-items: center; gap: 12px; }
-.footer__name { display: block; font-weight: 600; font-size: 0.96rem; letter-spacing: -0.015em; }
+.footer__brand > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.footer__name { display: inline-block; font-weight: 600; font-size: 0.96rem; letter-spacing: -0.015em; }
 .footer__tagline { display: block; color: var(--text-3); font-size: 0.83rem; margin-top: 2px; }
 
 .footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
@@ -1775,6 +1776,66 @@ html[dir="rtl"] .ltr-isolate {
 
 html[dir="rtl"] .lang-switcher {
   direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Native RTL Arabic footer: logical alignment, bidi-isolated copyright, airy Tajawal typography, balanced desktop rhythm */
+html[dir="rtl"] .footer__name {
+  font-family: var(--font);
+  line-height: 1.2;
+}
+html[lang="ar"] .footer__inner {
+  gap: 14px 16px;
+}
+html[lang="ar"] .footer__tagline {
+  font-size: 0.82rem;
+  color: #B4BEC4;
+  letter-spacing: 0;
+  line-height: 1.48;
+  margin-top: 3px;
+}
+html[lang="ar"] .footer__links {
+  gap: 4px 13px;
+}
+html[lang="ar"] .footer__links > a {
+  font-size: 0.84rem;
+  color: #C7CFD4;
+  letter-spacing: 0;
+}
+html[lang="ar"] .footer__links > a:hover {
+  color: var(--text);
+}
+html[lang="ar"] .lang-switcher--footer {
+  margin-inline-start: 0;
+  font-family: var(--font);
+}
+html[dir="rtl"] .footer__copy {
+  color: #9CA5AC;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-align: start;
+}
+html[dir="rtl"] .footer__copy-ltr {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font);
+}
+html[lang="ar"] .footer__author-link {
+  color: #C7CFD4;
+}
+html[lang="ar"] .footer__author-link:hover {
+  color: var(--amber);
+}
+@media (max-width: 900px) {
+  html[lang="ar"] .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  html[lang="ar"] .footer__links {
+    gap: 6px 18px;
+  }
 }
 
 /* RTL hero lifted One Next Action card aligns pixel-for-pixel over today.webp */
