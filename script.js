@@ -17,7 +17,7 @@
      --------------------------------------------------------- */
   var ARABIC_APP_STATUS = {
     windows: "coming-soon", // "coming-soon" | "live"
-    web: "coming-soon"      // "coming-soon" | "live"
+    web: "live"             // "coming-soon" | "live"
   };
 
   /* ---------------------------------------------------------
@@ -61,7 +61,7 @@
 
     if (state === "partial") {
       var partialMsg = webLive
-        ? "تطبيق الويب متاح بالعربية الآن · دعم العربية لتطبيق Windows قريبًا."
+        ? "تطبيق الويب متاح بالعربية الآن (تجريبي) · تطبيق Windows متاح بالإنجليزية والرومانية، ودعم العربية قريبًا."
         : "تطبيق Windows متاح بالعربية الآن · دعم العربية لتطبيق الويب قريبًا.";
       document.querySelectorAll("[data-ar-availability-text]").forEach(function (el) {
         el.textContent = partialMsg;

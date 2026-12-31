@@ -1846,6 +1846,22 @@ html[dir="rtl"] .shot__frame .shot__lift {
   width: 75.16%;
 }
 
+/* Arabic landing page highlights the live Arabic Web Beta column in the comparison table */
+html[lang="ar"] .editions tr > :nth-child(2) { background: transparent; color: var(--text-2); }
+html[lang="ar"] .editions thead th:nth-child(2) { border-radius: 0; color: var(--text); }
+html[lang="ar"] .editions tr > :nth-child(3) { background: var(--surface); color: var(--text); }
+html[lang="ar"] .editions thead th:nth-child(3) { border-radius: 14px 14px 0 0; }
+html[lang="ar"] .editions tbody tr:last-child > :nth-child(3) { border-radius: 0 0 14px 14px; }
+@media (max-width: 680px) {
+  html[lang="ar"] .editions tbody tr > :nth-child(2) { background: transparent; border-radius: 0; }
+  html[lang="ar"] .editions tbody tr > :nth-child(3) { background: var(--surface); border-radius: 10px; }
+  html[lang="ar"] .editions tbody tr:last-child > :nth-child(3) { border-radius: 10px; }
+}
+html[lang="ar"] .hero__terms { max-width: 68ch; }
+@media (min-width: 900px) {
+  html[lang="ar"] .hero__terms br { display: block; }
+}
+
 /* Pricing prominence for Arabic: keep €14.99 at full display scale with restrained one-time benefit emphasis */
 html[lang="ar"] .price__amount {
   display: flex;
@@ -1879,13 +1895,17 @@ html[lang="ar"] .price__amount .price__once {
 }
 
 /* =========================================================
-   Arabic Coming-Soon State (centralized via data-ar-app-status)
+   Arabic Availability State (centralized via script.js flags)
    ========================================================= */
-html[data-ar-app-status="live"] [data-ar-preview-only] {
+html[data-ar-app-status="live"] [data-ar-preview-only],
+html[data-ar-windows="live"] [data-ar-windows-soon],
+html[data-ar-web="live"] [data-ar-web-soon] {
   display: none !important;
 }
 
-html:not([data-ar-app-status="live"]) [data-ar-live-only] {
+html:not([data-ar-app-status="live"]) [data-ar-live-only],
+html:not([data-ar-windows="live"]) [data-ar-windows-live],
+html:not([data-ar-web="live"]) [data-ar-web-live] {
   display: none !important;
 }
 
