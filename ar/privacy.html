@@ -73,9 +73,9 @@
     </header>
 
     <div class="legal__body" data-reveal>
-      <p><strong>تاريخ السريان:</strong> ديسمبر 2026</p>
+      <p><strong>تاريخ السريان:</strong> يناير 2027</p>
 
-      <p>توضح سياسة الخصوصية هذه كيفية تعامل PrioNudge مع المعلومات عند استخدامك لتطبيق سطح المكتب PrioNudge على نظام Windows وزيارة موقع <a href="https://prionudge.com/">prionudge.com</a>.</p>
+      <p>توضح سياسة الخصوصية هذه كيفية تعامل PrioNudge مع المعلومات عند استخدامك لتطبيق سطح المكتب PrioNudge على نظام Windows، وتطبيق الويب PrioNudge على <a href="https://app.prionudge.com/">app.prionudge.com</a>، وموقع <a href="https://prionudge.com/ar/">prionudge.com</a>.</p>
 
       <h2>بيانات إنتاجية محلية أولاً</h2>
       <p>يحفظ PrioNudge مهامك وأولوياتك وسجل متتبّع الأنشطة وتقديرات الوقت محلياً على جهاز Windows الخاص بك داخل قاعدة بيانات SQLite. لا نستضيف قاعدة بيانات مهامك. وما لم تفعّل صراحةً ربط تقويم Google الاختياري الموضح أدناه، تبقى بياناتك على الجهاز الذي أُنشئت عليه.</p>
@@ -88,23 +88,25 @@
       <ul>
         <li><strong>فحص الإصدارات والتحديثات.</strong> قد يتحقق التطبيق من وجود إصدارات جديدة ويتحقق تشفيرياً من حزمة التحديث قبل تثبيتها.</li>
         <li><strong>الترخيص.</strong> عند تفعيل ترخيص PrioNudge التجاري، يتواصل التطبيق مع خدمة الترخيص للتحقق من المفتاح والاستحقاق، ولا يتضمن ذلك أي بيانات مهام أو متتبّع أو تقويم.</li>
-        <li><strong>ربط تقويم Google الاختياري.</strong> معطّل افتراضياً. لا يتواصل PrioNudge مع واجهات Google OAuth وGoogle Calendar إلا إذا قمت بإعداد وربط حساب Google صراحةً من التفضيلات ← التكاملات.</li>
+        <li><strong>ربط تقويم Google الاختياري.</strong> معطّل افتراضياً. لا يتواصل PrioNudge مع واجهات Google OAuth وGoogle Calendar إلا إذا قمت بربط حساب Google صراحةً من الإعدادات ← التكاملات.</li>
       </ul>
 
       <h2>ربط تقويم Google الاختياري</h2>
-      <p>إذا اخترت تفعيل ربط تقويم Google، يتصل PrioNudge مباشرة من جهازك بخدمات Google (<code>accounts.google.com</code> و<code>oauth2.googleapis.com</code> و<code>www.googleapis.com/calendar/v3</code>) دون أي خادم وسيط لـ PrioNudge، وتخضع البيانات المتبادلة لـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
+      <p>إذا اخترت ربط تقويم Google، يتصل PrioNudge مباشرة من جهازك بخدمات Google (<code>accounts.google.com</code> و<code>oauth2.googleapis.com</code> و<code>www.googleapis.com/calendar/v3</code>) دون أي خادم وسيط لـ PrioNudge، وتخضع البيانات المتبادلة لـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
       <ul>
-        <li><strong>أذونات OAuth.</strong> يتم تسجيل الدخول عبر OAuth 2.0 Authorization Code + PKCE (S256) في متصفح النظام عبر منفذ محلي مؤقت <code>127.0.0.1</code>، ويطلب PrioNudge ثلاثة أذونات فقط:
+        <li><strong>أذونات OAuth بالحد الأدنى.</strong> يطلب الربط إذنين فقط للقراءة:
           <ul>
-            <li><code>calendar.app.created</code> &mdash; لإنشاء وإدارة تقويم ثانوي مخصّص باسم «PrioNudge» وأحداثه دون تعديل أو حذف أحداث تقويمك الأساسي.</li>
-            <li><code>calendar.calendarlist.readonly</code> &mdash; لعرض قائمة تقويماتك لاختيار أوقات الانشغال والتعرّف على بريد الحساب الأساسي.</li>
-            <li><code>calendar.events.readonly</code> &mdash; لقراءة أوقات البدء والانتهاء والتكرار وحالة الانشغال والعناوين (اختيارياً) من التقويمات التي تختارها.</li>
+            <li><code>calendar.calendarlist.readonly</code> &mdash; لعرض قائمة تقويماتك لاختيار التقويمات التي تُحتسب كأوقات انشغال.</li>
+            <li><code>calendar.freebusy</code> &mdash; لقراءة أوقات بدء وانتهاء الانشغال فقط، دون عناوين الأحداث أو الأوصاف أو المدعوين أو المواقع.</li>
+            <li><code>calendar.app.created</code> (Windows فقط، ويُطلب منفصلاً) &mdash; يُطلب فقط عند تفعيل تصدير المهام صراحةً على Windows لإنشاء وإدارة تقويم ثانوي مخصّص باسم «PrioNudge» دون تعديل تقويمك الأساسي أو التقويمات الأخرى.</li>
+            <li><code>calendar.events.readonly</code> (إصدارات Windows v0.1.34 أو أقدم) &mdash; لم يعد يُطلب للاتصالات الجديدة، وتحتفظ به الاتصالات القديمة حتى إعادة الربط.</li>
           </ul>
         </li>
-        <li><strong>البيانات المُصدَّرة.</strong> تُصدّر فقط المهام التي لها تاريخ ووقت بدء محدد ومفعّلة للمزامنة إلى تقويم «PrioNudge» الثانوي. وتُستبعد ملاحظات المهمة <strong>افتراضياً</strong> ولا تُرسل إلا إذا فعّلت خيار تضمين الملاحظات صراحةً.</li>
-        <li><strong>الأحداث المستوردة.</strong> يستورد PrioNudge الأحداث ضمن نافذة متحركة (7 أيام سابقة إلى 30 يوماً قادماً) إلى قاعدة بيانات SQLite المحلية كالتزامات انشغال للقراءة فقط. لا يتم تخزين أوصاف الأحداث أو المدعوين أو المرفقات.</li>
-        <li><strong>حفظ بيانات الاعتماد.</strong> تُشفّر رموز OAuth وأي بيانات عميل اختيارية عبر Windows DPAPI (<code>CryptProtectData</code>) في ملفات اعتماد منفصلة (<code>credentials/google_calendar_oauth.dpapi</code> و<code>credentials/google_calendar_client.dpapi</code>) خارج <code>prionudge.db</code>، ولا تُكتب أبداً في <code>localStorage</code> أو السجلات أو ملفات النسخ الاحتياطي.</li>
-        <li><strong>قطع الاتصال والحذف.</strong> يؤدي النقر على <strong>قطع الاتصال</strong> في التفضيلات ← التكاملات إلى حذف ملف رمز OAuth المحلي ومسح الالتزامات المستوردة المخزنة مؤقتاً مع الحفاظ على مهامك وسجلك المحلي. يمكنك حذف تقويم «PrioNudge» وإلغاء الإذن في أي وقت من <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">أذونات حساب Google</a>.</li>
+        <li><strong>عزل تسجيل الدخول وحفظ الرمز على الويب.</strong> في تطبيق الويب (<a href="https://app.prionudge.com/">app.prionudge.com</a>)، يعمل نص Google البرمجي فقط على النطاق المعزول <code>https://signin.prionudge.com</code> الذي لا يحتوي على أي بيانات PrioNudge ولا يشارك التخزين مع التطبيق. يمرّر هذا النطاق رمز وصول مشفّراً قصير العمر (نحو ساعة) إلى ذاكرة علامة التبويب فقط، ولا يُكتب الرمز أبداً في IndexedDB أو <code>localStorage</code> أو ملفات تعريف الارتباط أو خوادم PrioNudge. تُحفظ فترات الانشغال محلياً في IndexedDB لضبط السعة اليومية.</li>
+        <li><strong>حفظ بيانات الاعتماد على Windows.</strong> على Windows، يتم تسجيل الدخول عبر OAuth 2.0 Authorization Code + PKCE (S256) عبر منفذ محلي مؤقت <code>127.0.0.1</code>. تُشفّر رموز OAuth (وأي بيانات عميل اختيارية) عبر Windows DPAPI (<code>CryptProtectData</code>) خارج <code>prionudge.db</code>، ولا تصل رموز التحديث إلى واجهة WebView.</li>
+        <li><strong>تصدير المهام (Windows فقط).</strong> يتوفر تصدير المهام على تطبيق Windows فقط عند تفعيله صراحةً، وتُصدّر المهام ذات التاريخ والوقت المحددين إلى تقويم «PrioNudge» الثانوي مع استبعاد الملاحظات افتراضياً وإرسال <code>sendUpdates=none</code> لعدم مراسلة المدعوين.</li>
+        <li><strong>قطع الاتصال وإلغاء الإذن.</strong> في تطبيق الويب، يمسح قطع الاتصال جميع بيانات التقويم المحلية عبر علامات التبويب ويستدعي نقطة إلغاء Google (<code>https://oauth2.googleapis.com/revoke</code>) مع إعادة المحاولة في الذاكرة أثناء بقاء التبويب مفتوحاً عند انقطاع الإنترنت. وعلى Windows، يتيح قطع الاتصال حذف الرموز من الجهاز أو إلغاء الوصول من كل الأجهزة عبر Google. كما يمكنك إلغاء الإذن في أي وقت من <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">أذونات حساب Google</a>.</li>
+        <li><strong>إفصاح الاستخدام المحدود لواجهات Google API.</strong> يلتزم استخدام PrioNudge ونقله لأي معلومات واردة من واجهات Google API بـ <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">سياسة بيانات مستخدمي خدمات Google API</a> بما في ذلك متطلبات الاستخدام المحدود (Limited Use). لا يبيع PrioNudge بيانات مستخدمي Google ولا يستخدمها للإعلانات أو لتدريب نماذج الذكاء الاصطناعي أو تعلّم الآلة.</li>
       </ul>
 
       <h2>عمليات الشراء</h2>
